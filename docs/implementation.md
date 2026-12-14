@@ -1,4 +1,4 @@
-# QuayPin implementation history
+# PortWay implementation history
 
 These notes describe earlier milestones. See the [release overview](../README.md) for the current interface, coverage, verification commands and outstanding field checks.
 

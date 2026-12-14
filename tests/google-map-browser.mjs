@@ -1,10 +1,10 @@
-import {chromium} from '@playwright/test';
+import {chromium,devices} from '@playwright/test';
 import assert from 'node:assert/strict';
 import {readFile,mkdir} from 'node:fs/promises';
 import path from 'node:path';
 
 // Exercise the restricted production browser key against local candidate code.
-// No Google requests are mocked; only Portway's own static assets are served locally.
+// No Google requests are mocked; only PortWay's own static assets are served locally.
 const base='https://obaida-qaba.github.io/ico-parking/';
 const live=process.env.PORTWAY_GOOGLE_LIVE==='1';
 const root=path.resolve('public');
@@ -14,7 +14,7 @@ const types={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript
 // The bundled headless Chromium uses software-only WebGL on this Windows host.
 // Installed Edge exposes the actual GPU required by Google's vector renderer.
 const browser=await chromium.launch({channel:process.platform==='win32'?'msedge':undefined});
-const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:live?'allow':'block'});
+const context=await browser.newContext({viewport:{width:390,height:844},userAgent:devices['Pixel 5'].userAgent,isMobile:true,hasTouch:true,serviceWorkers:live?'allow':'block'});
 await context.addInitScript(start=>{
  navigator.geolocation.watchPosition=ok=>{window.__gpsCallback=ok;window.__gpsStarts=(window.__gpsStarts||0)+1;ok({timestamp:Date.now(),coords:{latitude:start[0],longitude:start[1],accuracy:3,speed:0,heading:null}});return 701;};
  navigator.geolocation.clearWatch=()=>{};
@@ -136,6 +136,18 @@ try{
   const cachedOrigins=await page.evaluate(async()=>{const result=[];for(const key of await caches.keys())for(const request of await (await caches.open(key)).keys())result.push(new URL(request.url).origin);return result;});
   assert.ok(cachedOrigins.length>0);assert.equal(cachedOrigins.every(origin=>origin===new URL(base).origin),true,'Google assets are not stored in PWA caches');
  }
+ await page.locator('#install-compact').waitFor();
+ await page.locator('#clear-destination').click();
+ await page.locator('#install-app').waitFor();
+ assert.equal(await page.title(),'PortWay · Zeebrugge Parking');
+ assert.equal(await page.locator('#site-credit a').getAttribute('href'),'https://cyghost.com/');
+ assert.ok(await page.locator('#site-credit img').evaluate(img=>img.complete&&img.naturalWidth>0));
+ await page.waitForFunction(()=>document.querySelector('#google-map').getBoundingClientRect().bottom<=document.querySelector('#site-credit').getBoundingClientRect().top+1);
+ await page.screenshot({path:'test-results/portway-google-home.png',fullPage:true});
+ await page.locator('#install-app').tap();
+ assert.ok(await page.locator('#shortcut-dialog').isVisible());
+ assert.equal(await page.locator('#shortcut-heading').innerText(),'Add to Home Screen');
+ await page.locator('#close-shortcut').tap();
  const branding=await page.locator('#google-map a[href*="maps.google.com"]').first().boundingBox();
  assert.ok(branding,'Google branding exists');
  assert.equal(await page.evaluate(({x,y,width,height})=>!!document.elementFromPoint(x+width/2,y+height/2)?.closest('#google-map'),branding),true,'Google branding remains clickable');

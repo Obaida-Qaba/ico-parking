@@ -1,8 +1,8 @@
-# QuayPin · Zeebrugge Parking
+# PortWay · Zeebrugge Parking
 
-[Open QuayPin](https://obaida-qaba.github.io/ico-parking/) to look up a terminal parking code such as `H61 line 15`, `HC1`, `JC3`, `BB`, `AH4` or `Toyota B5`. The app is independent of terminal operators. Its existing GitHub Pages path preserves shared links and installed shortcuts.
+[Open PortWay](https://obaida-qaba.github.io/ico-parking/) to look up a terminal parking code such as `H61 line 15`, `HC1`, `JC3`, `BB`, `AH4` or `Toyota B5`. The app is independent of terminal operators. Its existing GitHub Pages path preserves shared links and installed shortcuts.
 
-**Plan your trip while parked in a designated place.** Only enter authorised areas. Check current signs, site instructions and dispatch information. QuayPin has no live gate information, vehicle tracking, truck clearance data or verified directions to individual lines. The [terminal safety guide](https://www.icoterminals.com/upload/ico_safety_regulations.pdf#page=3) gives the site's rules.
+**Plan your trip while parked in a designated place.** Only enter authorised areas. Check current signs, site instructions and dispatch information. PortWay has no live gate information, vehicle tracking, truck clearance data or verified directions to individual lines. The [terminal safety guide](https://www.icoterminals.com/upload/ico_safety_regulations.pdf#page=3) gives the site's rules.
 
 ## What the driver sees
 
@@ -10,8 +10,12 @@
 - The production map uses Google satellite imagery. The labels and routes come from a separate catalogue and road network. Imagery may predate the current layout. Offline, the app uses local roads and code layouts once the initial download succeeds.
 - One search covers all terminals. The terminal appears beneath the parking code, for example **Hanze** beneath **H61**. GPS and typed terminal names help order the results. Different locations with the same code require a choice when no terminal was specified. Search accepts omitted or extra leading zeroes and optional line numbers.
 - Tap individual map labels to choose a parking while parked. Zoom in for more labels. For codes sharing an entrance, swipe the strip of parking buttons on the destination card to choose another code. Shared approaches and older layouts are identified on the card. Line numbers remain references unless the user saves a specific line on their device.
-- **Layout** opens a schematic code index. The return button restores the GPS map. The sliders next to Search open **Settings**. Original source documents are linked in **About QuayPin**. Source images and operator logos are excluded from the installed app.
+- **Layout** opens a schematic code index. The return button restores the GPS map. The sliders next to Search open **Settings**. Original source documents are linked in **About PortWay**. Source images and operator logos are excluded from the installed app.
 - A saved point overrides the built-in approach on that device. Destination links share the map, code, optional area choice and line. Other devices use their own points or the built-in route.
+
+### Add PortWay to your Home Screen
+
+Open the website and tap **Install app** for shortcut instructions for your browser. The browser may also offer **Add as web app**. Dismiss the suggestion for this tab with the close button. **Settings** keeps the instructions available. Standalone launches and navigation hide the suggestion. The small creator credit links to [CyGhost](https://cyghost.com/).
 
 ## Coverage in this release
 
@@ -86,7 +90,7 @@ Copy-Item -LiteralPath test-results/all-parking-browser-local.json -Destination 
 npm run audit:report-check
 ```
 
-The default `npm run audit:all` and `npm run audit:browser` return a nonzero status while coverage is incomplete. Report mode keeps the exceptions in the output. The release check compares every row, input hash and tested choice. The local worksheet `test-results/QuayPin-field-checks.csv` puts exceptions first and leaves surveyed coordinates blank. Keep completed operational checks private.
+The default `npm run audit:all` and `npm run audit:browser` return a nonzero status while coverage is incomplete. Report mode keeps the exceptions in the output. The release check compares every row, input hash and tested choice. The local worksheet `test-results/PortWay-field-checks.csv` puts exceptions first and leaves surveyed coordinates blank. Keep completed operational checks private.
 
 `npm run test:google` exercises the real SDK in Edge on Windows with the restricted key in an environment variable or the ignored `test-results/google-browser-key.txt`. Set `PORTWAY_GOOGLE_LIVE=1` for the deployed version. Each run uses one native Google map. No key is required by the other suites.
 

@@ -1,10 +1,10 @@
 $ErrorActionPreference = 'Stop'
-$quaypinRoot = $PSScriptRoot
-$quaypinNode = (Get-Command node).Source
-$quaypinUrl = 'http://127.0.0.1:4173'
-try { $quaypinRunning = (Invoke-WebRequest -Uri "$quaypinUrl/manifest.webmanifest" -TimeoutSec 2).Content -like '*QuayPin*' } catch { $quaypinRunning = $false }
-if (-not $quaypinRunning) {
-    Start-Process -FilePath $quaypinNode -ArgumentList ('"' + (Join-Path $quaypinRoot 'server.mjs') + '"') -WorkingDirectory $quaypinRoot -WindowStyle Hidden -RedirectStandardOutput (Join-Path $quaypinRoot 'server.log') -RedirectStandardError (Join-Path $quaypinRoot 'server-error.log')
+$portwayRoot = $PSScriptRoot
+$portwayNode = (Get-Command node).Source
+$portwayUrl = 'http://127.0.0.1:4173'
+try { $portwayRunning = (Invoke-WebRequest -Uri "$portwayUrl/manifest.webmanifest" -TimeoutSec 2).Content -like '*PortWay*' } catch { $portwayRunning = $false }
+if (-not $portwayRunning) {
+    Start-Process -FilePath $portwayNode -ArgumentList ('"' + (Join-Path $portwayRoot 'server.mjs') + '"') -WorkingDirectory $portwayRoot -WindowStyle Hidden -RedirectStandardOutput (Join-Path $portwayRoot 'server.log') -RedirectStandardError (Join-Path $portwayRoot 'server-error.log')
     Start-Sleep -Milliseconds 700
 }
-Start-Process $quaypinUrl
+Start-Process $portwayUrl

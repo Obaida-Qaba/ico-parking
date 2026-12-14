@@ -128,7 +128,7 @@ export function createParkingLabels(map,catalogue,onSelect=()=>{}){
     const reserve=(pin,w,h)=>{if(pin)reserved.push(rectangle(map.latLngToContainerPoint([pin.lat,pin.lon]),w,h));};
     reserve(position,48,54);reserve(target,84,44);
     const origin=map.getContainer().getBoundingClientRect();
-    for(const selector of ['#search-form','.map-top','.map-controls','#navigation-panel','#destination-card','.leaflet-control-attribution','.row-entry span']){
+    for(const selector of ['#search-form','.map-top','.map-controls','#navigation-panel','#destination-card','.leaflet-control-attribution','.row-entry span','#shortcut-offer']){
       const box=document.querySelector(selector)?.getBoundingClientRect();
       if(box?.width&&box.height)reserved.push({left:box.left-origin.left-3,right:box.right-origin.left+3,top:box.top-origin.top-3,bottom:box.bottom-origin.top+3});
     }

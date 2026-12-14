@@ -1,0 +1,66 @@
+/* Keep the creator credit outside the map and its provider attribution. */
+body{--credit-height:calc(30px + env(safe-area-inset-bottom))}
+body.map-fullscreen,body.navigating{--credit-height:0px}
+#settings-panel{max-height:calc(100dvh - var(--home-top) - 102px - var(--credit-height))}
+body:not(.map-fullscreen):not(.navigating) .map-workspace{height:calc(100dvh - var(--credit-height))}
+body.has-destination:not(.map-fullscreen):not(.navigating) #destination-card{bottom:calc(var(--credit-height) + 22px)}
+body.has-destination.google-satellite-active:not(.map-fullscreen):not(.navigating) #destination-card{bottom:calc(var(--credit-height) + 44px)}
+#site-credit{
+  position:absolute;bottom:0;left:0;right:0;z-index:575;display:flex;align-items:center;justify-content:center;
+  height:var(--credit-height);padding:0 max(12px,env(safe-area-inset-right)) env(safe-area-inset-bottom) var(--home-inset);
+  background:#102e33;color:#d4e4e0;font-size:11px;line-height:1;
+}
+#site-credit a{display:inline-flex;align-items:center;height:100%;gap:4px;text-decoration:none;color:inherit;white-space:nowrap}
+#site-credit img{width:21px;height:auto;margin-left:2px}
+#site-credit strong{letter-spacing:-.25px;color:white;font:700 12px/1 system-ui}
+#site-credit strong span{color:#aafeee}
+#site-credit a:hover strong{text-decoration:underline;text-underline-offset:2px}
+#site-credit :focus-visible{outline:2px solid #d8f16e;outline-offset:-2px}
+#install-compact{display:none;margin-left:auto;border:0;background:transparent;color:#d8f16e;font-size:12px;font-weight:650;min-height:30px;padding:0 6px}
+.has-destination #install-compact{display:block}
+.map-fullscreen #site-credit,.navigating #site-credit{display:none}
+#shortcut-offer{
+  position:absolute;bottom:22px;left:var(--home-inset);right:max(12px,env(safe-area-inset-right));z-index:465;
+  max-width:var(--home-search-width);display:flex;align-items:center;gap:11px;
+  padding:13px 6px 13px 15px;border:1px solid #dce5df;border-radius:18px;background:#fff;box-shadow:var(--home-shadow)
+}
+.google-satellite-active #shortcut-offer{bottom:44px}
+.shortcut-copy{flex:1;min-width:0;line-height:1.35}
+.shortcut-copy strong,.shortcut-header strong{display:block;color:#102e33;font-size:18px;font-weight:700;letter-spacing:-.55px}
+#shortcut-caption{display:block;font-size:12px;color:#516c60;margin-top:2px}
+#install-app{min-height:44px;min-width:94px;padding:0 14px;flex:none;border-radius:12px;font-size:14px;white-space:nowrap}
+#dismiss-install,#close-shortcut{flex:0 0 42px;min-width:42px;width:42px;height:44px;margin:0;color:#526960}
+#dismiss-install{margin-left:-7px}
+#dismiss-install:hover,#close-shortcut:hover{background:#eff5ed}
+.searching #shortcut-offer,.has-destination #shortcut-offer,.navigating #shortcut-offer,.map-fullscreen #shortcut-offer,
+body:has(#settings-panel:not([hidden])) #shortcut-offer{display:none}
+body:has(#settings-panel:not([hidden])) #install-compact,.searching #install-compact{display:none}
+#shortcut-dialog{max-width:400px;padding:22px;border-radius:22px;background:#fff;overscroll-behavior:contain}
+.shortcut-header{display:flex;gap:10px;align-items:center}
+#close-shortcut{margin-left:auto;margin-right:-7px}
+#shortcut-heading{font-size:23px;margin:22px 0 16px;font-weight:700;line-height:1.2}
+#shortcut-steps{counter-reset:step;list-style:none;padding:0;margin:0 0 20px}
+#shortcut-steps li{position:relative;padding-left:38px;min-height:28px;margin-bottom:15px;font-size:15px;line-height:1.5;color:#415950}
+#shortcut-steps li::before{
+  counter-increment:step;content:counter(step);position:absolute;left:0;top:-2px;
+  display:grid;place-items:center;width:27px;height:27px;background:#eef6e2;color:#23483f;
+  border-radius:50%;font:600 13px system-ui
+}
+#shortcut-steps b{color:#102e33;font-weight:650}
+#shortcut-dialog .primary,#finish-shortcut{width:100%;margin:0;min-height:46px;font-size:15px;border-radius:12px}
+#browser-install:not([hidden])+#finish-shortcut{margin-top:8px}
+#browser-install[hidden]+#finish-shortcut{background:#102e33;color:#fff;border-color:#102e33}
+.share-symbol{display:inline-block;margin:0 2px;width:14px;height:13px;text-align:center;line-height:1px;font-weight:700;font-size:18px;border:1.6px solid currentColor;border-top:none;border-radius:2px;color:#145ea9}
+@media(max-width:380px){
+  #shortcut-offer{gap:8px;padding:10px 3px 10px 10px}
+  #shortcut-offer img{width:34px;height:34px}
+  #install-app{min-width:82px;font-size:13px;padding:0 10px}
+  #shortcut-caption{font-size:11px}
+}
+@media(max-height:560px){
+  #shortcut-offer{display:none}
+  #install-compact{display:block}
+  #shortcut-dialog{padding:16px;max-height:calc(100dvh - 24px)}
+  #shortcut-heading{margin:8px 0 12px;font-size:20px}
+  #shortcut-steps li{font-size:14px;margin-bottom:10px}
+}

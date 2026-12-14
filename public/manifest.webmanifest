@@ -1,7 +1,7 @@
 {
   "id":"./",
-  "name":"QuayPin · Zeebrugge Parking",
-  "short_name":"QuayPin",
+  "name":"PortWay · Zeebrugge Parking",
+  "short_name":"PortWay",
   "description":"Search parking codes and preview mapped road approaches at the port of Zeebrugge.",
   "start_url":"./",
   "scope":"./",

@@ -16,17 +16,17 @@ try {
  await page.goto(base+'/?map=toyota&parking=B05&line=16');
  await page.locator('.destination-code').waitFor();
  const manifest=await page.evaluate(()=>fetch(document.querySelector('link[rel=manifest]').href).then(r=>r.json()));
- assert.match(manifest.name,/QuayPin.*Zeebrugge Parking/);
- assert.equal(manifest.short_name,'QuayPin');
+ assert.match(manifest.name,/PortWay.*Zeebrugge Parking/);
+ assert.equal(manifest.short_name,'PortWay');
  assert.equal(await page.title(),manifest.name);
- assert.doesNotMatch(await page.locator('body').textContent(),/\bICO\b|Portway/i);
+ assert.doesNotMatch(await page.locator('body').textContent(),/\bICO\b|QuayPin/i);
  assert.ok(await page.locator('.line-note').isVisible());
  assert.match(await page.locator('.line-note').innerText(),/individual|exact|signs/i);
  assert.match(await page.locator('.destination-meta').innerText(),/older/i);
  assert.match(await page.locator('.gps-target').innerText(),/area/i);
  await page.locator('#share-button').click();
  const payload=await page.evaluate(()=>window.shared);
- assert.match(payload.title,/QuayPin/);assert.doesNotMatch(payload.text,/\bICO\b/i);
+ assert.match(payload.title,/PortWay/);assert.doesNotMatch(payload.text,/\bICO\b/i);
  assert.match(payload.text,/B05.*16.*area/i);
  await page.locator('#destination').fill('H61 line 15');await page.locator('.find-button').click();
  await page.waitForFunction(()=>document.querySelector('.destination-code')?.innerText==='H61');
@@ -37,7 +37,7 @@ try {
   return rect.left>0&&rect.right<innerWidth-50&&rect.top>140&&rect.bottom<document.querySelector('#destination-card').getBoundingClientRect().top;
  });
  await page.waitForFunction(()=>getComputedStyle(document.getElementById('destination-card')).opacity==='1');
- await page.screenshot({path:'test-results/quaypin-preview.png'});
+ await page.screenshot({path:'test-results/portway-preview.png'});
  for(const code of ['Z03','H12','BDR']){
   await page.locator('#destination').fill(code);await page.locator('.find-button').click();
   assert.ok(await page.locator('#search-results').isVisible(),code+' must ask which terminal or layout');
@@ -55,18 +55,18 @@ try {
   return box.top>back.bottom&&box.bottom<card.top&&box.left>0&&box.right<tools.left;
  }));
  assert.deepEqual(markers,[true,true,true],'all three printed Z03 markers fit above the destination card and clear the controls');
- await page.screenshot({path:'test-results/quaypin-layout.png'});
+ await page.screenshot({path:'test-results/portway-layout.png'});
  await page.locator('#layout-return').click();
  assert.equal(await page.locator('.map-workspace.street-mode').isVisible(),true);
  await page.locator('#settings-button').click();await page.locator('#about').click();
  assert.match(await page.locator('#dialog-content').innerText(),/truck/i);
- assert.doesNotMatch(await page.locator('#dialog-content').innerText(),/\bICO\b|Portway/i);
+ assert.doesNotMatch(await page.locator('#dialog-content').innerText(),/\bICO\b|QuayPin/i);
  await page.waitForFunction(()=>navigator.serviceWorker.controller&&document.getElementById('offline-status').textContent==='Maps saved offline');
  await context.setOffline(true);
  for(const file of ['terms.html','privacy.html']){
   await page.goto(base+'/'+file);
-  assert.match(await page.title(),/QuayPin/);
-  assert.doesNotMatch(await page.locator('body').innerText(),/\bICO\b|Portway/i);
+  assert.match(await page.title(),/PortWay/);
+  assert.doesNotMatch(await page.locator('body').innerText(),/\bICO\b|QuayPin/i);
   assert.equal(await page.locator('#search-form').count(),0,'offline information links open the right page');
  }
  assert.deepEqual(errors,[]);

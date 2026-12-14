@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#102e33">
   <meta name="description" content="Search parking codes and preview mapped road approaches at the port of Zeebrugge.">
-  <meta name="application-name" content="QuayPin">
-  <meta name="apple-mobile-web-app-title" content="QuayPin">
-  <title>QuayPin · Zeebrugge Parking</title>
+  <meta name="application-name" content="PortWay">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="PortWay">
+  <title>PortWay · Zeebrugge Parking</title>
   <link rel="icon" type="image/svg+xml" href="icon.svg">
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="manifest" href="manifest.webmanifest">
@@ -15,6 +17,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="map-focus.css">
   <link rel="stylesheet" href="home-map.css">
+  <link rel="stylesheet" href="shortcuts.css">
 </head>
 <body>
 <a class="skip" href="#destination">Skip to parking search</a>
@@ -24,7 +27,7 @@
       <form id="search-form" novalidate>
         <label class="visually-hidden" for="destination">Search parking or destination</label>
         <div class="search-input">
-          <a href="./" class="search-brand" aria-label="QuayPin home"><img src="icon.svg" width="32" height="32" alt=""></a>
+          <a href="./" class="search-brand" aria-label="PortWay home"><img src="icon.svg" width="32" height="32" alt=""></a>
           <div class="search-copy"><input id="destination" type="search" placeholder="Search parking or line" autocomplete="off" spellcheck="false" maxlength="80" enterkeyhint="search" aria-describedby="location-context"><span id="location-context" class="location-context" role="status">Finding your location…</span></div>
           <button class="primary find-button" type="submit" aria-label="Search parking"><i data-icon="search"></i></button>
           <button id="settings-button" type="button" class="icon-button" aria-label="Settings" title="Settings" aria-expanded="false" aria-controls="settings-panel"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9m4 0h3M4 17h3m4 0h9M13 4v6M7 14v6"/></svg></button>
@@ -38,7 +41,7 @@
         <section id="recents-section" hidden><div class="section-heading"><h2>Recent destinations</h2><button id="clear-recents" class="inline-button">Clear</button></div><div id="recent-list"></div></section>
       </section>
     </div>
-    <div class="sidebar-footer"><span>QUAYPIN · ZEEBRUGGE</span><span id="catalogue-count">Loading maps…</span></div>
+    <div class="sidebar-footer"><span>PORTWAY · ZEEBRUGGE</span><span id="catalogue-count">Loading maps…</span></div>
   </aside>
   <section class="map-workspace" aria-label="Terminal map workspace">
     <div id="google-map" class="google-satellite" aria-label="Google satellite imagery" aria-hidden="true"></div>
@@ -65,12 +68,35 @@
       <div id="gps-panel" class="gps-panel" hidden><div class="gps-status-row"><span class="gps-live-dot"></span><strong id="gps-text">GPS is off</strong><button id="gps-toggle">Start GPS</button></div><div class="gps-actions"><button id="follow-gps" hidden>Follow my position</button><button id="cancel-pin" hidden>Cancel location selection</button></div></div>
       <button id="live-gps-start" class="gps-start-button"><i data-icon="locate"></i> Show my location</button>
       <div class="route-information"><h3>Route details</h3><p id="navigation-detail">Choose a parking to see route details.</p><div id="destination-options" hidden></div></div>
-      <div class="app-utilities"><span id="offline-status" class="connection">Preparing offline maps…</span><button id="install" class="secondary" hidden>Install app</button><button id="about" class="inline-button" aria-label="About maps and coverage"><i data-icon="info"></i> About QuayPin</button><a href="privacy.html" target="_blank" rel="noopener">Privacy</a><a href="terms.html" target="_blank" rel="noopener">Map terms</a></div>
+      <div class="app-utilities"><span id="offline-status" class="connection">Preparing offline maps…</span><button id="install" class="secondary" type="button" aria-haspopup="dialog" hidden>Install app</button><button id="about" class="inline-button" aria-label="About maps and coverage"><i data-icon="info"></i> About PortWay</button><a href="privacy.html" target="_blank" rel="noopener">Privacy</a><a href="terms.html" target="_blank" rel="noopener">Map terms</a></div>
     </section>
+    <aside id="shortcut-offer" aria-label="Add PortWay to your device" hidden>
+      <img src="icon.svg" width="40" height="40" alt="">
+      <div class="shortcut-copy"><strong>PortWay</strong><span id="shortcut-caption">Add to Home Screen</span></div>
+      <button id="install-app" type="button" class="primary" aria-haspopup="dialog">Install app</button>
+      <button id="dismiss-install" class="icon-button" type="button" aria-label="Dismiss install suggestion"><i data-icon="close"></i></button>
+    </aside>
   </section>
+  <footer id="site-credit">
+    <a href="https://cyghost.com/" target="_blank" rel="noopener noreferrer" aria-label="Created by CyGhost">
+      <span>Created by</span><img src="cyghost-mark.png" width="21" height="20" alt=""><strong>Cy<span>Ghost</span></strong>
+    </a>
+    <button id="install-compact" type="button" aria-haspopup="dialog" hidden>Install app</button>
+  </footer>
 </main>
+<dialog id="shortcut-dialog" aria-labelledby="shortcut-heading">
+  <div class="shortcut-header">
+    <img src="icon.svg" width="38" height="38" alt="">
+    <strong>PortWay</strong>
+    <button type="button" id="close-shortcut" class="icon-button" aria-label="Close shortcut instructions"><i data-icon="close"></i></button>
+  </div>
+  <h2 id="shortcut-heading">Add to Home Screen</h2>
+  <ol id="shortcut-steps"></ol>
+  <button type="button" id="browser-install" class="primary" hidden>Add as web app</button>
+  <button type="button" id="finish-shortcut" class="secondary">Got it</button>
+</dialog>
 <div id="toast" class="toast" role="status" hidden></div>
-<dialog id="info-dialog"><div class="dialog-header"><span class="eyebrow">QUAYPIN / MAP INFORMATION</span><button id="close-dialog" class="icon-button" aria-label="Close information"><i data-icon="close"></i></button></div><div id="dialog-content"></div></dialog>
+<dialog id="info-dialog"><div class="dialog-header"><span class="eyebrow">PORTWAY / MAP INFORMATION</span><button id="close-dialog" class="icon-button" aria-label="Close information"><i data-icon="close"></i></button></div><div id="dialog-content"></div></dialog>
 <noscript><p>This parking finder requires JavaScript to display and search maps.</p></noscript>
 <script src="vendor/leaflet.js"></script>
 <script src="vendor/leaflet-rotate.js"></script>

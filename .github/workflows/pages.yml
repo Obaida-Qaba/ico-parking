@@ -1,4 +1,4 @@
-name: Verify and publish QuayPin
+name: Verify and publish PortWay
 
 on:
   push:

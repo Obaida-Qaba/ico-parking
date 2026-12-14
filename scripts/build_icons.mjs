@@ -6,7 +6,8 @@ const browser=await chromium.launch();
 try {
   for(const size of [192,512]){
     const page=await browser.newPage({viewport:{width:size,height:size}});
-    await page.setContent('<style>body{margin:0;background:#102e33}svg{display:block;width:100%}</style>'+svg);
+    // Continue the lime tile through the rounded corners under launcher masks.
+    await page.setContent('<style>body{margin:0;background:#d8f16e}svg{display:block;width:100%}</style>'+svg);
     writeFileSync('public/icon-'+size+'.png',await page.screenshot());
     await page.close();
   }

@@ -38,7 +38,7 @@ if(process.argv.includes('--verify-published')){
 }
 writeFileSync(new URL('all-parking-audit.json',output),JSON.stringify(report,null,2)+'\n');
 writeFileSync(new URL('all-parking-audit.csv',output),parkingReview(report));
-writeFileSync(new URL('QuayPin-field-checks.csv',output),parkingReview(report,{worksheet:true}));
+writeFileSync(new URL('PortWay-field-checks.csv',output),parkingReview(report,{worksheet:true}));
 if(process.argv.includes('--publish-report')){
  const destination=new URL('../public/',import.meta.url);
  writeFileSync(new URL('parking-audit.json',destination),JSON.stringify(report,null,2)+'\n');

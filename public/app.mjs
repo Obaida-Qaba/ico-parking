@@ -1,3 +1,4 @@
+import { setupShortcuts } from './shortcuts.mjs';
 import { normalizeCode, parseDestination, searchAllParkings } from './core.mjs';
 import { createGPS } from './gps.mjs';
 import { createMapUI } from './map-ui.mjs';
@@ -370,29 +371,47 @@ function renderSearchResults(results,parking,noExact=false){
   }
 }
 function showAbout() {
-  dialog(`<h2>QuayPin · Zeebrugge</h2><p>Independent parking finder for authorised terminal users. Check the route while parked in a designated place. Never use your phone while driving.</p><h3>Where the route ends</h3><p>Road approaches and shared entrances may serve several codes. Check signs and dispatch instructions for the final parking and line. No live vehicle tracking, gate status or truck-specific directions are available.</p><p>Code layouts show the relative positions of labels in source documents. Older layouts may have changed. The GPS map and routes use separate geographic data. Personal pins stay on this device.</p><h3>Source documents</h3><ul class="source-list">${atlas.maps.map(m=>`<li><a href="${esc(m.source)}#page=${m.page}" target="_blank" rel="noopener">${esc(m.name)} ${icon('external')}</a><br>${esc(m.date)} · page ${m.page}</li>`).join('')}</ul><p>Parking references from terminal publications and the Cewez brochure. Dashed Toyota row and block labels are estimates based on the older layout and <a href="https://www.vlaanderen.be/datavindplaats/catalogus/orthofotomozaiek-middenschalig-winteropnamen" target="_blank" rel="noopener">Digitaal Vlaanderen aerial imagery</a>. Confirm row numbers on site. Routing geometry © OpenStreetMap contributors.</p>`);
+  dialog(`<h2>PortWay · Zeebrugge</h2><p>Independent parking finder for authorised terminal users. Check the route while parked in a designated place. Never use your phone while driving.</p><h3>Where the route ends</h3><p>Road approaches and shared entrances may serve several codes. Check signs and dispatch instructions for the final parking and line. No live vehicle tracking, gate status or truck-specific directions are available.</p><p>Code layouts show the relative positions of labels in source documents. Older layouts may have changed. The GPS map and routes use separate geographic data. Personal pins stay on this device.</p><h3>Source documents</h3><ul class="source-list">${atlas.maps.map(m=>`<li><a href="${esc(m.source)}#page=${m.page}" target="_blank" rel="noopener">${esc(m.name)} ${icon('external')}</a><br>${esc(m.date)} · page ${m.page}</li>`).join('')}</ul><p>Parking references from terminal publications and the Cewez brochure. Dashed Toyota row and block labels are estimates based on the older layout and <a href="https://www.vlaanderen.be/datavindplaats/catalogus/orthofotomozaiek-middenschalig-winteropnamen" target="_blank" rel="noopener">Digitaal Vlaanderen aerial imagery</a>. Confirm row numbers on site. Routing geometry © OpenStreetMap contributors.</p>`);
 }
 async function shareDestination() {
   const pin=gps.pinFor(selected);
   const scope=!pin?'Terminal overview only':!pin.automatic?'Personal pin excluded':isAreaEntry(pin)?'Area entrance':isAreaApproach(pin)?'Area approach':pin.routingScope==='terminal-internal'?'Inside terminal only':pin.scope==='parking-group-approach'?'Shared approach':'Parking approach';
-  const text=`QuayPin · ${parkingArea(selected)} · ${selected.parking.code}${selected.approachName?` · ${selected.approachName}`:''}${selected.line?` · line ${selected.line}`:''} · ${scope}${pin?.routingScope==='terminal-internal'&&isAreaApproach(pin)?' · Inside Nissan only':''}${selected.map.historical?' · Older plan':''}`;
+  const text=`PortWay · ${parkingArea(selected)} · ${selected.parking.code}${selected.approachName?` · ${selected.approachName}`:''}${selected.line?` · line ${selected.line}`:''} · ${scope}${pin?.routingScope==='terminal-internal'&&isAreaApproach(pin)?' · Inside Nissan only':''}${selected.map.historical?' · Older plan':''}`;
   const url=location.href;
-  if(navigator.share){try{await navigator.share({title:'QuayPin destination',text,url});return;}catch(e){if(e.name==='AbortError')return;}}
+  if(navigator.share){try{await navigator.share({title:'PortWay destination',text,url});return;}catch(e){if(e.name==='AbortError')return;}}
   try{await navigator.clipboard.writeText(url);toast('Destination link copied. It opens this parking and keeps the line reference.');}catch{dialog(`<h2>Share this destination</h2><p>${esc(text)}</p><p>Copy the link below. Other devices need access to the server hosting this app.</p><input aria-label="Destination link" readonly value="${esc(url)}" style="width:100%;padding:10px">`);}
 }
 async function offlineSetup() {
-  if(!('serviceWorker' in navigator)){ $('offline-status').textContent='Offline maps not supported';return; }
-  try {
-    await navigator.serviceWorker.register('./sw.js');
-    await navigator.serviceWorker.ready;
-    $('offline-status').textContent=navigator.onLine?'Maps saved offline':'Offline · saved maps';
-  } catch { $('offline-status').textContent='Offline download unavailable'; }
+  const status=$('offline-status'),workers=navigator.serviceWorker;
+  if(!workers){status.textContent='Offline maps not supported';return;}
+  // serviceWorker.ready can still refer to the previous shell while the new
+  // files download. Ask the controlling worker before promising offline use.
+  let saved=false;
+  const render=()=>{
+    status.textContent=saved?(navigator.onLine?'Maps saved offline':'Offline · saved maps'):
+      (navigator.onLine?'Preparing offline maps…':'Offline · update pending');
+  };
+  const check=()=>{
+    saved=false;render();
+    workers.controller?.postMessage('portway:check-offline');
+  };
+  workers.addEventListener('message',event=>{
+    if(event.source!==workers.controller||event.data!=='portway:offline-ready')return;
+    saved=true;render();
+  });
+  workers.addEventListener('controllerchange',check);
+  window.addEventListener('online',check);
+  window.addEventListener('offline',render);
+  try{
+    await workers.register('./sw.js');
+    await workers.ready;
+    check();
+  }catch{
+    if(workers.controller)check();
+    else status.textContent='Offline download unavailable';
+  }
 }
-let installPrompt;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('install').hidden=false;});
-$('install').onclick=async()=>{if(installPrompt){await installPrompt.prompt();installPrompt=null;$('install').hidden=true;}};
-window.addEventListener('online',()=>$('offline-status').textContent=navigator.serviceWorker?.controller?'Maps saved offline':'Online');
-window.addEventListener('offline',()=>$('offline-status').textContent=navigator.serviceWorker?.controller?'Offline · saved maps':'Offline');
+setupShortcuts();
 
 try {
   const responses=await Promise.all([fetch('./data.json'),fetch('./destinations.json'),fetch('./terminals.json')]);
@@ -417,7 +436,7 @@ try {
   $('all-parkings').onclick=()=>viewMapArea();
   $('zoom-in').onclick=()=>map.zoomIn(undefined,{animate:satellite.state!=='ready'});$('zoom-out').onclick=()=>map.zoomOut(undefined,{animate:satellite.state!=='ready'});$('fit-map').onclick=()=>{if(!gps.fitRoute())fit();};$('locate').onclick=()=>gps.start();$('live-gps-start').onclick=()=>gps.start();
   $('about').onclick=showAbout;
-  document.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();$('destination').focus();}if(e.key==='Escape'&&!$('info-dialog').open){if(document.body.classList.contains('searching')){closeSearch();$('destination').blur();}else clearDestination();}});
+  document.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();$('destination').focus();}if(e.key==='Escape'&&!document.querySelector('dialog[open]')){if(document.body.classList.contains('searching')){closeSearch();$('destination').blur();}else clearDestination();}});
   const params=new URL(location.href).searchParams, m=atlas.maps.find(m=>m.id===params.get('map'));
   const p=m?.parkings.find(p=>normalizeCode(p.code)===normalizeCode(params.get('parking')));
   if(m&&p){const line=params.get('line');choose({map:m,parking:p,line:/^[1-9]\d{0,3}$/.test(line??'')?line:null,approach:params.get('approach')},false);}

@@ -37,7 +37,7 @@ export function createMapUI({getMap}) {
   $('close-settings').onclick=()=>{closeOptions();options.focus();};
   document.addEventListener('pointerdown',e=>{if(!panel.hidden&&!panel.contains(e.target)&&!options.contains(e.target))closeOptions();});
   document.addEventListener('keydown',e=>{
-    if(e.key!=='Escape'||$('info-dialog').open)return;
+    if(e.key!=='Escape'||document.querySelector('dialog[open]'))return;
     if(!panel.hidden){e.preventDefault();e.stopImmediatePropagation();closeOptions();options.focus();return;}
     if(expanded||Date.now()-lastNativeExit<300){e.preventDefault();e.stopImmediatePropagation();exit();fullscreen.focus();}
   },true);

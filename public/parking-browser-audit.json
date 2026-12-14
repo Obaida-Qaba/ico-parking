@@ -1,30 +1,30 @@
 {
-  "base": "http://127.0.0.1:4175",
-  "generatedAt": "2026-11-20T13:53:18.606Z",
+  "base": "http://127.0.0.1:4181",
+  "generatedAt": "2026-12-14T22:08:01.675Z",
   "inputHashFormat": "SHA256 of JSON.stringify(JSON.parse(file)); whitespace and line endings ignored.",
   "inputSHA256": {
-    "data.json": "6c2c25ee56e97691e2a6b9b43b6f93f36165cc0450a0cee5407c9abf67dd7970",
-    "destinations.json": "7eb2ed971bf6b56605484437483738d6de735cbf1db24b899d14d791a2ab8fc2",
-    "roads.json": "ac53a02eba3d5ad0821dcb036c83be7c3106458acadaf4c8fd97e23430088b4e"
+    "data.json": "b07d0fd5a7bb18dad3a31dcfa3a550aea7676ce83f41d9373b5e597000eca9c1",
+    "destinations.json": "364ec7a4fffa66ea008d6b03c0b2f5ca5892637dd3df615a9a214e19ab11b6e6",
+    "roads.json": "0f6aca537a8b532b473c60fec538cada3cd784dc2eb1586498bb2c3e7efbfde4"
   },
   "servedInputSHA256": {
-    "data.json": "6c2c25ee56e97691e2a6b9b43b6f93f36165cc0450a0cee5407c9abf67dd7970",
-    "destinations.json": "7eb2ed971bf6b56605484437483738d6de735cbf1db24b899d14d791a2ab8fc2",
-    "roads.json": "ac53a02eba3d5ad0821dcb036c83be7c3106458acadaf4c8fd97e23430088b4e"
+    "data.json": "b07d0fd5a7bb18dad3a31dcfa3a550aea7676ce83f41d9373b5e597000eca9c1",
+    "destinations.json": "364ec7a4fffa66ea008d6b03c0b2f5ca5892637dd3df615a9a214e19ab11b6e6",
+    "roads.json": "0f6aca537a8b532b473c60fec538cada3cd784dc2eb1586498bb2c3e7efbfde4"
   },
   "servedFinalSHA256": {
-    "data.json": "6c2c25ee56e97691e2a6b9b43b6f93f36165cc0450a0cee5407c9abf67dd7970",
-    "destinations.json": "7eb2ed971bf6b56605484437483738d6de735cbf1db24b899d14d791a2ab8fc2",
-    "roads.json": "ac53a02eba3d5ad0821dcb036c83be7c3106458acadaf4c8fd97e23430088b4e"
+    "data.json": "b07d0fd5a7bb18dad3a31dcfa3a550aea7676ce83f41d9373b5e597000eca9c1",
+    "destinations.json": "364ec7a4fffa66ea008d6b03c0b2f5ca5892637dd3df615a9a214e19ab11b6e6",
+    "roads.json": "0f6aca537a8b532b473c60fec538cada3cd784dc2eb1586498bb2c3e7efbfde4"
   },
   "inputStable": true,
-  "allSourceReferences": 713,
-  "allChoices": 717,
-  "checked": 717,
+  "allSourceReferences": 725,
+  "allChoices": 729,
+  "checked": 729,
   "completeRun": true,
   "uiFailures": 0,
-  "missingDestinations": 134,
-  "limitedRoutingChoices": 13,
+  "missingDestinations": 5,
+  "limitedRoutingChoices": 16,
   "results": [
     {
       "key": "bastenaken:AA1",
@@ -190,21 +190,21 @@
     },
     {
       "key": "bastenaken:BDA",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 522.9277786052508
     },
     {
       "key": "bastenaken:BDR",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 1005.5362230628655
     },
     {
       "key": "bastenaken:BE1",
@@ -379,12 +379,12 @@
     },
     {
       "key": "bastenaken:BWH",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 522.9277786052508
     },
     {
       "key": "bastenaken:CA1",
@@ -415,30 +415,30 @@
     },
     {
       "key": "bastenaken:CH1",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 372.8287008070726
     },
     {
       "key": "bastenaken:CLT1",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 166.03013617741814
     },
     {
       "key": "bastenaken:CLT2",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 166.03013617741814
     },
     {
       "key": "bastenaken:DA1",
@@ -451,12 +451,12 @@
     },
     {
       "key": "bastenaken:DB4",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 452.0493282954267
     },
     {
       "key": "bastenaken:DC1",
@@ -469,30 +469,30 @@
     },
     {
       "key": "bastenaken:DFX",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 462.10701989236793
     },
     {
       "key": "bastenaken:DH1",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 372.8287008070726
     },
     {
       "key": "bastenaken:DLT",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 189.1315833144715
     },
     {
       "key": "bastenaken:EA1",
@@ -523,21 +523,21 @@
     },
     {
       "key": "bastenaken:EC2",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 363.23293102700825
     },
     {
       "key": "bastenaken:EC3",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 363.23293102700825
     },
     {
       "key": "bastenaken:ED1",
@@ -550,30 +550,30 @@
     },
     {
       "key": "bastenaken:ED2",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 362.86067773034586
     },
     {
       "key": "bastenaken:ED3",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 362.86067773034586
     },
     {
       "key": "bastenaken:ED4",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 362.86067773034586
     },
     {
       "key": "bastenaken:EE1",
@@ -586,39 +586,39 @@
     },
     {
       "key": "bastenaken:EE2",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 425.81495039545473
     },
     {
       "key": "bastenaken:EE3",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 425.81495039545473
     },
     {
       "key": "bastenaken:EE4",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 425.81495039545473
     },
     {
       "key": "bastenaken:EFX",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 681.9460065251036
     },
     {
       "key": "bastenaken:FA1",
@@ -640,30 +640,30 @@
     },
     {
       "key": "bastenaken:FC1",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 684.217508817005
     },
     {
       "key": "bastenaken:FC2",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 684.217508817005
     },
     {
       "key": "bastenaken:FC3",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 684.217508817005
     },
     {
       "key": "bastenaken:FD1",
@@ -676,75 +676,75 @@
     },
     {
       "key": "bastenaken:FD2",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 655.8526802007818
     },
     {
       "key": "bastenaken:FD3",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 655.8526802007818
     },
     {
       "key": "bastenaken:FD4",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 655.8526802007818
     },
     {
       "key": "bastenaken:FE1",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 744.9729903092881
     },
     {
       "key": "bastenaken:FE2",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 744.9729903092881
     },
     {
       "key": "bastenaken:FE3",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 744.9729903092881
     },
     {
       "key": "bastenaken:FE4",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 744.9729903092881
     },
     {
       "key": "bastenaken:FFX",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 681.9460065251036
     },
     {
       "key": "bastenaken:GA1",
@@ -847,30 +847,30 @@
     },
     {
       "key": "bastenaken:GE3",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 904.5091210855686
     },
     {
       "key": "bastenaken:GE4",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 904.5091210855686
     },
     {
       "key": "bastenaken:GFX",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 841.5888132329169
     },
     {
       "key": "bastenaken:HA1",
@@ -955,12 +955,12 @@
     },
     {
       "key": "bastenaken:HFX",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 993.415779459343
     },
     {
       "key": "bastenaken:IA1",
@@ -1450,21 +1450,21 @@
     },
     {
       "key": "bastenaken:PRE",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 908.6029199572464
     },
     {
       "key": "bastenaken:TES",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 166.03013617741814
     },
     {
       "key": "bastenaken:TP10",
@@ -1554,7 +1554,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 1097.693150713791
+      "distanceMetres": 1167.9860914074757
     },
     {
       "key": "hanze:H10",
@@ -1563,7 +1563,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 524.4761827034075
+      "distanceMetres": 594.7691233970919
     },
     {
       "key": "hanze:H11",
@@ -1572,7 +1572,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 454.0782245003243
+      "distanceMetres": 524.3711651940088
     },
     {
       "key": "hanze:H12",
@@ -1581,7 +1581,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 383.6800177599219
+      "distanceMetres": 453.97295845360634
     },
     {
       "key": "hanze:H13",
@@ -1590,7 +1590,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 213.3419958950415
+      "distanceMetres": 261.4690378079788
     },
     {
       "key": "hanze:H14",
@@ -1599,7 +1599,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 258.62580400485393
+      "distanceMetres": 328.9187446985384
     },
     {
       "key": "hanze:H15",
@@ -1608,7 +1608,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 183.6816372687316
+      "distanceMetres": 257.0460673966382
     },
     {
       "key": "hanze:H16",
@@ -1617,7 +1617,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 173.50505009076846
+      "distanceMetres": 246.86948021867505
     },
     {
       "key": "hanze:H17",
@@ -1626,7 +1626,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 243.90414304898383
+      "distanceMetres": 317.2685731768904
     },
     {
       "key": "hanze:H18",
@@ -1635,7 +1635,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 313.86019060675875
+      "distanceMetres": 387.2246207346654
     },
     {
       "key": "hanze:H19",
@@ -1644,7 +1644,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 384.14844528237614
+      "distanceMetres": 457.5128754102828
     },
     {
       "key": "hanze:H2",
@@ -1653,7 +1653,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 1030.9535075059507
+      "distanceMetres": 1101.2464481996353
     },
     {
       "key": "hanze:H20",
@@ -1662,7 +1662,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 433.5301326510487
+      "distanceMetres": 506.89456277895533
     },
     {
       "key": "hanze:H21",
@@ -1671,7 +1671,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 243.44848349489519
+      "distanceMetres": 316.8129136228018
     },
     {
       "key": "hanze:H22",
@@ -1680,7 +1680,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 232.84984706095477
+      "distanceMetres": 306.21427718886133
     },
     {
       "key": "hanze:H23",
@@ -1689,7 +1689,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 303.25129588665294
+      "distanceMetres": 376.6157260145595
     },
     {
       "key": "hanze:H24",
@@ -1698,7 +1698,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 402.35112237463784
+      "distanceMetres": 475.7155525025444
     },
     {
       "key": "hanze:H25",
@@ -1707,7 +1707,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 557.3478818040189
+      "distanceMetres": 630.7123119319256
     },
     {
       "key": "hanze:H26",
@@ -1716,7 +1716,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 528.0111332892632
+      "distanceMetres": 601.3755634171697
     },
     {
       "key": "hanze:H27",
@@ -1725,7 +1725,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 371.38331865332873
+      "distanceMetres": 444.7477487812353
     },
     {
       "key": "hanze:H28",
@@ -1734,7 +1734,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 701.5666118445599
+      "distanceMetres": 774.9310419724665
     },
     {
       "key": "hanze:H29",
@@ -1743,7 +1743,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 701.5666118445599
+      "distanceMetres": 774.9310419724665
     },
     {
       "key": "hanze:H3",
@@ -1752,7 +1752,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 963.281074691401
+      "distanceMetres": 1033.5740153850854
     },
     {
       "key": "hanze:H30",
@@ -1761,7 +1761,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 890.8151843268265
+      "distanceMetres": 964.1796144547332
     },
     {
       "key": "hanze:H31",
@@ -1770,7 +1770,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 930.72833461996
+      "distanceMetres": 1004.0927647478667
     },
     {
       "key": "hanze:H4",
@@ -1779,7 +1779,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 896.0801013106426
+      "distanceMetres": 966.373042004327
     },
     {
       "key": "hanze:H45",
@@ -1788,7 +1788,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 927.4696840433252
+      "distanceMetres": 1000.8341141712318
     },
     {
       "key": "hanze:H5",
@@ -1797,7 +1797,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 815.5640280436126
+      "distanceMetres": 885.8569687372969
     },
     {
       "key": "hanze:H6",
@@ -1806,7 +1806,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 741.4824739969382
+      "distanceMetres": 811.7754146906226
     },
     {
       "key": "hanze:H60",
@@ -1815,7 +1815,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 419.57941224269433
+      "distanceMetres": 346.21498211478774
     },
     {
       "key": "hanze:H61",
@@ -1824,7 +1824,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 1097.6931507137915
+      "distanceMetres": 1167.986091407476
     },
     {
       "key": "hanze:H62",
@@ -1833,7 +1833,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 140.04888953796868
+      "distanceMetres": 188.175931450906
     },
     {
       "key": "hanze:H63",
@@ -1842,7 +1842,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 209.27488225248294
+      "distanceMetres": 257.40192416542027
     },
     {
       "key": "hanze:H64",
@@ -1851,16 +1851,16 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 386.03048673282274
+      "distanceMetres": 434.15752864575995
     },
     {
       "key": "hanze:H69",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 544.1040717496093
     },
     {
       "key": "hanze:H7",
@@ -1869,7 +1869,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 912.0383889610239
+      "distanceMetres": 982.3313296547083
     },
     {
       "key": "hanze:H8",
@@ -1878,7 +1878,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 635.0507862712416
+      "distanceMetres": 705.343726964926
     },
     {
       "key": "hanze:HH1",
@@ -1887,7 +1887,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 588.533652733147
+      "distanceMetres": 658.8265934268314
     },
     {
       "key": "hanze:HH2",
@@ -1896,7 +1896,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 513.7009441925444
+      "distanceMetres": 583.9938848862289
     },
     {
       "key": "hanze:HH3",
@@ -1905,7 +1905,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 443.9672272336069
+      "distanceMetres": 514.2601679272914
     },
     {
       "key": "hanze:HH4",
@@ -1914,7 +1914,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 379.2223478944902
+      "distanceMetres": 449.5152885881747
     },
     {
       "key": "hanze:HH5",
@@ -1923,7 +1923,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 318.3316082983651
+      "distanceMetres": 388.62454899204954
     },
     {
       "key": "hanze:HH6",
@@ -1932,7 +1932,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 492.53759296738536
+      "distanceMetres": 565.9020230952918
     },
     {
       "key": "nissan:V@middle",
@@ -1941,7 +1941,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 421.06269309951693
+      "distanceMetres": 421.1412652223879
     },
     {
       "key": "nissan:V@roadside",
@@ -1950,7 +1950,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 315.54941602805195
+      "distanceMetres": 326.0456942222694
     },
     {
       "key": "nissan:V@west",
@@ -1959,7 +1959,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 539.276544589887
+      "distanceMetres": 533.307335233141
     },
     {
       "key": "nissan:VA",
@@ -1968,7 +1968,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 895.3202998590033
+      "distanceMetres": 863.480086283944
     },
     {
       "key": "nissan:VAX",
@@ -1977,16 +1977,16 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 895.3202998590033
+      "distanceMetres": 863.480086283944
     },
     {
       "key": "nissan:VB",
-      "hasBuiltInRoute": false,
-      "routingScope": null,
+      "hasBuiltInRoute": true,
+      "routingScope": "terminal-internal",
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 556.744260639986
     },
     {
       "key": "nissan:VC",
@@ -1995,7 +1995,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 401.9987527546058
+      "distanceMetres": 401.0939054523271
     },
     {
       "key": "nissan:VD",
@@ -2004,7 +2004,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 308.34830731577574
+      "distanceMetres": 297.5961085228754
     },
     {
       "key": "nissan:VE",
@@ -2013,25 +2013,25 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 422.3114259048839
+      "distanceMetres": 416.9776305740519
     },
     {
       "key": "nissan:VF",
-      "hasBuiltInRoute": false,
-      "routingScope": null,
+      "hasBuiltInRoute": true,
+      "routingScope": "terminal-internal",
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 639.5192279412208
     },
     {
       "key": "nissan:VG",
-      "hasBuiltInRoute": false,
-      "routingScope": null,
+      "hasBuiltInRoute": true,
+      "routingScope": "terminal-internal",
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 150.899859760943
     },
     {
       "key": "nissan:VH001",
@@ -2040,7 +2040,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 630.28575869821
+      "distanceMetres": 604.2622552324909
     },
     {
       "key": "nissan:VH002",
@@ -2049,7 +2049,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 525.2652643702113
+      "distanceMetres": 513.5048769844207
     },
     {
       "key": "nissan:VK",
@@ -2058,7 +2058,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 201.216754788363
+      "distanceMetres": 198.1717050124103
     },
     {
       "key": "nissan:VZ001",
@@ -2067,7 +2067,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 315.54941602805195
+      "distanceMetres": 326.0456942222694
     },
     {
       "key": "nissan:VZ002",
@@ -2076,34 +2076,34 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 604.3305920984609
+      "distanceMetres": 552.3389954247733
     },
     {
       "key": "north:A1",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 96.97188533073077
     },
     {
       "key": "north:A23",
       "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 83.65914660840227
+      "distanceMetres": 328.2004589000934
     },
     {
       "key": "north:A46",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 411.6671141424474
     },
     {
       "key": "north:AA",
@@ -2125,39 +2125,39 @@
     },
     {
       "key": "north:B",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 100.48893899224798
     },
     {
       "key": "north:B1",
       "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 178.6345207029885
+      "distanceMetres": 195.0247826137959
     },
     {
       "key": "north:B23",
       "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 178.6345207029885
+      "distanceMetres": 404.8710934427198
     },
     {
       "key": "north:B46",
       "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 178.6345207029885
+      "distanceMetres": 533.0389230082063
     },
     {
       "key": "north:BA",
@@ -2242,39 +2242,39 @@
     },
     {
       "key": "north:DRA001",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 141.90587453067047
     },
     {
       "key": "north:DRA002",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 194.60988901493005
     },
     {
       "key": "north:DRA003",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 468.2256086160294
     },
     {
       "key": "north:DRQ",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 1040.0134993171448
     },
     {
       "key": "north:DRU",
@@ -2368,12 +2368,12 @@
     },
     {
       "key": "north:KA",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 1692.022217651112
     },
     {
       "key": "north:KB",
@@ -2413,12 +2413,12 @@
     },
     {
       "key": "north:KE",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 1692.022217651112
     },
     {
       "key": "north:L",
@@ -2779,6 +2779,69 @@
       "areaApproachOnly": false,
       "uiPassed": true,
       "distanceMetres": 522.9277786052508
+    },
+    {
+      "key": "south:ALD1",
+      "hasBuiltInRoute": true,
+      "routingScope": null,
+      "areaEntryOnly": false,
+      "areaApproachOnly": true,
+      "uiPassed": true,
+      "distanceMetres": 4123.881109456265
+    },
+    {
+      "key": "south:ALD2",
+      "hasBuiltInRoute": true,
+      "routingScope": null,
+      "areaEntryOnly": false,
+      "areaApproachOnly": true,
+      "uiPassed": true,
+      "distanceMetres": 4123.881109456265
+    },
+    {
+      "key": "south:ALD3",
+      "hasBuiltInRoute": true,
+      "routingScope": null,
+      "areaEntryOnly": false,
+      "areaApproachOnly": true,
+      "uiPassed": true,
+      "distanceMetres": 4123.881109456265
+    },
+    {
+      "key": "south:ALD4",
+      "hasBuiltInRoute": true,
+      "routingScope": null,
+      "areaEntryOnly": false,
+      "areaApproachOnly": true,
+      "uiPassed": true,
+      "distanceMetres": 4123.881109456265
+    },
+    {
+      "key": "south:ALD5",
+      "hasBuiltInRoute": true,
+      "routingScope": null,
+      "areaEntryOnly": false,
+      "areaApproachOnly": true,
+      "uiPassed": true,
+      "distanceMetres": 4123.881109456265
+    },
+    {
+      "key": "south:ALD6",
+      "hasBuiltInRoute": true,
+      "routingScope": null,
+      "areaEntryOnly": false,
+      "areaApproachOnly": true,
+      "uiPassed": true,
+      "distanceMetres": 4123.881109456265
+    },
+    {
+      "key": "south:ALD7",
+      "hasBuiltInRoute": true,
+      "routingScope": null,
+      "areaEntryOnly": false,
+      "areaApproachOnly": true,
+      "uiPassed": true,
+      "distanceMetres": 4123.881109456265
     },
     {
       "key": "south:BA1",
@@ -3430,21 +3493,21 @@
     },
     {
       "key": "south:DFX",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 462.10701989236793
     },
     {
       "key": "south:DRALD",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 4123.881109456265
     },
     {
       "key": "south:DRFLX",
@@ -3472,6 +3535,60 @@
       "areaApproachOnly": false,
       "uiPassed": true,
       "distanceMetres": 2783.6961830622654
+    },
+    {
+      "key": "south:DRT001",
+      "hasBuiltInRoute": true,
+      "routingScope": null,
+      "areaEntryOnly": false,
+      "areaApproachOnly": true,
+      "uiPassed": true,
+      "distanceMetres": 3608.699404348784
+    },
+    {
+      "key": "south:DRT002",
+      "hasBuiltInRoute": true,
+      "routingScope": null,
+      "areaEntryOnly": false,
+      "areaApproachOnly": true,
+      "uiPassed": true,
+      "distanceMetres": 3608.699404348784
+    },
+    {
+      "key": "south:DRT003",
+      "hasBuiltInRoute": true,
+      "routingScope": null,
+      "areaEntryOnly": false,
+      "areaApproachOnly": true,
+      "uiPassed": true,
+      "distanceMetres": 3417.0310340425312
+    },
+    {
+      "key": "south:DRT004",
+      "hasBuiltInRoute": true,
+      "routingScope": null,
+      "areaEntryOnly": false,
+      "areaApproachOnly": true,
+      "uiPassed": true,
+      "distanceMetres": 3417.0310340425312
+    },
+    {
+      "key": "south:DRT005",
+      "hasBuiltInRoute": true,
+      "routingScope": null,
+      "areaEntryOnly": false,
+      "areaApproachOnly": true,
+      "uiPassed": true,
+      "distanceMetres": 3417.0310340425312
+    },
+    {
+      "key": "south:DRT006",
+      "hasBuiltInRoute": true,
+      "routingScope": null,
+      "areaEntryOnly": false,
+      "areaApproachOnly": true,
+      "uiPassed": true,
+      "distanceMetres": 3417.0310340425312
     },
     {
       "key": "south:DRTOY",
@@ -3538,12 +3655,12 @@
     },
     {
       "key": "south:EFX",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 681.9460065251036
     },
     {
       "key": "south:FA1",
@@ -3574,12 +3691,12 @@
     },
     {
       "key": "south:FFX",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 681.9460065251036
     },
     {
       "key": "south:GA1",
@@ -3682,12 +3799,12 @@
     },
     {
       "key": "south:GFX",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 841.5888132329169
     },
     {
       "key": "south:H1",
@@ -3946,9 +4063,9 @@
       "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 2521.5871931120123
+      "distanceMetres": 2522.8738537546847
     },
     {
       "key": "south:H51A",
@@ -4027,18 +4144,18 @@
       "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 2550.411189543035
+      "distanceMetres": 2522.8738537546847
     },
     {
       "key": "south:H54",
       "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 2454.940542747302
+      "distanceMetres": 2452.6879886071065
     },
     {
       "key": "south:H6",
@@ -4065,7 +4182,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 3308.927854473981
+      "distanceMetres": 3382.2922846018873
     },
     {
       "key": "south:H62",
@@ -4117,9 +4234,9 @@
       "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 3448.5609707182216
+      "distanceMetres": 3321.5465485814657
     },
     {
       "key": "south:H71",
@@ -4162,54 +4279,54 @@
       "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 3727.5951849982725
+      "distanceMetres": 3549.7299636719013
     },
     {
       "key": "south:H81",
       "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 3727.5951849982725
+      "distanceMetres": 3549.7299636719013
     },
     {
       "key": "south:H82",
       "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 3727.5951849982725
+      "distanceMetres": 3479.697336086877
     },
     {
       "key": "south:H83",
       "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 3727.5951849982725
+      "distanceMetres": 3479.697336086877
     },
     {
       "key": "south:H84",
       "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 3727.5951849982725
+      "distanceMetres": 3410.1491703099496
     },
     {
       "key": "south:H85",
       "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 3727.5951849982725
+      "distanceMetres": 3410.1491703099496
     },
     {
       "key": "south:HA1",
@@ -4294,12 +4411,12 @@
     },
     {
       "key": "south:HFX",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 993.415779459343
     },
     {
       "key": "south:HH1",
@@ -4833,15 +4950,6 @@
       "distanceMetres": 1561.5343013008942
     },
     {
-      "key": "south:MAX",
-      "hasBuiltInRoute": true,
-      "routingScope": null,
-      "areaEntryOnly": false,
-      "areaApproachOnly": false,
-      "uiPassed": true,
-      "distanceMetres": 654.9153245680301
-    },
-    {
       "key": "south:ME1",
       "hasBuiltInRoute": true,
       "routingScope": null,
@@ -4980,91 +5088,91 @@
       "key": "toyota:A01",
       "hasBuiltInRoute": true,
       "routingScope": null,
-      "areaEntryOnly": true,
-      "areaApproachOnly": false,
+      "areaEntryOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 726.1730054241884
+      "distanceMetres": 688.3808381999204
     },
     {
       "key": "toyota:A01PPO",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 688.3808381999204
     },
     {
       "key": "toyota:A02",
       "hasBuiltInRoute": true,
       "routingScope": null,
-      "areaEntryOnly": true,
-      "areaApproachOnly": false,
+      "areaEntryOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 726.1730054241884
+      "distanceMetres": 688.3808381999204
     },
     {
       "key": "toyota:A03",
       "hasBuiltInRoute": true,
       "routingScope": null,
-      "areaEntryOnly": true,
-      "areaApproachOnly": false,
+      "areaEntryOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 726.1730054241884
+      "distanceMetres": 688.3808381999204
     },
     {
       "key": "toyota:A04",
       "hasBuiltInRoute": true,
       "routingScope": null,
-      "areaEntryOnly": true,
-      "areaApproachOnly": false,
+      "areaEntryOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 726.1730054241884
+      "distanceMetres": 688.3808381999204
     },
     {
       "key": "toyota:A05",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 688.3808381999204
     },
     {
       "key": "toyota:A06",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 688.3808381999204
     },
     {
       "key": "toyota:A07",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 688.3808381999204
     },
     {
       "key": "toyota:A08",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 688.3808381999204
     },
     {
       "key": "toyota:A09",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 688.3808381999204
     },
     {
       "key": "toyota:B01",
@@ -5073,7 +5181,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 573.5774651275997
+      "distanceMetres": 535.7852979033316
     },
     {
       "key": "toyota:B02",
@@ -5082,7 +5190,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 573.5774651275997
+      "distanceMetres": 535.7852979033316
     },
     {
       "key": "toyota:B03",
@@ -5091,7 +5199,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 573.5774651275997
+      "distanceMetres": 535.7852979033316
     },
     {
       "key": "toyota:B04",
@@ -5100,7 +5208,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 573.5774651275997
+      "distanceMetres": 535.7852979033316
     },
     {
       "key": "toyota:B05",
@@ -5109,7 +5217,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 573.5774651275997
+      "distanceMetres": 535.7852979033316
     },
     {
       "key": "toyota:B06",
@@ -5118,7 +5226,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 573.5774651275997
+      "distanceMetres": 535.7852979033316
     },
     {
       "key": "toyota:B07",
@@ -5127,7 +5235,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 573.5774651275997
+      "distanceMetres": 535.7852979033316
     },
     {
       "key": "toyota:B08",
@@ -5136,7 +5244,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 573.5774651275997
+      "distanceMetres": 535.7852979033316
     },
     {
       "key": "toyota:B09",
@@ -5145,7 +5253,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 573.5774651275997
+      "distanceMetres": 535.7852979033316
     },
     {
       "key": "toyota:B10",
@@ -5154,7 +5262,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 573.5774651275997
+      "distanceMetres": 535.7852979033316
     },
     {
       "key": "toyota:C01",
@@ -5163,7 +5271,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 573.5774651275997
+      "distanceMetres": 535.7852979033316
     },
     {
       "key": "toyota:C02",
@@ -5172,7 +5280,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 573.5774651275997
+      "distanceMetres": 535.7852979033316
     },
     {
       "key": "toyota:C03",
@@ -5181,7 +5289,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 573.5774651275997
+      "distanceMetres": 535.7852979033316
     },
     {
       "key": "toyota:C04",
@@ -5190,7 +5298,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 573.5774651275997
+      "distanceMetres": 535.7852979033316
     },
     {
       "key": "toyota:C05",
@@ -5199,7 +5307,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 573.5774651275997
+      "distanceMetres": 535.7852979033316
     },
     {
       "key": "toyota:C06",
@@ -5208,7 +5316,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 573.5774651275997
+      "distanceMetres": 535.7852979033316
     },
     {
       "key": "toyota:C07",
@@ -5217,7 +5325,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 573.5774651275997
+      "distanceMetres": 535.7852979033316
     },
     {
       "key": "toyota:C08",
@@ -5226,7 +5334,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 573.5774651275997
+      "distanceMetres": 535.7852979033316
     },
     {
       "key": "toyota:C09",
@@ -5235,7 +5343,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 573.5774651275997
+      "distanceMetres": 535.7852979033316
     },
     {
       "key": "toyota:C10",
@@ -5244,7 +5352,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 573.5774651275997
+      "distanceMetres": 535.7852979033316
     },
     {
       "key": "toyota:C11",
@@ -5253,7 +5361,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 573.5774651275997
+      "distanceMetres": 535.7852979033316
     },
     {
       "key": "toyota:C12",
@@ -5262,7 +5370,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 573.5774651275997
+      "distanceMetres": 535.7852979033316
     },
     {
       "key": "toyota:C13",
@@ -5271,7 +5379,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 573.5774651275997
+      "distanceMetres": 535.7852979033316
     },
     {
       "key": "toyota:D09",
@@ -5280,7 +5388,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 611.6994725981679
+      "distanceMetres": 573.9073053738998
     },
     {
       "key": "toyota:D10",
@@ -5289,7 +5397,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 611.6994725981679
+      "distanceMetres": 573.9073053738998
     },
     {
       "key": "toyota:D11",
@@ -5298,7 +5406,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 611.6994725981679
+      "distanceMetres": 573.9073053738998
     },
     {
       "key": "toyota:D12",
@@ -5307,7 +5415,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 611.6994725981679
+      "distanceMetres": 573.9073053738998
     },
     {
       "key": "toyota:D13",
@@ -5316,7 +5424,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 611.6994725981679
+      "distanceMetres": 573.9073053738998
     },
     {
       "key": "toyota:E09",
@@ -5325,7 +5433,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 611.6994725981679
+      "distanceMetres": 573.9073053738998
     },
     {
       "key": "toyota:E10",
@@ -5334,7 +5442,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 611.6994725981679
+      "distanceMetres": 573.9073053738998
     },
     {
       "key": "toyota:E11",
@@ -5343,7 +5451,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 611.6994725981679
+      "distanceMetres": 573.9073053738998
     },
     {
       "key": "toyota:E12",
@@ -5352,7 +5460,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 611.6994725981679
+      "distanceMetres": 573.9073053738998
     },
     {
       "key": "toyota:E13",
@@ -5361,7 +5469,7 @@
       "areaEntryOnly": false,
       "areaApproachOnly": true,
       "uiPassed": true,
-      "distanceMetres": 611.6994725981679
+      "distanceMetres": 573.9073053738998
     },
     {
       "key": "toyota:F00",
@@ -5370,7 +5478,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 809.3822071670685
+      "distanceMetres": 771.5900399428004
     },
     {
       "key": "toyota:F01",
@@ -5379,7 +5487,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 809.3822071670685
+      "distanceMetres": 771.5900399428004
     },
     {
       "key": "toyota:F02",
@@ -5388,7 +5496,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 809.3822071670685
+      "distanceMetres": 771.5900399428004
     },
     {
       "key": "toyota:F03",
@@ -5397,7 +5505,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 809.3822071670685
+      "distanceMetres": 771.5900399428004
     },
     {
       "key": "toyota:F04",
@@ -5406,7 +5514,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 809.3822071670685
+      "distanceMetres": 771.5900399428004
     },
     {
       "key": "toyota:F05",
@@ -5415,7 +5523,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 809.3822071670685
+      "distanceMetres": 771.5900399428004
     },
     {
       "key": "toyota:F06",
@@ -5424,7 +5532,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 809.3822071670685
+      "distanceMetres": 771.5900399428004
     },
     {
       "key": "toyota:F07",
@@ -5433,7 +5541,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 809.3822071670685
+      "distanceMetres": 771.5900399428004
     },
     {
       "key": "toyota:F08",
@@ -5442,7 +5550,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 809.3822071670685
+      "distanceMetres": 771.5900399428004
     },
     {
       "key": "toyota:F09",
@@ -5451,7 +5559,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 809.3822071670685
+      "distanceMetres": 771.5900399428004
     },
     {
       "key": "toyota:F10",
@@ -5460,7 +5568,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 809.3822071670685
+      "distanceMetres": 771.5900399428004
     },
     {
       "key": "toyota:F11",
@@ -5469,7 +5577,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 809.3822071670685
+      "distanceMetres": 771.5900399428004
     },
     {
       "key": "toyota:F12",
@@ -5478,7 +5586,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 809.3822071670685
+      "distanceMetres": 771.5900399428004
     },
     {
       "key": "toyota:F13",
@@ -5487,7 +5595,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 809.3822071670685
+      "distanceMetres": 771.5900399428004
     },
     {
       "key": "toyota:F14",
@@ -5496,7 +5604,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 809.3822071670685
+      "distanceMetres": 771.5900399428004
     },
     {
       "key": "toyota:G00",
@@ -5505,7 +5613,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 809.3822071670685
+      "distanceMetres": 771.5900399428004
     },
     {
       "key": "toyota:G01",
@@ -5514,7 +5622,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 809.3822071670685
+      "distanceMetres": 771.5900399428004
     },
     {
       "key": "toyota:G02",
@@ -5523,7 +5631,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 809.3822071670685
+      "distanceMetres": 771.5900399428004
     },
     {
       "key": "toyota:G03",
@@ -5532,7 +5640,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 809.3822071670685
+      "distanceMetres": 771.5900399428004
     },
     {
       "key": "toyota:G04",
@@ -5541,7 +5649,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 809.3822071670685
+      "distanceMetres": 771.5900399428004
     },
     {
       "key": "toyota:G05",
@@ -5550,7 +5658,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 809.3822071670685
+      "distanceMetres": 771.5900399428004
     },
     {
       "key": "toyota:G06",
@@ -5559,7 +5667,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 809.3822071670685
+      "distanceMetres": 771.5900399428004
     },
     {
       "key": "toyota:G07",
@@ -5568,7 +5676,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 809.3822071670685
+      "distanceMetres": 771.5900399428004
     },
     {
       "key": "toyota:G08",
@@ -5577,7 +5685,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 809.3822071670685
+      "distanceMetres": 771.5900399428004
     },
     {
       "key": "toyota:G09",
@@ -5586,7 +5694,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 809.3822071670685
+      "distanceMetres": 771.5900399428004
     },
     {
       "key": "toyota:G10",
@@ -5595,7 +5703,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 809.3822071670685
+      "distanceMetres": 771.5900399428004
     },
     {
       "key": "toyota:G11",
@@ -5604,7 +5712,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 809.3822071670685
+      "distanceMetres": 771.5900399428004
     },
     {
       "key": "toyota:G12",
@@ -5613,7 +5721,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 809.3822071670685
+      "distanceMetres": 771.5900399428004
     },
     {
       "key": "toyota:G13",
@@ -5622,7 +5730,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 809.3822071670685
+      "distanceMetres": 771.5900399428004
     },
     {
       "key": "toyota:G14",
@@ -5631,538 +5739,538 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 809.3822071670685
+      "distanceMetres": 771.5900399428004
     },
     {
       "key": "toyota:H01",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 227.94565468884846
     },
     {
       "key": "toyota:H02",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 227.94565468884846
     },
     {
       "key": "toyota:H03",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 227.94565468884846
     },
     {
       "key": "toyota:H04",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 227.94565468884846
     },
     {
       "key": "toyota:H05",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 227.94565468884846
     },
     {
       "key": "toyota:H06",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 495.0297663017878
     },
     {
       "key": "toyota:H07",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 495.0297663017878
     },
     {
       "key": "toyota:H08",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 495.0297663017878
     },
     {
       "key": "toyota:H09",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 628.584892143002
     },
     {
       "key": "toyota:H10",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 778.6170375821823
     },
     {
       "key": "toyota:H11",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 778.6170375821823
     },
     {
       "key": "toyota:H12",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 918.2465961984935
     },
     {
       "key": "toyota:H13",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 918.2465961984935
     },
     {
       "key": "toyota:H14",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 918.2465961984935
     },
     {
       "key": "toyota:I01",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 841.1826810045936
     },
     {
       "key": "toyota:I02",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 841.1826810045936
     },
     {
       "key": "toyota:I03",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 841.1826810045936
     },
     {
       "key": "toyota:I04",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 841.1826810045936
     },
     {
       "key": "toyota:I05",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 841.1826810045936
     },
     {
       "key": "toyota:I06",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 841.1826810045936
     },
     {
       "key": "toyota:I07",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 841.1826810045936
     },
     {
       "key": "toyota:I08",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 841.1826810045936
     },
     {
       "key": "toyota:I09",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 841.1826810045936
     },
     {
       "key": "toyota:I10",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 841.1826810045936
     },
     {
       "key": "toyota:I11",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 841.1826810045936
     },
     {
       "key": "toyota:I12",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 841.1826810045936
     },
     {
       "key": "toyota:I13",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 841.1826810045936
     },
     {
       "key": "toyota:I14",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 841.1826810045936
     },
     {
       "key": "toyota:I15",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 841.1826810045936
     },
     {
       "key": "toyota:I16",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 841.1826810045936
     },
     {
       "key": "toyota:I17",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 841.1826810045936
     },
     {
       "key": "toyota:J01",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 841.1826810045936
     },
     {
       "key": "toyota:J02",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 841.1826810045936
     },
     {
       "key": "toyota:J03",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 841.1826810045936
     },
     {
       "key": "toyota:J04",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 841.1826810045936
     },
     {
       "key": "toyota:J05",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 841.1826810045936
     },
     {
       "key": "toyota:J06",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 841.1826810045936
     },
     {
       "key": "toyota:J07",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 841.1826810045936
     },
     {
       "key": "toyota:J08",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 841.1826810045936
     },
     {
       "key": "toyota:J09",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 841.1826810045936
     },
     {
       "key": "toyota:J10",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 841.1826810045936
     },
     {
       "key": "toyota:J11",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 841.1826810045936
     },
     {
       "key": "toyota:J12",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 841.1826810045936
     },
     {
       "key": "toyota:J13",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 841.1826810045936
     },
     {
       "key": "toyota:J14",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 841.1826810045936
     },
     {
       "key": "toyota:J15",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 841.1826810045936
     },
     {
       "key": "toyota:J16",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 841.1826810045936
     },
     {
       "key": "toyota:J17",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 841.1826810045936
     },
     {
       "key": "toyota:P02",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 634.6370341469392
     },
     {
       "key": "toyota:P03",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 634.6370341469392
     },
     {
       "key": "toyota:P04",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 634.6370341469392
     },
     {
       "key": "toyota:P05",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 634.6370341469392
     },
     {
       "key": "toyota:P10",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 699.6377400708068
     },
     {
       "key": "toyota:P20",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 699.6377400708068
     },
     {
       "key": "toyota:P30",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 699.6377400708068
     },
     {
       "key": "toyota:P40",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 699.6377400708068
     },
     {
       "key": "toyota:P50",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 699.6377400708068
     },
     {
       "key": "toyota:P60",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 699.6377400708068
     },
     {
       "key": "toyota:P70",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 699.6377400708068
     },
     {
       "key": "toyota:R01",
@@ -6171,88 +6279,88 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 825.6227563024362
+      "distanceMetres": 787.8305890781681
     },
     {
       "key": "toyota:W01",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 412.04062281784564
     },
     {
       "key": "toyota:W02",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 412.04062281784564
     },
     {
       "key": "toyota:W03",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 412.04062281784564
     },
     {
       "key": "toyota:W04",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 412.04062281784564
     },
     {
       "key": "toyota:W05",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 412.04062281784564
     },
     {
       "key": "toyota:W06",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 412.04062281784564
     },
     {
       "key": "toyota:X02",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 412.04062281784564
     },
     {
       "key": "toyota:X04",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 412.04062281784564
     },
     {
       "key": "toyota:X06",
-      "hasBuiltInRoute": false,
+      "hasBuiltInRoute": true,
       "routingScope": null,
       "areaEntryOnly": false,
-      "areaApproachOnly": false,
+      "areaApproachOnly": true,
       "uiPassed": true,
-      "limitation": "Unverified position; geographic map only"
+      "distanceMetres": 412.04062281784564
     },
     {
       "key": "toyota:Y02",
@@ -6261,7 +6369,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 726.1730054241883
+      "distanceMetres": 688.3808381999203
     },
     {
       "key": "toyota:Y04",
@@ -6270,7 +6378,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 726.1730054241883
+      "distanceMetres": 688.3808381999203
     },
     {
       "key": "toyota:Y06",
@@ -6279,7 +6387,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 726.1730054241883
+      "distanceMetres": 688.3808381999203
     },
     {
       "key": "toyota:Y08",
@@ -6288,7 +6396,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 726.1730054241883
+      "distanceMetres": 688.3808381999203
     },
     {
       "key": "toyota:Y10",
@@ -6297,7 +6405,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 726.1730054241883
+      "distanceMetres": 688.3808381999203
     },
     {
       "key": "toyota:Y12",
@@ -6306,7 +6414,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 726.1730054241883
+      "distanceMetres": 688.3808381999203
     },
     {
       "key": "toyota:Y14",
@@ -6315,7 +6423,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 726.1730054241883
+      "distanceMetres": 688.3808381999203
     },
     {
       "key": "toyota:Y16",
@@ -6324,7 +6432,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 726.1730054241883
+      "distanceMetres": 688.3808381999203
     },
     {
       "key": "toyota:Y18",
@@ -6333,7 +6441,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 726.1730054241883
+      "distanceMetres": 688.3808381999203
     },
     {
       "key": "toyota:Y20",
@@ -6342,7 +6450,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 726.1730054241883
+      "distanceMetres": 688.3808381999203
     },
     {
       "key": "toyota:Y22",
@@ -6351,7 +6459,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 726.1730054241883
+      "distanceMetres": 688.3808381999203
     },
     {
       "key": "toyota:Y24",
@@ -6360,7 +6468,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 726.1730054241883
+      "distanceMetres": 688.3808381999203
     },
     {
       "key": "toyota:Y26",
@@ -6369,7 +6477,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 726.1730054241883
+      "distanceMetres": 688.3808381999203
     },
     {
       "key": "toyota:Y28",
@@ -6378,7 +6486,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 726.1730054241883
+      "distanceMetres": 688.3808381999203
     },
     {
       "key": "toyota:Y30",
@@ -6387,7 +6495,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 726.1730054241883
+      "distanceMetres": 688.3808381999203
     },
     {
       "key": "toyota:Y32",
@@ -6396,7 +6504,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 726.1730054241883
+      "distanceMetres": 688.3808381999203
     },
     {
       "key": "toyota:Y34",
@@ -6405,7 +6513,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 726.1730054241883
+      "distanceMetres": 688.3808381999203
     },
     {
       "key": "toyota:Y35",
@@ -6414,7 +6522,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 726.1730054241883
+      "distanceMetres": 688.3808381999203
     },
     {
       "key": "toyota:Y36",
@@ -6423,7 +6531,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 726.1730054241883
+      "distanceMetres": 688.3808381999203
     },
     {
       "key": "toyota:Y37",
@@ -6432,7 +6540,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 726.1730054241883
+      "distanceMetres": 688.3808381999203
     },
     {
       "key": "toyota:Y38",
@@ -6441,7 +6549,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 726.1730054241883
+      "distanceMetres": 688.3808381999203
     },
     {
       "key": "toyota:Z01",
@@ -6450,7 +6558,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 1159.877865471585
+      "distanceMetres": 1122.085698247317
     },
     {
       "key": "toyota:Z03",
@@ -6459,7 +6567,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 1217.9344200080295
+      "distanceMetres": 1180.1422527837615
     },
     {
       "key": "toyota:Z04",
@@ -6468,7 +6576,7 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 1217.9344200080295
+      "distanceMetres": 1180.1422527837615
     },
     {
       "key": "toyota:Z05",
@@ -6477,9 +6585,9 @@
       "areaEntryOnly": true,
       "areaApproachOnly": false,
       "uiPassed": true,
-      "distanceMetres": 1217.9344200080295
+      "distanceMetres": 1180.1422527837615
     }
   ],
-  "areaEntranceChoices": 127,
-  "areaApproachChoices": 62
+  "areaEntranceChoices": 123,
+  "areaApproachChoices": 222
 }

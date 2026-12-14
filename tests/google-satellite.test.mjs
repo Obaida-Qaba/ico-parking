@@ -161,3 +161,14 @@ test('destroy removes camera and browser listeners and ignores delayed initializ
  assert.equal(f.instances.length,0);assert.equal(f.frames.size,0);assert.equal(f.timers.size,0);
  map.fire('move');f.win.emit('online');await f.flush();assert.equal(f.instances.length,0);
 });
+
+test('returning from a layout to a different camera reuses the already rendered map without a second tiles event',async()=>{
+ const f=fixture(),map=leaflet();f.adapter.bind(map,true);await f.flush();
+ const native=f.instances[0];native.emit('tilesloaded');assert.equal(f.adapter.state,'ready');
+ f.adapter.bind(leaflet(),false);
+ const preview=leaflet();preview.center={lat:51.307,lng:3.214};preview.zoom=17.5;preview.bearing=0;
+ f.adapter.bind(preview,true);await f.flush();native.emit('idle');await f.runTimers();
+ assert.deepEqual(native.camera.center,preview.center);
+ assert.equal(f.adapter.state,'ready');assert.equal(f.instances.length,1);
+ f.adapter.destroy();
+});

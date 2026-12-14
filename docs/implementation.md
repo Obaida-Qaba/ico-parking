@@ -1,6 +1,6 @@
-# ICO parking navigator
+# QuayPin implementation history
 
-User instruction: start building a phone web app. Enter a parking such as H61 and an optional line such as 15. Cover the available ICO Zeebrugge maps.
+These notes describe earlier milestones. See the [release overview](../README.md) for the current interface, coverage, verification commands and outstanding field checks.
 
 ## Approach and scope
 

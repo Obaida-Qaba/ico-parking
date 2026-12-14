@@ -4,13 +4,23 @@ import {readFileSync} from 'node:fs';
 import {resolveDestination,destinationChoices} from '../public/destinations.mjs';
 const catalogue=JSON.parse(readFileSync(new URL('../public/destinations.json',import.meta.url)));
 const atlas=JSON.parse(readFileSync(new URL('../public/data.json',import.meta.url)));
-test('historical Toyota extrapolations into fenced gas facilities cannot remain automatic parking targets',()=>{
- for(const code of ['A05','A06','A07','A08','A09','A01PPO','P04','P05']){
-  const map=atlas.maps.find(m=>m.id==='toyota'),parking=map.parkings.find(p=>p.code===code);
+test('historical Toyota tank-yard extrapolations stay rejected even with an independent inside-fence area approach',()=>{
+ const exclusions=JSON.parse(readFileSync(new URL('../scripts/destination-evidence-exclusions.json',import.meta.url)));
+ const map=atlas.maps.find(m=>m.id==='toyota');
+ const rejected=['A05','A06','A07','A08','A09','A01PPO','P04','P05'];
+ assert.deepEqual(Object.keys(exclusions.excludedAutomaticDestinations).sort(),rejected.map(c=>'toyota:'+c).sort());
+ for(const code of rejected){
+  const parking=map.parkings.find(p=>p.code===code),pin=resolveDestination({map,parking},{},catalogue);
   assert.ok(parking,'the source reference stays searchable');
-  assert.equal(resolveDestination({map,parking},{},catalogue),null,code+' has no independently supported current parking target');
+  assert.match(exclusions.excludedAutomaticDestinations['toyota:'+code].reason,/Fluxys/);
+  assert.equal(pin.method,'multi-epoch-source-topology-road-approach');
+  assert.equal(pin.precision,'area-approach-only');assert.equal(pin.individualParkingVerified,false);
+  const position=code.startsWith('A')?[51.3044111,3.2367224]:[51.3041032,3.2433562];
+  assert.deepEqual([pin.lat,pin.lon],position);
+  assert.deepEqual([pin.labelPosition.lat,pin.labelPosition.lon],position);
+  assert.notEqual(pin.arrivalNode,'6847391526');
+  assert.equal(pin.matchModelPoint,undefined);
  }
- assert.equal(catalogue.destinations['toyota:A01']?.precision,'area-entry-only','A01 retains the independently confirmed shared area entrance, without claiming an individual bay');
 });
 test('current fitted C-row and H61 metadata retain the actual source glyph separately from fitting controls',()=>{
  const map=atlas.maps.find(m=>m.id==='south');

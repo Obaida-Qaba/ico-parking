@@ -2,6 +2,7 @@
 from pathlib import Path
 import xml.etree.ElementTree as ET
 import json, math, requests
+from refresh_nissan_roads import refresh
 
 ROOT=Path(__file__).resolve().parents[1]
 CACHE=ROOT/'scripts'/'geo'
@@ -119,11 +120,12 @@ for recipe in rules.get('mapPatches',[]):
     patches.append({'id':recipe['id'],'polygon':polygon,'fill':recipe['fill'],'reason':recipe['reason'],'source':recipe['source']})
 
 data={'source':'OpenStreetMap contributors with ICO terminal directions, scoped corrections and reviewed terminal-aisle alignment from official Flemish orthophoto','license':'ODbL 1.0','sourceUrl':'https://www.openstreetmap.org/copyright','retrieved':'2026-11-18',
-      'alignmentSource':{'name':'Digitaal Vlaanderen orthophoto','url':'https://geo.api.vlaanderen.be/OMWRGBMRVL/wms','flightDate':'2025-02-23','reviewed':'2026-11-18','scope':'North quay correction and Nissan internal aisles. Nissan public entrance transfer is unverified; not surveyed or live operational access.'},
+      'alignmentSource':{'name':'Digitaal Vlaanderen orthophoto','url':'https://geo.api.vlaanderen.be/OMWRGBMRVL/wms','flightDate':'2025-02-23','reviewed':'2026-11-18','scope':'North quay correction only.'},
       'trafficRevision':rules['revision'],
       'mapPatches':patches,
       'bounds':[[51.28,3.18],[51.35,3.26]],'ways':list(ways.values()),'restrictions':list(restrictions.values()),
       'note':'Mapped road geometry only. No inferred road links. Private roads assume authorized terminal access. Operational changes are not live.'}
+data=refresh(data,json.loads((ROOT/'scripts/nissan-road-corrections.json').read_text(encoding='utf-8')))
 (ROOT/'public'/'roads.json').write_text(json.dumps(data,separators=(',',':')),encoding='utf-8')
 print(len(ways),'motorable OSM ways,',len(restrictions),'node turn restrictions')
 print(len(rules['overrides']),'ICO traffic direction corrections and',len(rules.get('segmentExclusions',[]))+1,'scoped segment corrections applied')

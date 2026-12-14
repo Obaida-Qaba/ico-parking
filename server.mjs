@@ -19,4 +19,4 @@ const server=http.createServer(async(req,res)=>{
   }catch{res.writeHead(404);res.end('Not found');}
 });
 server.on('error',error=>{console.error(error.message);process.exit(1);});
-server.listen(port,host,()=>console.log(`Portway is running at http://${host}:${port}`));
+server.listen(port,host,()=>console.log(`QuayPin is running at http://${host}:${port}`));

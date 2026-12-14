@@ -16,11 +16,19 @@ PARKINGS = {p['code']: p for p in MAP['parkings']}
 WAYS = {w['id']: w for w in ROADS['ways']}
 NODES = {n: p for w in ROADS['ways'] for n, p in zip(w['nodes'], w['points'])}
 
+if (MAP['source'] != RULES['sourcePlan']['url'] or MAP['page'] != 6 or MAP['date'] != '02 Feb 2024'
+        or MAP['historical'] or (MAP['width'], MAP['height']) != (3300, 1620)):
+    raise ValueError('Nissan plan or crop changed. Review the parking matches.')
+if any(n.startswith('portway-nissan-') for w in ROADS['ways']
+       if w['id'] not in {lane['id'] for lane in RULES['additions']} for n in w['nodes']):
+    raise ValueError('Unexpected connection to the Nissan internal network.')
+
 for expected in RULES['additions']:
     actual = WAYS.get(expected['id'])
     if actual is None or any(actual.get(k) != expected[k] for k in ['nodes', 'points', 'oneway', 'private']):
         raise ValueError('Apply the reviewed Nissan internal road geometry first: ' + expected['id'])
-    if actual.get('blocked') or actual.get('excludedSegments'):
+    if (actual.get('blocked') or actual.get('excludedSegments') or actual.get('publicConnectionVerified')
+            or actual.get('routingScope') != 'terminal-internal'):
         raise ValueError('Reviewed Nissan internal aisle is closed: ' + expected['id'])
     if any(not n.startswith('portway-nissan-') for n in actual['nodes']):
         raise ValueError('Nissan island must not acquire an unproved external join.')
@@ -46,7 +54,7 @@ def build(code, spec, indices=None):
     sources = source_points(code)
     chosen = list(range(len(sources))) if indices is None else indices
     basis = spec['association']
-    return {
+    result = {
         'lat': point[0], 'lon': point[1], 'parking': code, 'sourceMap': 'nissan',
         'sourceRevision': 'V02022024', 'sourcePage': 6, 'sourcePoint': sources[chosen[0]],
         'sourcePoints': sources, 'sourceIndices': chosen, 'sourceBounds': spec.get('sourceBounds'),
@@ -61,6 +69,14 @@ def build(code, spec, indices=None):
                        'sourceRevision': 'V02022024', 'imagery': RULES['imagery'],
                        'roadCorrection': 'scripts/nissan-road-corrections.json', 'reviewed': RULES['reviewed']},
     }
+    if spec.get('precision') == 'area-approach-only':
+        name = spec['areaName']
+        result.update(precision=spec['precision'], areaName=name, individualParkingVerified=False,
+                      name=code + ' · area approach', supportedMaps=['nissan'],
+                      areaAccessNote='Inside Nissan only. This approach does not establish a gate connection.')
+        result['labelPosition'].update(scope='area-approach-label', precision=spec['precision'],
+                                       individualParkingVerified=False, basis=basis)
+    return result
 
 
 OUT = {}
@@ -85,10 +101,12 @@ OUT['nissan:V'].pop('name')
 UNRESOLVED = [{'key': 'nissan:' + code, 'code': code, 'sourceMap': 'nissan',
                'sourcePoints': source_points(code), 'routeStatus': 'unresolved', 'reason': reason}
               for code, reason in RULES['unresolved'].items()]
-if len(OUT) != 11 or set(p['code'] for p in UNRESOLVED) != {'VB', 'VF', 'VG'}:
-    raise ValueError('Nissan review must retain eleven individually matched codes and three explained gaps.')
+if set(OUT) != {'nissan:' + key for key in PARKINGS} or UNRESOLVED:
+    raise ValueError('Nissan review must account for every printed reference.')
+if {p['parking'] for p in OUT.values() if p.get('precision') == 'area-approach-only'} != {'VB', 'VF', 'VG'}:
+    raise ValueError('The three northern frontages are not exact parking positions.')
 
-RESULT = {'version': 1, 'source': 'Nissan2024 source topology and official23Feb2025 orthophoto',
+RESULT = {'version': 2, 'source': 'Nissan 2024 source topology and official 5 March 2026 OFW orthophoto',
           'lineExact': False, 'routingScope': 'terminal-internal', 'publicConnectionVerified': False,
           'destinations': OUT, 'regions': [{'id': p['region'], 'codes': [p['parking']],
                                            'sourcePoints': p['sourcePoints'], 'roadWay': p['roadWay'],
@@ -101,4 +119,4 @@ if __name__ == '__main__':
     target = ROOT / 'scripts/geo/nissan-destinations.json'
     target.parent.mkdir(exist_ok=True)
     target.write_text(json.dumps(RESULT, indent=2), encoding='utf-8')
-    print('Nissan:11 reviewed internal-only codes; V requires3-bank choice; VB/VF/VG unresolved; no public gate join')
+    print('Nissan: 14 internal-only codes, including 3 area approaches. V requires a bank choice. No public gate join.')

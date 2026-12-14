@@ -11,6 +11,8 @@ import json
 import subprocess
 import sys
 import numpy as np
+from review_hanze import apply_review
+from build_reviewed_legacy_destinations import match_fx_corridor
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=json.loads((ROOT/'public/data.json').read_text(encoding='utf-8'))
@@ -154,9 +156,6 @@ for p in CURRENT['parkings']:
                 point['sourceBounds']=continuation['sourceBounds']
                 point['junctionMatch']={'lowerWay':way,'lowerNodes':continuation['lowerNodes'],'upperWay':upper,'upperNodes':continuation['upperNodes'],'sideWays':continuation['sideWays']}
 
-# H61 is reached at its north access lane in the current revised H zone.
-add('H61',[250.6,628],fit(HANZE_CONTROLS),'746744831','hanze-h61')
-
 # CD1/CD2 are the two strips directly east of the named VPC compound. The
 # schematic spacing differs here, so do not extrapolate the C-row affine fit.
 # Directions independently agree: the VPC east lane is one-way southbound in
@@ -231,6 +230,9 @@ for builder,filename in [
     ('build_toyota_fg_area_destinations.py','toyota-fg-area-destinations.json'),
     ('build_toyota_de_area_destinations.py','toyota-de-area-destinations.json'),
     ('build_toyota_bc_area_destinations.py','toyota-bc-area-destinations.json'),
+    ('build_reviewed_toyota_destinations.py','reviewed-toyota-destinations.json'),
+    ('build_reviewed_legacy_destinations.py','reviewed-legacy-destinations.json'),
+    ('build_reviewed_current_destinations.py','reviewed-current-destinations.json'),
 ]:
     subprocess.run([sys.executable,str(ROOT/'scripts'/builder)],check=True,cwd=ROOT)
     extra=json.loads((ROOT/'scripts/geo'/filename).read_text(encoding='utf-8'))
@@ -238,6 +240,9 @@ for builder,filename in [
         if key not in out:out[key]=point
     regions.extend(extra.get('regions',[]))
     evidence_gaps.extend(extra.get('unresolved',[]))
+
+apply_review(CURRENT,ROADS,out)
+match_fx_corridor(DATA,out)
 
 # A later independently reviewed builder may resolve an earlier producer's gap.
 evidence_gaps=list({gap.get('key',gap.get('sourceMap','south')+':'+gap.get('code','')):gap for gap in evidence_gaps if gap.get('key',gap.get('sourceMap','south')+':'+gap.get('code','')) not in out}.values())

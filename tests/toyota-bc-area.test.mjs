@@ -13,7 +13,7 @@ const codes=[...Array.from({length:10},(_,i)=>'B'+String(i+1).padStart(2,'0')),.
 
 test('the historical B/C macro corridor has a separate reviewed builder',()=>assert.ok(existsSync(builder)));
 
-test('exactly23 B/C references share a whole-corridor approach without numbered centres or FLUX equivalences',{skip:!existsSync(builder)},()=>{
+test('exactly 23 B/C references share a whole-corridor approach without numbered centres or FLUX equivalences',{skip:!existsSync(builder)},()=>{
  const out=candidate();assert.deepEqual(Object.keys(out.destinations).sort(),codes.map(c=>'toyota:'+c).sort());
  assert.deepEqual(toyota.parkings.filter(p=>/^[BC]\d+$/.test(p.code)).map(p=>p.code).sort(),codes.sort(),'no B00 is invented');
  for(const code of codes){
@@ -28,19 +28,21 @@ test('exactly23 B/C references share a whole-corridor approach without numbered 
  }
  for(const code of ['H01','H02','A01','A04','D09','Y02','DRFLX'])assert.equal(out.destinations['toyota:'+code],undefined,'adjoining areas are not folded into B/C');
  const boundaries=out.regions[0].boundaryLanes;
- assert.deepEqual(boundaries.map(b=>b.way),['241869964','241869927','746744824','241869968','241869952','241869946']);
+ assert.deepEqual(boundaries.map(b=>b.way),['241869944','241869968','241869952','241869946']);
  boundaries.forEach((b,i)=>assert.equal(b.nodes.at(-1),boundaries[(i+1)%boundaries.length].nodes[0],'the macro corridor closes on actual shared nodes'));
- assert.equal(boundaries[1].oneway,true);assert.equal(out.regions[0].controls.ownerEvidence.terminal,'5230');
+ assert.ok(boundaries.every(b=>b.oneway===false));assert.equal(out.regions[0].controls.ownerEvidence.terminal,'5230');
  assert.equal(out.regions[0].controls.c11Turbine.osmNode,'5147481310');
 });
 
-test('the C11 control is inside the macro while quay, A-loop and Y controls are outside; arrival uses an actual road junction',{skip:!existsSync(builder)},()=>{
+test('the C11 control is inside the macro while quay, A, northern loop and Y controls are outside; arrival uses an actual road junction',{skip:!existsSync(builder)},()=>{
  const out=candidate(),region=out.regions[0],polygon=region.boundaryPolygonLatLon;
  const inside=([lat,lon])=>{let odd=false;for(let i=0,j=polygon.length-1;i<polygon.length;j=i++){
   const [ay,ax]=polygon[i],[by,bx]=polygon[j];if((ay>lat)!==(by>lat)&&lon<(bx-ax)*(lat-ay)/(by-ay)+ax)odd=!odd;
  }return odd;};
  assert.equal(inside([51.3007641,3.2406611]),true,'independent C11 turbine stays inside the historical B/C whole corridor');
- for(const p of [[51.3039,3.2363],[51.3055,3.2363],[51.3028,3.2425]])assert.equal(inside(p),false,'separate quay, A and Y controls cannot enter this macro');
+ for(const p of [[51.3039,3.2363],[51.3044,3.2376],[51.3055,3.2363],[51.3028,3.2425]])assert.equal(inside(p),false,'separate quay, A and Y controls cannot enter this macro');
+ for(const [lon,lat] of region.controls.ownerEvidence.pointsLonLat)assert.ok(inside([lat,lon]),'B/C operator controls remain inside the reviewed area');
+ assert.ok(!inside([...region.controls.ownerEvidence.adjacentABandControlLonLat].reverse()),'A band control stays outside');
  const graph=buildGraph(roads),end=[51.3001203,3.2402288];assert.ok(nearestRoad(graph,end).distance<.1);
  assert.ok(roads.ways.find(w=>w.id==='241869952').nodes.includes('2494477505'));
  const route=routeRoads(graph,[51.3037181,3.2372862],end);assert.ok(route.available);assert.ok(route.endOffset<.1);assert.ok(route.distance>400&&route.distance<450);
@@ -68,5 +70,5 @@ for code in m['SOURCE_POINTS']:
  try:build(atlas,r);out.append(False)
  except ValueError:out.append(True)
 print(json.dumps(out))`],{cwd,encoding:'utf8',maxBuffer:3e6}));
- assert.equal(response.length,53);assert.ok(response.every(Boolean));
+ assert.equal(response.length,43);assert.ok(response.every(Boolean));
 });

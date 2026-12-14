@@ -85,7 +85,9 @@ export function createGoogleSatellite({element,apiKey,onState}){
  function writeCamera(force=false){
   if(disposed||!geographic||!bound||!native||authFailed||!online()||manual)return false;
   const camera=leafletCamera(bound);if(!camera||!force&&sameCamera(camera,lastCamera))return false;
-  if(state!=='ready')tilesSeen=false;
+  // The native map stays mounted while a code layout is open. A move to
+  // cached imagery need not emit a second tilesloaded event. Keep the first
+  // successful load as the readiness check for this instance.
   lastCamera=camera;native.moveCamera(camera);return true;
  }
  function scheduleCamera(event={}){

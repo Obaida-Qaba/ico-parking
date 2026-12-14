@@ -276,10 +276,9 @@ for code,ys,way,start,end in [
     ('BWD',[301.7,325.2],'392480112',1921,1933),
     ('BWE',[268.9,292.3],'392480112',1913,1921),
     ('BWF',[210.3,262.0],'392480112',1892,1913),
-    ('MAX',[210.3,262.0],'392480112',1892,1913),
 ]:
     add_road_band(code,ys,way,start,end,QUAY_EVIDENCE)
-    if code in ['BWD','BWE','BWF','MAX']:
+    if code in ['BWD','BWE','BWF']:
         OUT['south:'+code]['alignmentReview']=UPPER_ALIGNMENT_REVIEW
 
 # VPC forecourt: the west DE1 strip and west CE1 strip have individually

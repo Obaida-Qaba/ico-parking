@@ -1,9 +1,9 @@
-"""Build a local atlas from public ICO sources. Python: requests, pymupdf, Pillow."""
+"""Build a local atlas from public ICO sources. Python: requests, pymupdf."""
 from pathlib import Path
 import json, re
 import requests
 import pymupdf
-from PIL import Image
+from build_layouts import write_layout
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'public'
@@ -36,21 +36,20 @@ maps = []
 def make_map(id, name, short, source, page, crop, date, note, rotation=0):
     pg = docs[source][page-1]
     rect = pymupdf.Rect(crop)
-    pix = pg.get_pixmap(matrix=pymupdf.Matrix(3, 3), clip=rect, alpha=False)
-    im = Image.frombytes('RGB', [pix.width, pix.height], pix.samples)
-    if rotation:
-        im = im.rotate(rotation, expand=True)
-    im.save(OUT / 'maps' / (id + '.webp'), quality=91, method=6)
+    # Use the dimensions of the source crop solely as a label coordinate system.
+    width, height = (rect * pymupdf.Matrix(3, 3)).irect.width, (rect * pymupdf.Matrix(3, 3)).irect.height
+    if rotation == -90:
+        width, height = height, width
     m = dict(id=id, name=name, short=short, source=SOURCES[source], page=page,
-             image='maps/'+id+'.webp', width=im.width, height=im.height,
+             image='maps/'+id+'.svg', width=width, height=height,
              date=date, note=note, historical=source=='cewez', parkings=[],
              georeferenced=False, routingVerified=False)
     def add(code, x, y, basis='pdf-label'):
         code = re.sub(r'\s+', '', code.upper())
         x, y = (x-rect.x0)*3, (y-rect.y0)*3
         if rotation == -90:
-            x,y = im.width-y, x
-        if not (0 <= x <= im.width and 0 <= y <= im.height):
+            x,y = width-y, x
+        if not (0 <= x <= width and 0 <= y <= height):
             return
         old = next((p for p in m['parkings'] if p['code']==code), None)
         point = dict(x=round(x,2), y=round(y,2))
@@ -64,11 +63,24 @@ def make_map(id, name, short, source, page, crop, date, note, rotation=0):
     return m, pg
 
 south, pg = make_map('south','Zuidelijke Insteek','Bastenaken / Hanze','south2026',1,
-                     (0,0,1190.55,841.89),'Sep 2026','Current combined Bastenaken / Hanze plan, published by ICO. Printed revision V1.09-2026.')
+                     (0,0,1190.55,841.89),'Sep 2026','Current combined Bastenaken / Hanze plan. Printed revision V1.09-2026.')
 for b in pg.get_text('dict')['blocks']:
     for line in b.get('lines',[]):
         spans=line['spans']
         text=''.join(s['text'] for s in spans).strip()
+        # The South jetty label is a load limit ("MAX 5ton"), not a destination.
+        if text == 'MAX':
+            continue
+        # These are printed as ranges. Keep their *single* source glyph and
+        # explicitly mark each searchable member as belonging to that range.
+        if text in ('ALD 1 - 7', 'DRT 001 - 002', 'DRT 003 - 006'):
+            prefix, first, _, last = text.split()
+            box = line['bbox']
+            for n in range(int(first), int(last)+1):
+                code = prefix+str(n).zfill(len(first))
+                south['_add'](code, (box[0]+box[2])/2, (box[1]+box[3])/2, 'printed-range')
+                south['parkings'][-1]['printedRange'] = text
+            continue
         if re.fullmatch(r'(?:H\d{1,2}\s*[A-G]?|HH\d|[A-Z]{2}\s*\d{1,2}|[A-Z]{2}X|CH\d{1,2}|B[A-Z]{1,2}|[IJKL]OS|POS|DR[A-Z]+)',text):
             box=line['bbox'];south['_add'](text,(box[0]+box[2])/2,(box[1]+box[3])/2)
 
@@ -84,7 +96,7 @@ for line in south_lines:
             south['_add']('AA'+text,(box[0]+nb[2])/2,baseline)
 
 north, pg = make_map('north','Noordelijke Insteek','Northern terminal','current',5,
-                     (30,30,940,810),'Date not printed','Plan published in ICO’s January 2026 document.',-90)
+                     (30,30,940,810),'Date not printed','Layout from the January 2026 terminal safety guide.',-90)
 allowed = set('APZ X I K KCB KCA HHN KD M O P Q2 U KB KA KE HHO E BA BB BC CA CB CC DA DB DC R S G F H J L N B1 B46 A23 B23 Y W SL PL PL2 AA Z06'.split())
 for b in pg.get_text('dict')['blocks']:
     for line in b.get('lines',[]):
@@ -97,7 +109,7 @@ for b in pg.get_text('dict')['blocks']:
             box=line['bbox'];north['_add'](compact,(box[0]+box[2])/2,(box[1]+box[3])/2)
 
 nissan, pg = make_map('nissan','Nissan','Nissan terminal','current',6,
-                     (30,200,1130,740),'02 Feb 2024','Plan published in ICO’s January 2026 document.')
+                     (30,200,1130,740),'02 Feb 2024','Layout from the January 2026 terminal safety guide.')
 for b in pg.get_text('dict')['blocks']:
     for line in b.get('lines',[]):
         for span in line['spans']:
@@ -118,9 +130,9 @@ def apply_source_points(m, filename):
     for code,points in manifest['points'].items():
         for point in points:m['_add'](code,*point,'reviewed-source-label')
 
-bast=legacy('bastenaken','Bastenaken','Bastenaken · older plan',23,'Historical detail from Cewez’s ICO brochure. Use the combined southern plan for the newer layout.')
+bast=legacy('bastenaken','Bastenaken','Bastenaken · older plan',23,'Historical detail from the Cewez brochure. Use the combined southern plan for the newer layout.')
 apply_source_points(bast,'bastenaken-source-points.json')
-hanze=legacy('hanze','Hanze','Hanze · older plan',24,'Historical detail from Cewez’s ICO brochure. H61 is also on the newer combined southern plan.')
+hanze=legacy('hanze','Hanze','Hanze · older plan',24,'Historical detail from the Cewez brochure. H61 is also on the newer combined southern plan.')
 apply_source_points(hanze,'hanze-source-points.json')
 
 toyota=legacy('toyota','Toyota','Toyota terminal · older plan',25,'Cewez brochure plan. Parking labels are indexed from the drawing; internal line positions are unverified.')
@@ -152,7 +164,7 @@ for m in maps:
             # letter-grid blocks. Keep regional filters on the current plan rather
             # than relying on the sparsely indexed older brochure images.
             code=parking['code']
-            if re.fullmatch(r'H\d{1,2}[A-G]?|HH\d',code):
+            if re.fullmatch(r'H\d{1,2}[A-G]?|HH\d|ALD[1-7]|DRT00[1-6]|DRALD|DRTOY|DRWWL|DRFLX|DRS|DRL',code):
                 parking['terminal']='hanze'
             elif re.fullmatch(r'[A-Z]{2}\d{1,2}|[A-Z]{2}X|CH\d{1,2}|B[A-Z]{1,2}|[IJKL]OS|POS',code):
                 parking['terminal']='bastenaken'
@@ -160,5 +172,6 @@ for m in maps:
         for parking in m['parkings']:
             parking['terminal']=m['id']
     m['parkings'].sort(key=lambda p:p['code'])
+    write_layout(m)
     print(m['id'],len(m['parkings']),'parkings',m['width'],m['height'])
 (OUT/'data.json').write_text(json.dumps(dict(version=1, maps=maps),indent=2,ensure_ascii=False),encoding='utf-8')

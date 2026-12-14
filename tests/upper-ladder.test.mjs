@@ -34,7 +34,7 @@ test('the upper A/B ladder follows the independent CF1/VPC cross-road anchor, le
 
 test('quay bands move with the corrected D/E/F/G field ladder',()=>{
  const way=roads.ways.find(way=>way.id==='392480112');
- for(const [code,first,last] of [['BWD',1921,1933],['BWE',1913,1921],['BWF',1892,1913],['MAX',1892,1913]]){
+ for(const [code,first,last] of [['BWD',1921,1933],['BWE',1913,1921],['BWF',1892,1913]]){
   const point=catalogue['south:'+code],boundary=point.junctionMatch.boundaryLanes[0];
   assert.equal(boundary.nodes[0],id(first),code+' starts beside its actual field');
   assert.equal(boundary.nodes.at(-1),id(last),code+' ends beside its actual field');

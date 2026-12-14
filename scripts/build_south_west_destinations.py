@@ -308,8 +308,8 @@ for code, x0, x1 in [('HH1', 407.5, 443.5), ('HH2', 376, 407.5), ('HH3', 344.6, 
 for code, box in [('H8', [443, 562, 450, 581]), ('H7', [463, 562, 480.4, 581]), ('H6', [480.4, 561, 508.6, 579]), ('H5', [508.6, 555, 547.2, 578]), ('H4', [547.2, 554.5, 577.2, 577.8]), ('H3', [577.2, 554, 607.8, 577.5]), ('H2', [607.8, 553.5, 638, 577.2]), ('H1', [638, 553, 668, 577])]:
     hanze(code, box, ['746744822', '746744857', '746744823', '241869946'], group=True)
 
-# Lower current blocks split the old long rectangular plots. H61 is deliberately
-# retained by the main builder's original protected record.
+# Lower current blocks split the old long plots. Match H61 in the
+# same coordinate frame as H16, H62 and H71 across the distributor.
 for code, box, roads in [
     ('H60', [250, 634, 289.6, 706], ['746744832', '505952613']),
     ('H61', [218.2, 634, 250, 670], ['746744831']),
@@ -320,15 +320,12 @@ for code, box, roads in [
     ('H71', [218.2, 670, 250, 706], ['746744831']),
     ('H72', [186.5, 670, 218.2, 706], ['746744833']),
     ('H73', [155.1, 670, 186.5, 706], ['746744834']),
-    ('H70', [290, 634, 317, 646], ['746744796']),
+    # H70 is a callout at H15/H60, not a numbered strip in this plane.
 ]:
     hanze(code, box, roads)
 
-# The new southern wedge has no individually mapped internal aisles. Each block
-# uses the real shared wedge access at the southern end of the distributor,
-# rather than drawing fictional roads between the newly numbered strips.
-for code, x0, x1 in [('H80', 270, 289), ('H81', 249, 270), ('H82', 229, 249), ('H83', 209, 229), ('H84', 189, 209), ('H85', 174, 189)]:
-    hanze(code, [x0, 710, x1, 735], ['505952613'], [289.5, 735], group=True)
+# New H80–85 and the H50/53/54 construction edges have separate,
+# reviewed boundary-only matches in review_hanze.py.
 
 # West-bank groups are matched to their actual lane ladder. Its local X scale
 # differs substantially from the basin/Natie drawing: do not extrapolate labels.
@@ -337,10 +334,7 @@ for code, box, roads, approach in [
     ('H46', [91, 416, 123, 458], ['746744819', '746744829'], [123, 438]),
     ('H47', [123, 416, 154, 458], ['1349890056'], [138, 415.7]),
     ('H48', [154, 416, 174, 458], ['1349890056'], [154, 416]),
-    ('H50', [123, 398, 154, 415], ['1349890056'], [123, 415.6]),
     ('H52', [18, 282, 52, 352], ['1396678610'], [35, 317]),
-    ('H53', [69, 282, 123, 415], ['1349890056'], [110, 415.6]),
-    ('H54', [174, 399, 390, 415], ['1349890056'], [154, 416]),
     ('H26', [123, 528, 174, 564], ['746744820', '746744822'], [148, 528]),
     ('H28', [123, 458, 154, 528], ['746744829'], [123, 490]),
     ('H29', [91, 458, 123, 528], ['746744829'], [123, 490]),
@@ -353,13 +347,13 @@ for code, box, roads, approach in [
     ('HH6', [154, 503, 174, 528], ['746744820'], [164, 528]),
     ('HH7', [154, 458, 174, 503], ['746744822'], [174, 490]),
 ]:
-    hanze(code, box, roads, approach, group=code in ['H30', 'H31', 'H48', 'H50', 'H52', 'H53', 'H54', 'HH6', 'HH7'])
+    hanze(code, box, roads, approach, group=code in ['H30', 'H31', 'H48', 'H52', 'HH6', 'HH7'])
 for letter, y, road in [('A', 411.5, '1396678595'), ('B', 402.5, '1396678596'), ('C', 393.5, '1396678597'), ('D', 384.5, '1396678598'), ('E', 375.5, '1396678599'), ('F', 366.4, '1396678600'), ('G', 357.5, '1349890073')]:
     hanze('H51' + letter, [20, y - 4, 64, y + 4], [road], [45, y - 4])
 
 # DR source leaders do not define four rectangular parking cells. FLUX is
-# handled by its separate, whole-compound road-topology builder; ALD remains
-# source-only until its physical band and access are independently matched.
+# handled by its separate, whole-compound road-topology builder; the ALD band has its own
+# independently checked access road beyond H1.
 if source_parking('south', 'DRS'):
     p = source_parking('south', 'DRS')
     source = [p['x'] / 3, p['y'] / 3]

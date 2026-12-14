@@ -3,7 +3,7 @@ import { createGPS } from './gps.mjs';
 import { createMapUI } from './map-ui.mjs';
 import { detectTerminal,destinationOverview } from './location-context.mjs';
 import { optimizeDrivingMap } from './map-performance.mjs';
-import { destinationChoices,isAreaEntry,isAreaApproach } from './destinations.mjs';
+import { destinationChoices,destinationEvidenceGap,isAreaEntry,isAreaApproach } from './destinations.mjs';
 import { parkingKey } from './navigation.mjs';
 import { createGoogleSatellite } from './google-satellite.mjs';
 import { GOOGLE_MAPS } from './google-config.mjs';
@@ -35,12 +35,12 @@ const resizeObserver=new ResizeObserver(()=>map?.invalidateSize());
 resizeObserver.observe($('map'));
 function toast(message) { $('toast').textContent=message;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,6500); }
 function dialog(html) { $('dialog-content').innerHTML=html; if (!$('info-dialog').open) $('info-dialog').showModal(); }
-const gps=createGPS({getMap:()=>map,getSelected:()=>selected,getCatalogue:()=>catalogue,showStreet:()=>{if(!street){street=true;renderMap();}},toast,dialog,escape:esc,onPinChanged:()=>{if(selected)renderGPSActions();},onLocation:locationChanged,onLocationState:locationStateChanged,onUnmapped:hit=>{if(selected!==hit)choose(hit);viewMapArea(hit);}});
+const gps=createGPS({getMap:()=>map,getSelected:()=>selected,getCatalogue:()=>catalogue,showStreet:()=>{if(!street){street=true;renderMap();}},toast,dialog,escape:esc,onPinChanged:()=>{if(selected)renderGPSActions();},onLocation:locationChanged,onLocationState:locationStateChanged,overview:hit=>destinationOverview(hit,terminalData),onUnmapped:hit=>{if(selected!==hit)choose(hit);viewMapArea(hit);}});
 const mapUI=createMapUI({getMap:()=>map});
 const satellite=createGoogleSatellite({element:$('google-map'),apiKey:location.origin===GOOGLE_MAPS.siteOrigin?GOOGLE_MAPS.apiKey:'',onState:state=>{
   document.body.classList.toggle('google-satellite-active',state==='ready');
   $('google-map').setAttribute('aria-hidden',String(state!=='ready'));
-  const labels={ready:'Google satellite · parking labels · GPS',loading:'Loading Google satellite…',fallback:'Satellite unavailable · local road map',disabled:'Local road map',plan:'ICO terminal plan'};
+  const labels={ready:'Google satellite · parking labels · GPS',loading:'Loading Google satellite…',fallback:'Satellite unavailable · local road map',disabled:'Local road map',plan:'Parking code layout'};
   $('satellite-status').textContent=labels[state]||labels.fallback;
   $('retry-satellite').hidden=!['fallback'].includes(state);
 }});
@@ -113,6 +113,7 @@ function setViewButtons() {
   $('plan-view').classList.toggle('active',!street);$('street-view').classList.toggle('active',street);
   $('plan-view').setAttribute('aria-pressed',String(!street));$('street-view').setAttribute('aria-pressed',String(street));
   $('street-notice').hidden=!street;
+  $('layout-return').hidden=street;
   $('all-parkings').removeAttribute('aria-pressed');
   $('all-parkings').querySelector('span').textContent='All parkings';
   $('all-parkings').title='Show parking areas on the live map';
@@ -129,8 +130,8 @@ function renderMap(next=current, focus=null) {
   if (currentImage) {currentImage.onload=null;currentImage.onerror=null;}
   setViewButtons();
   $('map-title').textContent=street?'Port of Zeebrugge':current.name;
-  document.querySelector('.live-pill').textContent=street?'GPS MAP':'TERMINAL PLAN';
-  $('map-subtitle').textContent=street?'GPS position · parking codes · route':`${current.parkings.length} parking references · ${current.historical?'older source plan':'ICO source plan'}`;
+  document.querySelector('.live-pill').textContent=street?'GPS MAP':'CODE LAYOUT';
+  $('map-subtitle').textContent=street?'GPS position · parking codes · route':`${current.parkings.length} parking references · ${current.historical?'older source plan':'terminal document'}`;
   $('map-date').textContent=street?'Routing data © OpenStreetMap contributors':`Plan: ${current.date}`;
   markCurrentMap();
   map=L.map('map',{crs:street?L.CRS.EPSG3857:L.CRS.Simple,zoomControl:false,minZoom:street?8:-5,maxZoom:street?19:2,zoomSnap:.25,zoomDelta:.5,attributionControl:street,rotate:street,rotateControl:false,dragRotate:false,touchRotate:false,shiftKeyRotate:false,preventPageGestures:false});
@@ -140,7 +141,7 @@ function renderMap(next=current, focus=null) {
   if(street) {
     map.attributionControl.setPrefix(false);
     map.attributionControl.addAttribution('Routing data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>');
-    for(const t of [{name:'ICO · Zuidelijke Insteek',pos:[51.2946906,3.2413519]},{name:'ICO · Noordelijke Insteek',pos:[51.3218156,3.2131578]}]) {
+    for(const t of [{name:'Zuidelijke Insteek',pos:[51.2946906,3.2413519]},{name:'Noordelijke Insteek',pos:[51.3218156,3.2131578]}]) {
       L.marker(t.pos,{icon:L.divIcon({className:'terminal-dot',iconSize:[16,16]}),title:t.name+' · approximate terminal location'}).addTo(map).bindTooltip(t.name+' · approximate terminal location');
     }
     fit();
@@ -148,7 +149,7 @@ function renderMap(next=current, focus=null) {
     mapBounds=[[0,0],[current.height,current.width]];
     map.setMaxBounds([[-current.height,-current.width],[current.height*2,current.width*2]]);
     fit();
-    const image=L.imageOverlay(current.image,mapBounds,{interactive:false,alt:`${current.name} official source plan, ${current.date}`}).addTo(map);
+    const image=L.imageOverlay(current.image,mapBounds,{interactive:false,alt:`${current.name} independent code layout, ${current.date}`}).addTo(map);
     image.on('load',()=>{$('map-loading').hidden=true;});
     image.on('error',()=>{$('map-loading').textContent='Map could not load. Reconnect and reload to save it offline.';});
     currentImage=image.getElement();
@@ -164,12 +165,19 @@ function updateNodes() {
   nodes.clearLayers();
   const all=map.getZoom()>fitZoom+.6;
   const popular=['H61','H26','HA1','CH1','H60','A01','VA'];
+  const ranges=new Set();
   for(const parking of current.parkings) {
+    if(parking.printedRange&&ranges.has(parking.printedRange))continue;
+    if(parking.printedRange)ranges.add(parking.printedRange);
     if(!all && !popular.includes(parking.code))continue;
     for(const point of parking.points) {
-      L.circleMarker(toLatLng(point),{radius:all?4:5,color:'#fff',weight:1.5,fillColor:'#244e47',fillOpacity:.85,bubblingMouseEvents:false})
-        .addTo(nodes).bindTooltip(parking.code,{className:'parking-tip',direction:'top',offset:[0,-4]})
-        .on('click',()=>choose({map:current,parking,line:null}));
+      L.circleMarker(toLatLng(point),{radius:all?12:7,stroke:false,fillColor:'#244e47',fillOpacity:0,bubblingMouseEvents:false})
+        .addTo(nodes).bindTooltip(parking.printedRange||parking.code,{className:'parking-tip',direction:'top',offset:[0,-4]})
+        .on('click',()=>{
+          if(!parking.printedRange)return choose({map:current,parking,line:null});
+          const group=current.parkings.filter(p=>p.printedRange===parking.printedRange);
+          renderSearchResults(group.map(p=>({map:current,parking:p,line:null})),parking.printedRange);
+        });
     }
   }
 }
@@ -180,9 +188,17 @@ function highlight(parking) {
     L.circle(toLatLng(point),{radius:Math.max(18,current.width*.009),className:'destination-ring'}).addTo(selectedLayers);
     L.marker(toLatLng(point),{keyboard:false,interactive:false,icon:L.divIcon({className:'destination-marker',html:`<span class="destination-pin"><strong>${esc(parking.code)}</strong></span>`,iconSize:[0,0],iconAnchor:[0,0]})}).addTo(selectedLayers);
   }
-  const center=toLatLng(points[0]);
-  const targetZoom=Math.min(1,fitZoom+1.9);
-  map.setView(center,targetZoom,{animate:false});
+  const view=map.getContainer().getBoundingClientRect();
+  const back=$('layout-return').getBoundingClientRect(),card=$('destination-card').getBoundingClientRect();
+  const sideCard=view.width>=600&&view.width>view.height;
+  const left=sideCard?Math.min(view.width*.56,card.right-view.left+32):44;
+  const top=Math.max(52,back.bottom-view.top+36),bottom=sideCard?42:Math.max(52,view.bottom-card.top+36);
+  if(view.height-top-bottom<55||view.width-left<165){
+    map.setView(toLatLng(points[0]),Math.max(0,fitZoom+2),{animate:false});
+  }else{
+    map.fitBounds(points.map(toLatLng),{animate:false,paddingTopLeft:[left,top],
+      paddingBottomRight:[113,bottom],maxZoom:Math.max(0,Math.min(.5,fitZoom+3))});
+  }
 }
 function renderRecents() {
   $('recents-section').hidden=!recents.length;
@@ -210,52 +226,57 @@ function choose(hit, remember=true) {
   hit=choices[0]||hit;
   gps.clearRoute();
   document.body.classList.add('has-destination');
-  selected=hit;closeSearch();
+  selected=hit;closeSearch();$('destination').blur();
   $('search-results').hidden=true;$('welcome-content').hidden=true;
   $('destination').value=hit.parking.code+(hit.line?' line '+hit.line:'');$('line').value='';
   current=hit.map;markCurrentMap();
   if(!street){street=true;renderMap(hit.map);}else gps.draw();
   $('destination-card').hidden=false;
-  $('destination-card').innerHTML=`<div class="destination-top"><div><div class="destination-kicker">YOUR DESTINATION</div><div class="destination-code">${esc(hit.parking.code)}</div></div><button class="icon-button" id="clear-destination" aria-label="Clear destination">${icon('close')}</button></div>
-    ${hit.line?`<div class="destination-line">Line ${esc(hit.line)} <span style="font-size:10px;color:#829176">· reference saved</span></div>`:''}
-    <div class="destination-meta">${hit.approachName?`<small>${esc(hit.approachName)} · </small>`:''}${esc(parkingArea(hit))}<br><span class="destination-badge">${icon('check')} Parking located on source plan</span></div>
-    <div class="destination-actions"><button class="primary" id="route-button">${icon('route')} Route coverage ${icon('arrow')}</button><button class="secondary" id="view-plan-button">View plan</button><button class="secondary" id="share-button" aria-label="Share destination">${icon('share')}</button></div>
-    <div class="line-note">${hit.line?`Line ${esc(hit.line)} isn’t positioned on this source plan. The marker shows the parking label.`:'The marker shows a parking label, not a verified entrance. Internal road navigation is not available yet.'}${hit.parking.points.length>1?' This reference appears in multiple places on the plan.':''}</div>
-    <button class="inline-button destination-source" id="destination-source">${icon('info')} View source & coverage</button>`;
+  $('destination-card').innerHTML=`<div class="destination-top"><div><div class="destination-kicker">YOUR DESTINATION</div><div class="destination-code">${esc(hit.parking.code)}</div>${hit.line?`<div class="destination-line">Line ${esc(hit.line)}</div>`:''}</div><button class="icon-button" id="clear-destination" aria-label="Clear destination">${icon('close')}</button></div>
+
+    <div class="destination-meta">${hit.approachName?`<small>${esc(hit.approachName)} · </small>`:''}${esc(parkingArea(hit))}${hit.map.historical?' · Older plan':''}<span class="destination-routing-scope"></span></div>
+    <div class="line-note"></div>
+    <div class="destination-actions"><button class="primary" id="route-button">${icon('route')} Route coverage ${icon('arrow')}</button><button class="secondary" id="view-plan-button">Layout</button><button class="secondary" id="share-button" aria-label="Share destination">${icon('share')}</button></div>
+    <div class="parking-safety">Use only while parked · No truck routing</div>`;
   $('clear-destination').onclick=clearDestination;
   $('route-button').onclick=()=>gps.navigate(selected);
   $('view-plan-button').onclick=viewSelectedPlan;
   $('share-button').onclick=shareDestination;
-  $('destination-source').onclick=showSource;
   renderGPSActions();
   if(remember)saveRecent(hit);
   const url=new URL(location.href);url.search='';url.searchParams.set('map',hit.map.id);url.searchParams.set('parking',hit.parking.code);if(hit.line)url.searchParams.set('line',hit.line);if(hit.approach)url.searchParams.set('approach',hit.approach);history.replaceState(null,'',url);
-  if(!gps.pinFor(hit))viewMapArea(hit);
+  if(!gps.pinFor(hit))viewMapArea(hit);else gps.preview(hit);
 }
 function renderGPSActions(){
   if(!selected)return;
   const pin=gps.pinFor(selected);
   const internal=pin?.automatic&&pin.routingScope==='terminal-internal';
   const areaEntry=isAreaEntry(pin),areaApproach=isAreaApproach(pin);
-  const scopeText=internal?'Within Nissan only':areaEntry?'Area entrance':areaApproach?'Area approach':!pin?'Location unverified':null;
-  $('route-button').innerHTML=internal?'Route inside Nissan':`${icon(pin?'route':'globe')} ${areaEntry||areaApproach?'Route to area':pin?'Start route':'Show on map'} ${icon('arrow')}`;
-  let scope=$('destination-card').querySelector('.destination-routing-scope');
-  if(scopeText&&!scope){
-    scope=document.createElement('small');scope.className='destination-routing-scope';
-    scope.style.cssText='display:inline-block;margin-left:6px;padding:2px 6px;border:1px solid #cbd6c8;border-radius:5px;font-size:10px;font-weight:600;white-space:nowrap';
-    $('destination-card').querySelector('.destination-meta').append(scope);
-  }else if(!scopeText)scope?.remove();
-  if(scopeText)scope.textContent=scopeText;
+  const shared=pin?.automatic&&pin.scope==='parking-group-approach';
+  const scopeText=!pin?'Location unverified':areaEntry?'Area entrance':areaApproach?'Area approach':internal?'Within Nissan only':shared?'Shared approach':pin.automatic?'Parking approach':'Saved on device';
+  $('route-button').innerHTML=internal&&!areaEntry&&!areaApproach?'Route inside Nissan':`${icon(pin?'route':'globe')} ${areaEntry||areaApproach?'Route to area':pin?'Start route':'Show on map'} ${icon('arrow')}`;
+  const scope=$('destination-card').querySelector('.destination-routing-scope');
+  scope.textContent=scopeText;
+  scope.dataset.limited=String(!pin||areaEntry||areaApproach||internal||shared);
   $('view-plan-button').hidden=!pin;
   let button=$('save-gps-button');
   if(!button){button=document.createElement('button');button.id='save-gps-button';button.className='secondary destination-options-button';$('destination-options').append(button);}
   $('destination-options').hidden=false;
   button.textContent=pin?.automatic?'Refine destination location':pin?'Manage saved GPS point':'Save this parking’s GPS location';button.onclick=()=>gps.setup(selected);
   const note=$('destination-card').querySelector('.line-note');
-  if(!pin){const area=destinationOverview(selected,terminalData);note.textContent=`The exact position and directions for ${selected.parking.code} are not confirmed. ${area?'Showing the '+area.name+' terminal area on the map.':'The live map stays open.'}`;}
-  else if(areaApproach){note.textContent=`Route to the ${pin.areaName||selected.parking.code+' area'} perimeter road. The exact gate and individual parking position are not mapped.${selected.line?' Find line '+selected.line+' using terminal signs.':''}`;}
-  else if(areaEntry){note.textContent=`Route to the ${pin.areaName||selected.parking.code+' area'} entrance. The individual parking position is not mapped.${pin.areaAccessNote?' '+pin.areaAccessNote:''}${selected.line?' Find line '+selected.line+' inside the area.':''}`;}
-  else{note.textContent=pin.automatic?`Built-in route to ${selected.parking.code} parking ${pin.scope==='parking-group-approach'?'area ':''}approach.${pin.scope==='parking-group-approach'?' Shared area access; exact entrance is not mapped.':''}${selected.line?' Find line '+selected.line+' inside the parking.':''}`:pin.method==='gps'?`GPS location saved on this device (±${Math.round(pin.accuracy)} m). Road routing uses this saved point.`:'Destination point selected on the road map. Road routing uses this saved point.';if(selected.line&&!pin.exactLine&&!pin.automatic)note.textContent+=' Line '+selected.line+' is not separately positioned.';}
+  const line=selected.line&&!pin?.exactLine?' Find line '+selected.line+' by the signs.':'';
+  if(!pin){
+    const archived=selected.map.historical&&destinationEvidenceGap(selected,catalogue);
+    note.textContent=archived?.reason?archived.reason+(/dispatch/i.test(archived.reason)?'':' Check with dispatch.'):'Position unverified. Only the terminal area is shown. Check with dispatch.';
+  }
+  else if(!pin.automatic)note.textContent=(pin.method==='gps'?'Your GPS point (±'+Math.round(pin.accuracy)+' m).':'Your selected map point.')+line;
+  else if(areaApproach||areaEntry){
+    const limit=pin.areaAccessNote?.includes('railway-crossing')?'Stops before the railway crossing.':areaEntry?'Shared entrance only.':'Shared access road only.';
+    const detail=selected.map.historical&&selected.parking.code==='BDR'?'Older BDR near Natie 3. Current BDR is elsewhere.':
+      /railway|rail crossing/i.test(pin.areaAccessNote||'')?'Check railway access and signs.':limit;
+    note.textContent=(internal?'Within Nissan only. ':'')+detail+' Exact parking unconfirmed.'+line;
+  }else if(internal)note.textContent='Internal roads only. Gate connection unconfirmed.'+line;
+  else note.textContent=(shared?'Shared access road. Check the parking signs.':'Route ends on the access road.')+line;
 }
 function clearDestination() {
   clearTimeout(debounce);
@@ -274,19 +295,26 @@ function query() {
   return {...parsed,line:parsed.line||line};
 }
 function showResults(submitted=false) {
+  clearTimeout(debounce);
   const parsed=query();$('search-error').hidden=!parsed.error;
   if(parsed.error){$('search-error').textContent=parsed.error;$('search-results').hidden=true;return;}
   if(!parsed.parking){if(submitted){$('search-error').hidden=false;$('search-error').textContent='Enter a parking reference, for example H61.';$('destination').focus();}return;}
   const filter=$('terminal-filter').value;
   const expanded=searchParkings(atlas.maps,$('destination').value,filter,{preferredTerminal:filter==='auto'?nearbyTerminal?.id:null}).flatMap(h=>destinationChoices({...h,line:parsed.line},catalogue));
-  const currentKeys=new Set(expanded.filter(hit=>!hit.map.historical).map(hit=>parkingKey({...hit,line:null})));
-  const results=expanded.filter(hit=>!hit.map.historical||!currentKeys.has(parkingKey({...hit,line:null})));
+  // Some old codes refer to a different part of the port. Only merge
+  // duplicates when both maps lead to the same actual endpoint.
+  const keyOf=hit=>parkingKey({...hit,line:null});
+  const currentHits=new Map(expanded.filter(h=>!h.map.historical).map(h=>[keyOf(h),h]));
+  const results=expanded.filter(hit=>{
+    if(!hit.map.historical)return true;
+    const newer=currentHits.get(keyOf(hit));
+    if(!newer)return true;
+    const a=gps.pinFor(hit),b=gps.pinFor(newer);
+    return a?.lat!==b?.lat||a?.lon!==b?.lon;
+  });
   const exact=results.filter(r=>r.exactMatch);
-  const localExact=exact.filter(r=>r.preferred);
-  if(submitted&&localExact.length===1){choose(localExact[0]);return;}
-  if(submitted&&localExact.length>1&&localExact.filter(r=>!r.map.historical).length===1){choose(localExact.find(r=>!r.map.historical));return;}
   if(submitted && exact.length===1){choose(exact[0]);return;}
-  if(submitted && exact.length>1 && exact.filter(r=>!r.map.historical).length===1){choose(exact.find(r=>!r.map.historical));return;}
+  if(submitted&&exact.length>1){renderSearchResults(exact,parsed.parking);return;}
   renderSearchResults(results,parsed.parking);
 }
 function renderSearchResults(results,parking){
@@ -294,9 +322,9 @@ function renderSearchResults(results,parking){
   document.body.classList.add('searching');
   $('result-count').textContent=(results.some(r=>r.preferred)&&nearbyTerminal?`${nearbyTerminal.name} first · `:'')+(results.length>40?`${results.length} matches · first 40`:`${results.length} found`);
   $('result-list').replaceChildren();
-  if(!results.length){const p=document.createElement('p');p.className='result-list-note';p.textContent=`No indexed parking matches “${parking}”${$('terminal-filter').value!=='all'?' in this terminal':''}. Try another map or a shorter reference. The source plans remain available to browse.`;$('result-list').append(p);}
+  if(!results.length){const p=document.createElement('p');p.className='result-list-note';p.textContent=`No indexed parking matches “${parking}”${$('terminal-filter').value!=='all'?' in this terminal':''}. Try another map or a shorter reference. You can also browse the code layouts.`;$('result-list').append(p);}
   for(const hit of results.slice(0,40)){
-    const pin=gps.pinFor(hit),coverage=!pin?'Location unverified':isAreaEntry(pin)?'Area entrance route':isAreaApproach(pin)?'Area road approach':pin.automatic&&pin.routingScope==='terminal-internal'?'Within Nissan only':'GPS route';
+    const pin=gps.pinFor(hit),coverage=!pin?'Location unverified':isAreaEntry(pin)?'Area entrance route':isAreaApproach(pin)?'Area road approach':pin.automatic&&pin.routingScope==='terminal-internal'?'Within Nissan only':pin.scope==='parking-group-approach'?'Shared approach':'GPS route';
     const b=document.createElement('button');b.type='button';b.className='result-row';
     b.dataset.terminal=hit.matchedTerminal||hit.map.id;b.dataset.preferred=String(!!hit.preferred);
     b.innerHTML=`<span class="result-icon">${icon('pin')}</span><span><strong>${esc(hit.parking.code)}${hit.line?` · line ${esc(hit.line)}`:''}</strong><small>${hit.approachName?esc(hit.approachName)+' · ':''}${esc(parkingArea(hit))} · ${esc(coverage)}${hit.map.historical?' · older plan':''}</small></span>${icon('arrow')}`;
@@ -304,15 +332,17 @@ function renderSearchResults(results,parking){
   }
 }
 function showSource() {
-  dialog(`<h2>${esc(current.name)}</h2><p>${esc(current.note)}</p><p><strong>Plan date:</strong> ${esc(current.date)}<br><strong>Source page:</strong> ${current.page}<br><strong>Indexed references:</strong> ${current.parkings.length}</p><h3>What the marker means</h3><p>Markers identify labels on the source drawing. They do not establish the precise entrance, current availability, an exact line position or a verified driving route. Older plans may differ from the current terminal layout.</p><a class="primary" href="${esc(current.source)}#page=${current.page}" target="_blank" rel="noopener">Open original PDF ${icon('external')}</a>`);
+  dialog(`<h2>${esc(current.name)}</h2><p>${esc(current.note)}</p><p><strong>Plan date:</strong> ${esc(current.date)}<br><strong>Source page:</strong> ${current.page}<br><strong>Indexed references:</strong> ${current.parkings.length}</p><h3>What the marker means</h3><p>Markers identify labels on the code layout. They do not establish the precise entrance, current availability, an exact line position or a verified driving route. Older plans may differ from the current terminal layout.</p><a class="primary" href="${esc(current.source)}#page=${current.page}" target="_blank" rel="noopener">Open original PDF ${icon('external')}</a>`);
 }
 function showAbout() {
-  dialog(`<h2>A clearer way around the port.</h2><p>Portway brings the public ICO Zeebrugge plans into one searchable, phone-friendly map library. This is an independent parking finder, not an official ICO navigation service.</p><h3>Available in this version</h3><p>Search parking labels, keep a line reference, browse six plans, share destinations and reopen downloaded plans offline. The GPS map shows parking codes, your position and the route.</p><h3>Navigation coverage</h3><p>Live GPS updates as you move. Built-in parking approaches let you start a road route directly for mapped destinations. A line number stays a reference within the parking unless an exact line point has been recorded. Routes respect mapped one-way roads and node turn restrictions. Missing road connections are reported. PDF labels are not assumed to be GPS coordinates. Saved destination points stay on this device; they are not included in shared links. Current terminal signs and access changes are not live data.</p><ul class="source-list">${atlas.maps.map(m=>`<li><a href="${esc(m.source)}#page=${m.page}" target="_blank" rel="noopener">${esc(m.name)} ${icon('external')}</a><br>${esc(m.date)} · page ${m.page}</li>`).join('')}</ul><p>Terminal location coordinates: ICO terminal pages. Routing geometry: OpenStreetMap contributors. Source plans: ICO / Cewez.</p>`);
+  dialog(`<h2>QuayPin · Zeebrugge</h2><p>Independent parking finder for authorised terminal users. Check the route while parked in a designated place. Never use your phone while driving.</p><h3>Where the route ends</h3><p>Road approaches and shared entrances may serve several codes. Check signs and dispatch instructions for the final parking and line. No live vehicle tracking, gate status or truck-specific directions are available.</p><p>Code layouts show the relative positions of labels in source documents. Older layouts may have changed. The GPS map and routes use separate geographic data. Personal pins stay on this device.</p><h3>Source documents</h3><ul class="source-list">${atlas.maps.map(m=>`<li><a href="${esc(m.source)}#page=${m.page}" target="_blank" rel="noopener">${esc(m.name)} ${icon('external')}</a><br>${esc(m.date)} · page ${m.page}</li>`).join('')}</ul><p>Parking references from terminal publications and the Cewez brochure. Routing geometry © OpenStreetMap contributors.</p>`);
 }
 async function shareDestination() {
-  const text=`ICO ${selected.map.name} · ${selected.parking.code}${selected.approachName?` · ${selected.approachName}`:''}${selected.line?` · line ${selected.line}`:''}`;
+  const pin=gps.pinFor(selected);
+  const scope=!pin?'Terminal overview only':!pin.automatic?'Personal pin excluded':isAreaEntry(pin)?'Area entrance':isAreaApproach(pin)?'Area approach':pin.routingScope==='terminal-internal'?'Inside terminal only':pin.scope==='parking-group-approach'?'Shared approach':'Parking approach';
+  const text=`QuayPin · ${selected.map.name} · ${selected.parking.code}${selected.approachName?` · ${selected.approachName}`:''}${selected.line?` · line ${selected.line}`:''} · ${scope}${pin?.routingScope==='terminal-internal'&&isAreaApproach(pin)?' · Inside Nissan only':''}${selected.map.historical?' · Older plan':''}`;
   const url=location.href;
-  if(navigator.share){try{await navigator.share({title:'Portway destination',text,url});return;}catch(e){if(e.name==='AbortError')return;}}
+  if(navigator.share){try{await navigator.share({title:'QuayPin destination',text,url});return;}catch(e){if(e.name==='AbortError')return;}}
   try{await navigator.clipboard.writeText(url);toast('Destination link copied. It opens this parking and keeps the line reference.');}catch{dialog(`<h2>Share this destination</h2><p>${esc(text)}</p><p>Copy the link below. Other devices need access to the server hosting this app.</p><input aria-label="Destination link" readonly value="${esc(url)}" style="width:100%;padding:10px">`);}
 }
 async function offlineSetup() {
@@ -337,7 +367,7 @@ try {
   for(const m of atlas.maps){
     const option=document.createElement('option');option.value=m.id;option.textContent=m.name+(m.historical&&!['bastenaken','hanze'].includes(m.id)?' · older':'');$('terminal-filter').append(option);
     const b=document.createElement('button');b.className='map-card';b.dataset.map=m.id;b.title=m.name+' · '+m.date;
-    b.innerHTML=`<img src="${esc(m.image)}" alt="" loading="lazy"><strong>${esc(m.name)}</strong><span>${m.historical?'Older source plan':m.id==='south'?'Updated Sep 2026':'ICO source plan'}</span>`;
+    b.innerHTML=`<img src="${esc(m.image)}" alt="" loading="lazy"><strong>${esc(m.name)}</strong><span>${m.historical?'Older layout':m.id==='south'?'September 2026':'Code layout'}</span>`;
     b.onclick=()=>{clearDestination();street=false;$('terminal-filter').value=m.id;updateLocationContext();renderMap(m);mapUI.closeOptions();};$('map-library').append(b);
   }
   $('catalogue-count').textContent=`6 plans · ${atlas.maps.reduce((n,m)=>n+m.parkings.length,0)} references`;
@@ -351,7 +381,7 @@ try {
   document.querySelectorAll('[data-quick]').forEach(b=>b.onclick=()=>{$('destination').value=b.dataset.quick;$('line').value='';$('terminal-filter').value='all';showResults(true);});
   $('clear-recents').onclick=()=>{recents=[];try{localStorage.removeItem('portway-recents');}catch{}renderRecents();};
   $('plan-view').onclick=()=>{if(street){street=false;renderMap(current,selectedPlanParking());}mapUI.closeOptions();};
-  $('street-view').onclick=()=>{if(!street){street=true;renderMap();}mapUI.closeOptions();};
+  $('street-view').onclick=$('layout-return').onclick=()=>{if(!street){street=true;renderMap();if(selected)gps.preview(selected);}mapUI.closeOptions();};
   $('all-parkings').onclick=()=>viewMapArea();
   $('zoom-in').onclick=()=>map.zoomIn(undefined,{animate:satellite.state!=='ready'});$('zoom-out').onclick=()=>map.zoomOut(undefined,{animate:satellite.state!=='ready'});$('fit-map').onclick=()=>{if(!gps.fitRoute())fit();};$('locate').onclick=()=>gps.start();$('live-gps-start').onclick=()=>gps.start();
   $('source').onclick=showSource;$('about').onclick=showAbout;
@@ -360,7 +390,7 @@ try {
   const p=m?.parkings.find(p=>normalizeCode(p.code)===normalizeCode(params.get('parking')));
   if(m&&p){const line=params.get('line');choose({map:m,parking:p,line:/^[1-9]\d{0,3}$/.test(line??'')?line:null,approach:params.get('approach')},false);}
   gps.start({quiet:true});
-  if(selected&&!gps.pinFor(selected))viewMapArea(selected);
+  if(selected){if(gps.pinFor(selected))gps.preview(selected);else viewMapArea(selected);}
   offlineSetup();
 } catch(e) {
   console.error(e);$('map-loading').hidden=false;$('map-loading').textContent='Could not load the map library. Reconnect and reload.';$('offline-status').textContent='Map library unavailable';

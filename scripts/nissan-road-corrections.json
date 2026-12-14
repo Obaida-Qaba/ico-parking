@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "reviewed": "2026-11-18",
+  "version": 2,
+  "reviewed": "2026-12-14",
   "status": "REVIEWED INTERNAL ISLAND; public gate transfer not proved",
   "routingScope": "terminal-internal",
   "publicConnectionVerified": false,
@@ -11,19 +11,95 @@
     "revision": "V02022024"
   },
   "imagery": {
-    "service": "https://geo.api.vlaanderen.be/OMWRGBMRVL/wms",
-    "layer": "Ortho",
+    "service": "https://geo.api.vlaanderen.be/ofw/wms",
+    "layer": "OFW",
     "version": "1.3.0",
     "crs": "EPSG:4326",
-    "bbox": [
-      51.3158,
-      3.2018,
-      51.3224,
-      3.21
-    ],
-    "width": 1800,
-    "height": 1900,
-    "flightDate": "2025-02-23"
+    "format": "image/jpeg",
+    "flightDate": "2026-03-05",
+    "dateEvidence": "OFW_vdc GetFeatureInfo, bbox 51.3206,3.202,51.3228,3.207, width/height 1200, i=j=600, text/html reports OpnDatum 5/3/2026, FID 4.",
+    "frames": {
+      "nturn": {
+        "bbox": [
+          51.3208,
+          3.20245,
+          51.32125,
+          3.2043
+        ],
+        "width": 2000,
+        "height": 776
+      },
+      "nmid": {
+        "bbox": [
+          51.31855,
+          3.20445,
+          51.32175,
+          3.2066
+        ],
+        "width": 843,
+        "height": 2000
+      },
+      "nlower": {
+        "bbox": [
+          51.31615,
+          3.2044,
+          51.31925,
+          3.20885
+        ],
+        "width": 1800,
+        "height": 2000
+      },
+      "neast": {
+        "bbox": [
+          51.3186,
+          3.2063,
+          51.322,
+          3.2084
+        ],
+        "width": 775,
+        "height": 2000
+      },
+      "nsw": {
+        "bbox": [
+          51.316,
+          3.2027,
+          51.319,
+          3.205
+        ],
+        "width": 961,
+        "height": 2000
+      },
+      "nissannorth": {
+        "bbox": [
+          51.3184,
+          3.202,
+          51.3223,
+          3.2084
+        ],
+        "width": 2000,
+        "height": 1944
+      },
+      "nissansouth": {
+        "bbox": [
+          51.3158,
+          3.203,
+          51.3195,
+          3.209
+        ],
+        "width": 2000,
+        "height": 1967
+      },
+      "nsend": {
+        "bbox": [
+          51.316,
+          3.2036,
+          51.3174,
+          3.209
+        ],
+        "width": 2000,
+        "height": 827
+      }
+    }
   },
   "ownership": {
     "service": "https://webapps.portofantwerpbruges.com/arcgis/rest/services/extern/havenmeesterkaart/MapServer/20",
@@ -35,195 +111,243 @@
   "junctionControls": [
     {
       "node": "portway-nissan-j00",
+      "frame": "nsend",
       "photoPixel": [
-        423,
-        1777
+        103,
+        740
       ],
       "coordinate": [
-        51.3162272632,
-        3.203727
-      ],
-      "classification": "reviewed-lane-shape-or-terminal-control"
+        51.3161472793,
+        3.2038781
+      ]
     },
     {
       "node": "portway-nissan-j01",
+      "frame": "nsw",
       "photoPixel": [
-        355,
-        1404
+        345,
+        983
       ],
       "coordinate": [
-        51.3175229474,
-        3.2034172222
-      ],
-      "classification": "reviewed-lane-shape-or-terminal-control"
+        51.3175255,
+        3.2035257024
+      ]
     },
     {
       "node": "portway-nissan-j02",
+      "frame": "nsw",
       "photoPixel": [
-        305,
-        1148
+        243,
+        409
       ],
       "coordinate": [
-        51.3184122105,
-        3.2031894444
-      ],
-      "classification": "observed-main-aisle-junction"
+        51.3183865,
+        3.2032815817
+      ]
     },
     {
       "node": "portway-nissan-j03",
+      "frame": "nturn",
       "photoPixel": [
-        185,
-        351
+        229,
+        667
       ],
       "coordinate": [
-        51.3211807368,
-        3.2026427778
+        51.3208632088,
+        3.202661825
+      ]
+    },
+    {
+      "node": "portway-nissan-j03a",
+      "frame": "nturn",
+      "photoPixel": [
+        1220,
+        419
       ],
-      "classification": "observed-main-aisle-junction"
+      "coordinate": [
+        51.3210070232,
+        3.2035785
+      ]
+    },
+    {
+      "node": "portway-nissan-j13w",
+      "frame": "nturn",
+      "photoPixel": [
+        1319,
+        363
+      ],
+      "coordinate": [
+        51.3210394974,
+        3.203670075
+      ]
+    },
+    {
+      "node": "portway-nissan-j12w",
+      "frame": "nissannorth",
+      "photoPixel": [
+        821,
+        1857
+      ],
+      "coordinate": [
+        51.318574537,
+        3.2046272
+      ]
     },
     {
       "node": "portway-nissan-j10",
+      "frame": "nsend",
       "photoPixel": [
-        809,
-        1706
+        748,
+        581
       ],
       "coordinate": [
-        51.3164738947,
-        3.2054854444
-      ],
-      "classification": "reviewed-lane-shape-or-terminal-control"
+        51.316416445,
+        3.2056196
+      ]
     },
     {
       "node": "portway-nissan-j11",
+      "frame": "nlower",
       "photoPixel": [
-        708,
-        1341
+        282,
+        976
       ],
       "coordinate": [
-        51.3177417895,
-        3.2050253333
-      ],
-      "classification": "reviewed-lane-shape-or-terminal-control"
+        51.3177372,
+        3.2050971667
+      ]
     },
     {
       "node": "portway-nissan-j12",
+      "frame": "nissannorth",
       "photoPixel": [
-        633,
-        1096
+        905,
+        1835
       ],
       "coordinate": [
-        51.3185928421,
-        3.2046836667
+        51.3186186728,
+        3.204896
+      ]
+    },
+    {
+      "node": "portway-nissan-j12s",
+      "frame": "nissannorth",
+      "photoPixel": [
+        864,
+        1845
       ],
-      "classification": "observed-main-aisle-junction"
+      "coordinate": [
+        51.3185986111,
+        3.2047648
+      ]
     },
     {
       "node": "portway-nissan-j13",
+      "frame": "nturn",
       "photoPixel": [
-        425,
-        352
+        1581,
+        308
       ],
       "coordinate": [
-        51.3211772632,
-        3.2037361111
-      ],
-      "classification": "observed-main-aisle-junction"
+        51.3210713918,
+        3.203912425
+      ]
     },
     {
       "node": "portway-nissan-j20",
+      "frame": "nsend",
       "photoPixel": [
-        1178,
-        1633
+        1344,
+        427
       ],
       "coordinate": [
-        51.3167274737,
-        3.2071664444
-      ],
-      "classification": "reviewed-lane-shape-or-terminal-control"
+        51.3166771463,
+        3.2072288
+      ]
     },
     {
       "node": "portway-nissan-j21",
+      "frame": "nlower",
       "photoPixel": [
-        1078,
-        1268
+        917,
+        803
       ],
       "coordinate": [
-        51.3179953684,
-        3.2067108889
-      ],
-      "classification": "reviewed-lane-shape-or-terminal-control"
+        51.31800535,
+        3.2066670278
+      ]
     },
     {
       "node": "portway-nissan-j22",
+      "frame": "nmid",
       "photoPixel": [
-        1005,
-        1012
+        741,
+        1797
       ],
       "coordinate": [
-        51.3188846316,
-        3.2063783333
-      ],
-      "classification": "observed-main-aisle-junction"
+        51.3188748,
+        3.2063398577
+      ]
     },
     {
       "node": "portway-nissan-j23",
+      "frame": "nmid",
       "photoPixel": [
-        787,
-        231
+        313,
+        100
       ],
       "coordinate": [
-        51.3215975789,
-        3.2053852222
-      ],
-      "classification": "observed-main-aisle-junction"
+        51.32159,
+        3.20524828
+      ]
     },
     {
       "node": "portway-nissan-j30",
+      "frame": "nsend",
       "photoPixel": [
-        1483,
-        1575
+        1826,
+        302
       ],
       "coordinate": [
-        51.3169289474,
-        3.2085558889
-      ],
-      "classification": "reviewed-lane-shape-or-terminal-control"
+        51.3168887545,
+        3.2085302
+      ]
     },
     {
       "node": "portway-nissan-j31",
+      "frame": "nlower",
       "photoPixel": [
-        1380,
-        1210
+        1468,
+        676
       ],
       "coordinate": [
-        51.3181968421,
-        3.2080866667
-      ],
-      "classification": "reviewed-lane-shape-or-terminal-control"
+        51.3182022,
+        3.2080292222
+      ]
     },
     {
       "node": "portway-nissan-j32",
+      "frame": "neast",
       "photoPixel": [
-        1295,
-        993
+        503,
+        1722
       ],
       "coordinate": [
-        51.3189506316,
-        3.2076994444
-      ],
-      "classification": "observed-main-aisle-junction"
+        51.3190726,
+        3.2076629677
+      ]
     },
     {
       "node": "portway-nissan-j33",
+      "frame": "neast",
       "photoPixel": [
-        1060,
-        213
+        127,
+        170
       ],
       "coordinate": [
-        51.3216601053,
-        3.2066288889
-      ],
-      "classification": "observed-main-aisle-junction"
+        51.321711,
+        3.206644129
+      ]
     }
   ],
   "additions": [
@@ -236,16 +360,16 @@
       ],
       "points": [
         [
-          51.3184122105,
-          3.2031894444
+          51.3183865,
+          3.2032815817
         ],
         [
-          51.3175229474,
-          3.2034172222
+          51.3175255,
+          3.2035257024
         ],
         [
-          51.3162272632,
-          3.203727
+          51.3161472793,
+          3.2038781
         ]
       ],
       "oneway": true,
@@ -253,7 +377,7 @@
       "name": "Nissan internal west south",
       "routingScope": "terminal-internal",
       "publicConnectionVerified": false,
-      "basis": "Source upper perimeter arrows on the VH002/V field side point toward the V end; preserve this outward branch from the VE/VD cross-aisle."
+      "basis": "VH002 arrows point south from the main divider. Follow the open perimeter inside the western parked vehicles and fence."
     },
     {
       "id": "portway-nissan-west-north",
@@ -263,12 +387,12 @@
       ],
       "points": [
         [
-          51.3184122105,
-          3.2031894444
+          51.3183865,
+          3.2032815817
         ],
         [
-          51.3211807368,
-          3.2026427778
+          51.3208632088,
+          3.202661825
         ]
       ],
       "oneway": true,
@@ -276,55 +400,55 @@
       "name": "Nissan internal west north",
       "routingScope": "terminal-internal",
       "publicConnectionVerified": false,
-      "basis": "Source upper perimeter arrows beside VH001 point toward the northern VE end; preserve this outward branch from the VE/VD cross-aisle."
+      "basis": "VH001 arrows point north. End at the marked eastbound return before the industrial boundary, not the parked row against the building."
     },
     {
       "id": "portway-nissan-west-north-return",
       "nodes": [
         "portway-nissan-j03",
-        "portway-nissan-j13"
+        "portway-nissan-j03a",
+        "portway-nissan-j13w"
       ],
       "points": [
         [
-          51.3211807368,
-          3.2026427778
+          51.3208632088,
+          3.202661825
         ],
         [
-          51.3211772632,
-          3.2037361111
+          51.3210070232,
+          3.2035785
+        ],
+        [
+          51.3210394974,
+          3.203670075
         ]
       ],
-      "oneway": false,
+      "oneway": true,
       "private": true,
       "name": "Nissan internal west north return",
       "routingScope": "terminal-internal",
       "publicConnectionVerified": false,
-      "basis": "Visible clear northern perimeter aisle connects the outer western road to the first long internal aisle. No source-stall connector is invented."
+      "basis": "OFW nturn shows an east-pointing pavement arrow at (315,642), continuing on the first marked exit aisle below the short wedge. The former return at y120 crossed parked cars."
     },
     {
       "id": "portway-nissan-spine-1",
       "nodes": [
         "portway-nissan-j10",
         "portway-nissan-j11",
-        "portway-nissan-j12",
-        "portway-nissan-j13"
+        "portway-nissan-j12s"
       ],
       "points": [
         [
-          51.3164738947,
-          3.2054854444
+          51.316416445,
+          3.2056196
         ],
         [
-          51.3177417895,
-          3.2050253333
+          51.3177372,
+          3.2050971667
         ],
         [
-          51.3185928421,
-          3.2046836667
-        ],
-        [
-          51.3211772632,
-          3.2037361111
+          51.3185986111,
+          3.2047648
         ]
       ],
       "oneway": false,
@@ -332,7 +456,76 @@
       "name": "Nissan internal spine 1",
       "routingScope": "terminal-internal",
       "publicConnectionVerified": false,
-      "basis": "Individually traced continuous main private aisle; source main-aisle paired opposing arrows support bidirectional access. No one-way storage-row lane is included."
+      "basis": "Source paired arrows separate the western and middle V banks. The long southern aisle runs to the main divider."
+    },
+    {
+      "id": "portway-nissan-spine-1-east",
+      "nodes": [
+        "portway-nissan-j12",
+        "portway-nissan-j13"
+      ],
+      "points": [
+        [
+          51.3186186728,
+          3.204896
+        ],
+        [
+          51.3210713918,
+          3.203912425
+        ]
+      ],
+      "oneway": true,
+      "private": true,
+      "name": "Nissan internal spine 1 east",
+      "routingScope": "terminal-internal",
+      "publicConnectionVerified": false,
+      "basis": "VD side arrow points north along the east of the parking median. No shortcut through the median."
+    },
+    {
+      "id": "portway-nissan-spine-1-west",
+      "nodes": [
+        "portway-nissan-j13w",
+        "portway-nissan-j12w"
+      ],
+      "points": [
+        [
+          51.3210394974,
+          3.203670075
+        ],
+        [
+          51.318574537,
+          3.2046272
+        ]
+      ],
+      "oneway": true,
+      "private": true,
+      "name": "Nissan internal spine 1 west",
+      "routingScope": "terminal-internal",
+      "publicConnectionVerified": false,
+      "basis": "VE side arrow points south along the west of the parking median. No shortcut through the median."
+    },
+    {
+      "id": "portway-nissan-spine-1-turn",
+      "nodes": [
+        "portway-nissan-j13",
+        "portway-nissan-j13w"
+      ],
+      "points": [
+        [
+          51.3210713918,
+          3.203912425
+        ],
+        [
+          51.3210394974,
+          3.203670075
+        ]
+      ],
+      "oneway": false,
+      "private": true,
+      "name": "Nissan internal spine 1 turn",
+      "routingScope": "terminal-internal",
+      "publicConnectionVerified": false,
+      "basis": "Paired arrows at the VE/VD industrial frontage. Short cross connection past the end of the central parking median, away from cars along the fence."
     },
     {
       "id": "portway-nissan-spine-2",
@@ -344,20 +537,20 @@
       ],
       "points": [
         [
-          51.3167274737,
-          3.2071664444
+          51.3166771463,
+          3.2072288
         ],
         [
-          51.3179953684,
-          3.2067108889
+          51.31800535,
+          3.2066670278
         ],
         [
-          51.3188846316,
-          3.2063783333
+          51.3188748,
+          3.2063398577
         ],
         [
-          51.3215975789,
-          3.2053852222
+          51.32159,
+          3.20524828
         ]
       ],
       "oneway": false,
@@ -365,7 +558,7 @@
       "name": "Nissan internal spine 2",
       "routingScope": "terminal-internal",
       "publicConnectionVerified": false,
-      "basis": "Individually traced continuous main private aisle; source main-aisle paired opposing arrows support bidirectional access. No one-way storage-row lane is included."
+      "basis": "Paired arrows on middle/roadside aisle. The north end runs west of the occupied VC rows, stopping before the office wedge."
     },
     {
       "id": "portway-nissan-spine-3",
@@ -377,20 +570,20 @@
       ],
       "points": [
         [
-          51.3169289474,
-          3.2085558889
+          51.3168887545,
+          3.2085302
         ],
         [
-          51.3181968421,
-          3.2080866667
+          51.3182022,
+          3.2080292222
         ],
         [
-          51.3189506316,
-          3.2076994444
+          51.3190726,
+          3.2076629677
         ],
         [
-          51.3216601053,
-          3.2066288889
+          51.321711,
+          3.206644129
         ]
       ],
       "oneway": false,
@@ -398,32 +591,42 @@
       "name": "Nissan internal spine 3",
       "routingScope": "terminal-internal",
       "publicConnectionVerified": false,
-      "basis": "Individually traced continuous main private aisle; source main-aisle paired opposing arrows support bidirectional access. No one-way storage-row lane is included."
+      "basis": "Paired arrows on the private Jozef-facing aisle. Do not join the parallel public road or the staging forecourt."
     },
     {
       "id": "portway-nissan-main-divider",
       "nodes": [
         "portway-nissan-j02",
+        "portway-nissan-j12w",
+        "portway-nissan-j12s",
         "portway-nissan-j12",
         "portway-nissan-j22",
         "portway-nissan-j32"
       ],
       "points": [
         [
-          51.3184122105,
-          3.2031894444
+          51.3183865,
+          3.2032815817
         ],
         [
-          51.3185928421,
-          3.2046836667
+          51.318574537,
+          3.2046272
         ],
         [
-          51.3188846316,
-          3.2063783333
+          51.3185986111,
+          3.2047648
         ],
         [
-          51.3189506316,
-          3.2076994444
+          51.3186186728,
+          3.204896
+        ],
+        [
+          51.3188748,
+          3.2063398577
+        ],
+        [
+          51.3190726,
+          3.2076629677
         ]
       ],
       "oneway": false,
@@ -431,7 +634,58 @@
       "name": "Nissan internal main divider",
       "routingScope": "terminal-internal",
       "publicConnectionVerified": false,
-      "basis": "Visible continuous transverse main aisle and its four actual junctions. Source block ordering and paired crossing arrows distinguish this from narrow one-way storage rows."
+      "basis": "Paired arrows on the main transverse aisle. All junctions stay on its open carriageway north of the blue parking strip at VK."
+    },
+    {
+      "id": "portway-nissan-v-end-west",
+      "nodes": [
+        "portway-nissan-j00",
+        "portway-nissan-j10"
+      ],
+      "points": [
+        [
+          51.3161472793,
+          3.2038781
+        ],
+        [
+          51.316416445,
+          3.2056196
+        ]
+      ],
+      "oneway": true,
+      "private": true,
+      "name": "Nissan internal v end west",
+      "routingScope": "terminal-internal",
+      "publicConnectionVerified": false,
+      "basis": "Printed red arrow turns east at the VZ002 west end. 2026 nsend shows through pavement between the last diagonal V row and vehicles parked along the fence. No reverse travel."
+    },
+    {
+      "id": "portway-nissan-v-end-east",
+      "nodes": [
+        "portway-nissan-j10",
+        "portway-nissan-j20",
+        "portway-nissan-j30"
+      ],
+      "points": [
+        [
+          51.316416445,
+          3.2056196
+        ],
+        [
+          51.3166771463,
+          3.2072288
+        ],
+        [
+          51.3168887545,
+          3.2085302
+        ]
+      ],
+      "oneway": false,
+      "private": true,
+      "name": "Nissan internal v end east",
+      "routingScope": "terminal-internal",
+      "publicConnectionVerified": false,
+      "basis": "Paired black arrows along both remaining VZ002 bank ends. The 2026 nsend and nissansouth frames resolve the southern aisle hidden in the older image. Remains inside the south and east fences."
     }
   ],
   "sourceLabelPoints": {
@@ -541,7 +795,7 @@
       "way": "main-divider",
       "nodes": [
         "02",
-        "12"
+        "12w"
       ],
       "scope": "parking-group-approach",
       "sourceBounds": [
@@ -703,10 +957,10 @@
       "association": "Road-facing perimeter strip at the V end of the field, separate from the VAX/VA frontage beyond the main divider. Arrival stays on the reviewed private roadside aisle."
     },
     "VZ002": {
-      "way": "spine-1",
+      "way": "v-end-east",
       "nodes": [
         "10",
-        "11"
+        "20"
       ],
       "scope": "parking-group-approach",
       "sourceBounds": [
@@ -717,8 +971,44 @@
           730
         ]
       ],
-      "association": "Named terminal-end VZ002 frontage across the seven-bay V field. Arrival is on the visible first long aisle about6m before its terminal end, as an access-side reference. The shadowed fence-side transverse strip is NOT drawn as a new road.",
-      "fraction": 0.05
+      "association": "The source labels VZ002 along the southern bank ends. The 2026 orthophoto resolves the actual transverse aisle between the last V rows and the parked vehicles along the fence.",
+      "fraction": 0.5
+    },
+    "VF": {
+      "way": "spine-1-turn",
+      "nodes": [
+        "13",
+        "13w"
+      ],
+      "scope": "parking-group-approach",
+      "association": "The plan marks the industrial-edge frontage at the end of the paired VE and VD aisle. The orthophoto shows the split around a long median of vehicles and the two-way road around its north end, south of the industrial fence. The skewed VF row itself cannot be individually placed.",
+      "areaName": "VE and VD north end",
+      "precision": "area-approach-only",
+      "fraction": 0.5
+    },
+    "VB": {
+      "way": "spine-2",
+      "nodes": [
+        "22",
+        "23"
+      ],
+      "scope": "parking-group-approach",
+      "association": "The plan locates the VB wedge beyond the VC bank, west of the gate office. The current orthophoto shows the small wedge between the industrial boundary and the office, directly across the forecourt from the inner end of VC. Approach only from the VC side, stopping before the painted apron. The individual VB strips are not mapped.",
+      "areaName": "office forecourt west side",
+      "precision": "area-approach-only",
+      "fraction": 1
+    },
+    "VG": {
+      "way": "spine-3",
+      "nodes": [
+        "32",
+        "33"
+      ],
+      "scope": "parking-group-approach",
+      "association": "The plan marks VG on the office side of the VB wedge at the Jozef end of the VA/VC frontage. The orthophoto shows the office directly across the inner forecourt from the end of the Jozef-facing private aisle. Stop at that internal approach, never on Jozef or the outer staging driveway. The VG strip and gate are unverified.",
+      "areaName": "office forecourt east side",
+      "precision": "area-approach-only",
+      "fraction": 1
     }
   },
   "vApproaches": {
@@ -759,19 +1049,15 @@
       ]
     }
   },
-  "unresolved": {
-    "VB": "The source triangular northern roadside wedge and its numbered VB strip cannot be bounded independently in the2025 rectilinear office-side layout. Do not reuse the office forecourt or VA point.",
-    "VF": "The northern western/middle-bank cut-out has changed around the industrial edge. The current road is visible, but the exact printed VF frontage cannot be individually identified from the source shape.",
-    "VG": "The source office/gate-side angled frontage cannot be reconciled to a unique current private parcel boundary; the northern staging-yard driveway is not automatically the Nissan carfield gate."
-  },
+  "unresolved": {},
   "publicGateAudit": {
     "connect": false,
     "rejectedAutomaticAnchor": "12425906417",
     "reason": "The northern Jozef opening serves a staging forecourt. A continuous road-side fence exists south of the office, and the transfer around the office-west gate/fence needs positive verification. No public-road split or exterior connection is proposed."
   },
   "trafficEvidence": {
-    "basis": "Preserve the source perimeter outward arrows for VH001 and VH002; use only the wider main aisles/crossings with paired travel arrows. Narrow one-way storage aisles and their prohibited turn shortcuts are not digitized. Current on-site signs and gate permissions remain unverified.",
-    "limits": "Internal road approaches and lane references only; no surveyed parking-line coordinates or cross-port route certification."
+    "basis": "Source p6 red arrows along VH001/VH002 and opposite sides of the VE/VD parking median. West VZ002 has one red arrow, remaining VZ002 sections have paired arrows. The northern VE return follows the painted eastbound arrow in the 5 March 2026 frame nturn.",
+    "limits": "Only private passenger-car aisle approaches. Current signs, gate access and exact parking positions are unverified."
   },
   "rejectedCrossings": [
     {
@@ -779,13 +1065,17 @@
       "reason": "Close-up review shows vehicle-storage rows and painted empty storage bays at this apparent cross line; no continuous drivable cross-aisle is proved."
     },
     {
-      "id": "south-cross",
-      "reason": "The source terminal-end perimeter band lies largely in fence shadow in the photo. Do not invent a drivable connection across that shadow; use visible long-aisle-side arrivals."
+      "id": "obsolete-north-return",
+      "reason": "The previous west-north return crossed parked vehicles. Use the marked eastbound exit aisle south of the short wedge."
+    },
+    {
+      "id": "old-spine-1-centre",
+      "reason": "The old centreline traversed a median full of stored vehicles. Use the divided lanes, preserving their opposite arrows."
     }
   ],
   "limitations": [
-    "The West-south one-way perimeter is retained only through observed clear asphalt. Its onward terminal-end connection is not digitized. Routes leaving that spur may be unavailable; no false loop or traffic reversal is added.",
-    "Internal arrival certification is tested independently from VA and VH001 origins. No external Jozef transfer is certified."
+    "The 2026 imagery resolves the private southern aisle. It does not show an approved crossing to the public road.",
+    "VB, VF and VG are internal approaches only. Private aisle geometry is based on dated aerial imagery and plan markings, not surveyed or live traffic data."
   ],
   "guards": [],
   "anchorCoordinates": {},

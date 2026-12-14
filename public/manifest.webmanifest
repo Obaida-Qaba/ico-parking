@@ -1,8 +1,8 @@
 {
   "id":"./",
-  "name":"Portway · ICO parking finder",
-  "short_name":"Portway",
-  "description":"Find parking references on ICO Zeebrugge terminal plans.",
+  "name":"QuayPin · Zeebrugge Parking",
+  "short_name":"QuayPin",
+  "description":"Search parking codes and preview mapped road approaches at the port of Zeebrugge.",
   "start_url":"./",
   "scope":"./",
   "display":"standalone",

@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "reviewed": "2026-11-18",
   "sourceUrls": [
     "https://cewez.be/wp-content/uploads/2025/04/Onthaalbrochure-ICO.pdf",
@@ -11,7 +11,7 @@
     "toyota:A05": {
       "sourceMap": "toyota",
       "code": "A05",
-      "reason": "The historical drawing extrapolation places this reference inside the fenced Fluxys gas facility, visibly containing a tank, plant and storage yard rather than the printed Toyota bays. Source references remain indexed; neither a current destination nor a replacement arrival point has been proved.",
+      "reason": "The historical drawing extrapolation places this reference inside the fenced Fluxys gas facility, visibly containing a tank, plant and storage yard rather than the printed Toyota bays. Retain the rejection of this extrapolated GPS position even where separate evidence supports a historical area road approach.",
       "evidence": [
         "Official Flemish orthophoto, exact projected point controls checked on18Nov2026",
         "Official port company concession polygons, layer20",
@@ -21,7 +21,7 @@
     "toyota:A06": {
       "sourceMap": "toyota",
       "code": "A06",
-      "reason": "The historical drawing extrapolation places this reference inside the fenced Fluxys gas facility, visibly containing a tank, plant and storage yard rather than the printed Toyota bays. Source references remain indexed; neither a current destination nor a replacement arrival point has been proved.",
+      "reason": "The historical drawing extrapolation places this reference inside the fenced Fluxys gas facility, visibly containing a tank, plant and storage yard rather than the printed Toyota bays. Retain the rejection of this extrapolated GPS position even where separate evidence supports a historical area road approach.",
       "evidence": [
         "Official Flemish orthophoto, exact projected point controls checked on18Nov2026",
         "Official port company concession polygons, layer20",
@@ -31,7 +31,7 @@
     "toyota:A07": {
       "sourceMap": "toyota",
       "code": "A07",
-      "reason": "The historical drawing extrapolation places this reference inside the fenced Fluxys gas facility, visibly containing a tank, plant and storage yard rather than the printed Toyota bays. Source references remain indexed; neither a current destination nor a replacement arrival point has been proved.",
+      "reason": "The historical drawing extrapolation places this reference inside the fenced Fluxys gas facility, visibly containing a tank, plant and storage yard rather than the printed Toyota bays. Retain the rejection of this extrapolated GPS position even where separate evidence supports a historical area road approach.",
       "evidence": [
         "Official Flemish orthophoto, exact projected point controls checked on18Nov2026",
         "Official port company concession polygons, layer20",
@@ -41,7 +41,7 @@
     "toyota:A08": {
       "sourceMap": "toyota",
       "code": "A08",
-      "reason": "The historical drawing extrapolation places this reference inside the fenced Fluxys gas facility, visibly containing a tank, plant and storage yard rather than the printed Toyota bays. Source references remain indexed; neither a current destination nor a replacement arrival point has been proved.",
+      "reason": "The historical drawing extrapolation places this reference inside the fenced Fluxys gas facility, visibly containing a tank, plant and storage yard rather than the printed Toyota bays. Retain the rejection of this extrapolated GPS position even where separate evidence supports a historical area road approach.",
       "evidence": [
         "Official Flemish orthophoto, exact projected point controls checked on18Nov2026",
         "Official port company concession polygons, layer20",
@@ -51,7 +51,7 @@
     "toyota:A09": {
       "sourceMap": "toyota",
       "code": "A09",
-      "reason": "The historical drawing extrapolation places this reference inside the fenced Fluxys gas facility, visibly containing a tank, plant and storage yard rather than the printed Toyota bays. Source references remain indexed; neither a current destination nor a replacement arrival point has been proved.",
+      "reason": "The historical drawing extrapolation places this reference inside the fenced Fluxys gas facility, visibly containing a tank, plant and storage yard rather than the printed Toyota bays. Retain the rejection of this extrapolated GPS position even where separate evidence supports a historical area road approach.",
       "evidence": [
         "Official Flemish orthophoto, exact projected point controls checked on18Nov2026",
         "Official port company concession polygons, layer20",
@@ -61,7 +61,7 @@
     "toyota:A01PPO": {
       "sourceMap": "toyota",
       "code": "A01PPO",
-      "reason": "The historical drawing extrapolation places this reference inside the fenced Fluxys gas facility, visibly containing a tank, plant and storage yard rather than the printed Toyota bays. Source references remain indexed; neither a current destination nor a replacement arrival point has been proved.",
+      "reason": "The historical drawing extrapolation places this reference inside the fenced Fluxys gas facility, visibly containing a tank, plant and storage yard rather than the printed Toyota bays. Retain the rejection of this extrapolated GPS position even where separate evidence supports a historical area road approach.",
       "evidence": [
         "Official Flemish orthophoto, exact projected point controls checked on18Nov2026",
         "Official port company concession polygons, layer20",
@@ -71,7 +71,7 @@
     "toyota:P04": {
       "sourceMap": "toyota",
       "code": "P04",
-      "reason": "The historical drawing extrapolation places this reference north of the terminal fence in a Gassco/Fluxys industrial yard, not in an independently matched Toyota parking parcel. Source references remain indexed; neither a current destination nor a replacement arrival point has been proved.",
+      "reason": "The historical drawing extrapolation places this reference north of the terminal fence in a Gassco/Fluxys industrial yard, not in an independently matched Toyota parking parcel. Retain the rejection of this extrapolated GPS position even where separate evidence supports a historical area road approach.",
       "evidence": [
         "Official Flemish orthophoto, exact projected point controls checked on18Nov2026",
         "Official port company concession polygons, layer20",
@@ -81,12 +81,13 @@
     "toyota:P05": {
       "sourceMap": "toyota",
       "code": "P05",
-      "reason": "The historical drawing extrapolation places this reference north of the terminal fence in a Gassco/Fluxys industrial yard, not in an independently matched Toyota parking parcel. Source references remain indexed; neither a current destination nor a replacement arrival point has been proved.",
+      "reason": "The historical drawing extrapolation places this reference north of the terminal fence in a Gassco/Fluxys industrial yard, not in an independently matched Toyota parking parcel. Retain the rejection of this extrapolated GPS position even where separate evidence supports a historical area road approach.",
       "evidence": [
         "Official Flemish orthophoto, exact projected point controls checked on18Nov2026",
         "Official port company concession polygons, layer20",
         "Historical source does not have georeferenced parking entrances"
       ]
     }
-  }
+  },
+  "scope": "Permanent rejection of the old projected points. Independent historical area road approaches from the multi-epoch review use different controls and remain distinct from individual GPS positions."
 }

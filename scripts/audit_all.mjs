@@ -1,5 +1,6 @@
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import assert from 'node:assert/strict';
+import {parkingReview} from './lib/parking-review.mjs';
 import {auditParkings,auditInputHash} from './lib/parking-audit.mjs';
 const read=name=>readFileSync(new URL('../public/'+name,import.meta.url));
 const files=Object.fromEntries(['data.json','destinations.json','roads.json'].map(name=>[name,read(name)]));
@@ -15,22 +16,33 @@ if(process.argv.includes('--verify-published')){
  assert.deepEqual(published.rows,report.rows,'every published reference must retain its actual checks, target and unresolved status');
  const browser=JSON.parse(readFileSync(new URL('../public/parking-browser-audit.json',import.meta.url)));
  assert.deepEqual(browser.inputSHA256,report.inputSHA256,'browser sweep must use the same published data');
+ assert.equal(read('parking-audit.csv').toString('utf8').replaceAll('\r\n','\n'),parkingReview(report),'published review CSV must match the audit');
+ assert.equal(browser.inputStable,true);
+ assert.deepEqual(browser.servedInputSHA256,report.inputSHA256);
+ assert.deepEqual(browser.servedFinalSHA256,report.inputSHA256);
  assert.equal(browser.completeRun,true,'browser sweep must cover the complete inventory');
  assert.equal(browser.checked,report.rows.length,'every source reference and area choice must be exercised');
  assert.equal(browser.uiFailures,0,'unexpected UI failures cannot be published as passing checks');
  const expectedKeys=new Set(report.rows.map(row=>row.reference+(row.approach?'@'+row.approach:'')));
  assert.equal(expectedKeys.size,report.rows.length,'declared area identifiers must be unique');
  assert.deepEqual(new Set(browser.results.map(row=>row.key)),expectedKeys,'no parking may disappear from the browser sweep');
+ const checks=new Map(browser.results.map(row=>[row.key,row]));
+ for(const row of report.rows){
+  const check=checks.get(row.reference+(row.approach?'@'+row.approach:''));
+  assert.equal(check.uiPassed,true,check.key);
+  assert.equal(check.hasBuiltInRoute,!!row.target,check.key);
+  assert.equal(check.areaEntryOnly,row.precision==='area-entry-only',check.key);
+  assert.equal(check.areaApproachOnly,row.precision==='area-approach-only',check.key);
+ }
  console.log('PASS published full-audit snapshot matches every current reference and input fingerprint.');
 }
 writeFileSync(new URL('all-parking-audit.json',output),JSON.stringify(report,null,2)+'\n');
-const columns=['map','code','approachName','precision','individualParkingVerified','routingScope','sourceIndexed','searchable','routeReady','withinTerminalReady','locationEvidenceConsistent','surveyedDestination','issues'];
-const csv=value=>'"'+String(Array.isArray(value)?value.join('; '):value??'').replaceAll('"','""')+'"';
-writeFileSync(new URL('all-parking-audit.csv',output),[columns.join(','),...report.rows.map(row=>columns.map(key=>csv(row[key])).join(','))].join('\n')+'\n');
+writeFileSync(new URL('all-parking-audit.csv',output),parkingReview(report));
+writeFileSync(new URL('QuayPin-field-checks.csv',output),parkingReview(report,{worksheet:true}));
 if(process.argv.includes('--publish-report')){
  const destination=new URL('../public/',import.meta.url);
  writeFileSync(new URL('parking-audit.json',destination),JSON.stringify(report,null,2)+'\n');
- writeFileSync(new URL('parking-audit.csv',destination),[columns.join(','),...report.rows.map(row=>columns.map(key=>csv(row[key])).join(','))].join('\n')+'\n');
+ writeFileSync(new URL('parking-audit.csv',destination),parkingReview(report));
 }
 for(const [terminal,result] of Object.entries(report.terminals))console.log(`${terminal}: ${result.routeReady}/${result.references} route checks pass; ${result.missing} missing destinations`);
 console.log(JSON.stringify(report.summary));

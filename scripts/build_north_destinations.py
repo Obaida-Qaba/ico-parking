@@ -148,13 +148,8 @@ add_block('north','APZ',('241878057',['2494559004','2494559012']),group='nit-sui
 add_block('north','HHO',('241878050',['2494558942','2494558975']),group='nit-hln-frontage')
 add_block('north','KD',('241878125',['2494558991','2494558996']),group='nit-dock405-inner-access-strip')
 
-# A/B numbering refers to positions within their common broad block. These
-# approaches stop on that block's boundary lane, not on an invented exact line.
-for code in ['B1','B23','B46']:
-    item=add_block('north',code,('241878057',['2494559020','2494559024']),group='nit-b-numbered-parking-area')
-    item['scope']='parking-group-approach'
-    item['basis']='A shared road approach to the B numbered parking area, identified beside the middle of the C-row ladder. The numeric suffix is a source area/line reference; its exact individual position is not claimed.'
-add_block('north','A23',('241878057',['2494559030','2494559034']),group='nit-a-numbered-parking-area')['scope']='parking-group-approach'
+# The numbered A and B field approaches have separate north, middle and
+# south controls in build_reviewed_current_destinations.py.
 
 # PL and PL2 are the two stacked lots west of HLN. Their shared western access
 # is one continuous recorded segment; source order separates their approaches.

@@ -28,7 +28,7 @@ export function createRouteClient({workerFactory}={}) {
   function onMessageError(){fail(new Error('Road worker response could not be read'));}
   if(workerFactory||typeof Worker==='function'){
     try{
-      worker=workerFactory?workerFactory():new Worker(new URL('./route-worker.mjs',import.meta.url),{type:'module',name:'portway-route'});
+      worker=workerFactory?workerFactory():new Worker(new URL('./route-worker.mjs',import.meta.url),{type:'module',name:'quaypin-route'});
       worker.addEventListener('message',receive);
       worker.addEventListener('error',onError);
       worker.addEventListener('messageerror',onMessageError);

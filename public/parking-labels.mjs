@@ -11,6 +11,9 @@ export function createParkingLabels(map,catalogue){
   for(const [key,pin] of Object.entries({...catalogue?.destinations,...catalogue?.labels})){
     const parts=key.split(':');if(parts.length!==2)continue;
     const code=parts[1].split('@')[0],prefix=`${region(parts[0])}:${code}`;
+    // The common live map favours the current plan. A historical namesake
+    // remains available from its own layout, never over the current marker.
+    if(region(parts[0])!==parts[0]&&catalogue?.destinations?.[prefix])continue;
     if(pin?.chooseApproach){
       for(const approach of pin.approaches||[]){
         if(!approach.id||!validPin(approach))continue;
@@ -32,6 +35,7 @@ export function createParkingLabels(map,catalogue){
     for(const [key,pin] of Object.entries(saved)){
       const parts=key.split(':');if(parts.length!==3||parts[2]!=='parking'||!validPin(pin))continue;
       const labelKey=`${region(parts[0])}:${parts[1]}`,code=parts[1].split('@')[0];
+      if(parts[0]!==region(parts[0])&&base.has(labelKey))continue;
       points.set(labelKey,{lat:pin.lat,lon:pin.lon,code,name:base.get(labelKey)?.name||pin.name||code});
     }
     for(const [key,item] of markers)if(!points.has(key)){layer.removeLayer(item.marker);markers.delete(key);}
@@ -141,7 +145,7 @@ export function createParkingLabels(map,catalogue){
       if(group.revision!==revision){
         group.revision=revision;
         const codes=members.map(m=>m.code),names=members.map(m=>m.name||m.code),codesJSON=JSON.stringify(codes),namesJSON=JSON.stringify(names);
-        if(group.codes!==codesJSON||group.names!==namesJSON){group.codes=codesJSON;group.names=namesJSON;group.button.dataset.parkingCodes=codesJSON;group.button.dataset.parkingNames=namesJSON;group.button.textContent=members.length===1?'1 parking':members.length+' parks';group.button.setAttribute('aria-label',members.length+' parkings: '+names.join(', ')+'. Show parking list.');}
+        if(group.codes!==codesJSON||group.names!==namesJSON){group.codes=codesJSON;group.names=namesJSON;group.button.dataset.parkingCodes=codesJSON;group.button.dataset.parkingNames=namesJSON;group.button.textContent=members.length===1?codes[0]:members.length+' parks';group.button.setAttribute('aria-label',members.length+' parkings: '+names.join(', ')+'. Show parking list.');}
       }
     }
     for(const [key,group] of clusters)if(!used.has(key)){layer.removeLayer(group.marker);clusters.delete(key);}

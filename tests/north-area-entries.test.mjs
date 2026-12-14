@@ -33,7 +33,12 @@ test('Q9/Q10 and KB reach their separately identified compound entrances, withou
  }
  assert.ok(distanceMetres([output.destinations['north:Q9'].lat,output.destinations['north:Q9'].lon],[output.destinations['north:KB'].lat,output.destinations['north:KB'].lon])>300,'separate compounds never share a generic gate');
  for(const code of ['P','Q2','DRU'])assert.deepEqual(output.destinations['north:'+code],catalogue.destinations['north:'+code],'existing reviewed '+code+' is preserved');
- for(const code of ['KA','KE'])assert.ok(output.unresolved.some(row=>row.key==='north:'+code),'an unverified opposite warehouse-side strip stays unresolved');
+ for(const code of ['KA','KE']){
+  assert.equal(output.destinations['north:'+code],undefined,'the KB entrance cannot be borrowed by another strip');
+  const approach=catalogue.destinations['north:'+code];
+  assert.equal(approach.precision,'area-approach-only');assert.equal(approach.arrivalNode,'2494558929');
+  assert.match(approach.areaAccessNote,/railway-crossing/);
+ }
 });
 
 test('changed printed references and closed area approaches invalidate the match',()=>{

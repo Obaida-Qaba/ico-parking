@@ -18,8 +18,8 @@ await context.addInitScript(()=>{
 const page=await context.newPage(),errors=[];page.on('pageerror',error=>errors.push(error.message));
 mkdirSync('test-results',{recursive:true});
 try{
- const fixtures=[...['A01','A02','A03','A04','B05','C13','D09','E13','F00','G14'].map(code=>['toyota',code]),
-  ...['DRTOY','DRWWL','DRFLX','CH1','CH24','BDR','BWH'].map(code=>['south',code])];
+ const fixtures=[...['A01','A02','A03','A04','B05','C13','D09','E13','F00','G14','H01','H02','I01'].map(code=>['toyota',code]),
+  ...['DRTOY','DRALD','HFX','DFX','ALD1','DRT001','DRWWL','DRFLX','CH1','CH24','BDR','BWH'].map(code=>['south',code])];
  for(const [map,code] of fixtures){
   const pin=catalogue[map+':'+code];
   await page.goto(`${base}/?map=${map}&parking=${code}&line=15`);
@@ -36,18 +36,20 @@ try{
    return marker&&marker.getLatLng().equals([pin.lat,pin.lon]);
   },pin);
   const labels=await page.locator('.nearby-parking').evaluateAll(nodes=>nodes.map(node=>node.dataset.parking));
-  assert.ok(!labels.some(code=>['H01','H02','I01','DRALD'].includes(code)),'unsupported historical positions cannot leak into the GPS labels');
+  assert.ok(!labels.some(code=>['TP4','TP5','TP8','TP9','TP10','MAX'].includes(code)),'unsupported historical positions cannot leak into the GPS labels');
   if(['A01','DRTOY','CH1','B05'].includes(code))await page.screenshot({path:`test-results/reviewed-${code}-area-route.png`,fullPage:true});
  }
- await page.goto(`${base}/?map=south&parking=DRALD`);await page.locator('.destination-code').waitFor();
+ assert.notEqual(catalogue['south:DRALD'].arrivalNode,catalogue['south:DRFLX'].arrivalNode);
+ await page.goto(`${base}/?map=bastenaken&parking=TP5`);await page.locator('.destination-code').waitFor();
  assert.match(await page.locator('#route-button').innerText(),/Show on map/);
+ assert.match(await page.locator('.line-note').innerText(),/two.*dispatch/i);
  assert.match(await page.locator('.destination-meta').innerText(),/Location unverified/);
  await page.locator('#route-button').click();
  await page.waitForFunction(()=>document.getElementById('street-view').getAttribute('aria-pressed')==='true');
- assert.equal(await page.locator('.leaflet-image-layer').count(),0,'an unverified ALD location keeps the live map visible');
- assert.equal(await page.locator('.gps-target').count(),0,'ALD is not silently positioned at the FLUX approach');
+ assert.equal(await page.locator('.leaflet-image-layer').count(),0,'an unverified TP5 location keeps the live map visible');
+ assert.equal(await page.locator('.gps-target').count(),0,'TP5 is not assigned an unverified truck arrival');
  assert.equal(await page.locator('.road-route').count(),0);
- assert.equal(await page.locator('.destination-marker').count(),0,'no schematic ALD label is used as a live-map destination');
+ assert.equal(await page.locator('.destination-marker').count(),0,'no schematic TP5 label is used as a live-map destination');
  assert.deepEqual(errors,[]);
- console.log('PASS reviewed A/B-C/lowerD-E/F-G/CH/H-boundary/FLUX area routes: actual road arrivals, explicit scope, unsupported GPS labels absent, unmapped ALD stays on the live map');
+ console.log('PASS reviewed A/B-C/lowerD-E/F-G/CH/H-boundary/FLUX area routes: actual road arrivals, explicit scope, unsupported GPS labels absent, unmapped TP5 stays on the live map');
 }finally{await browser.close();}

@@ -7,11 +7,11 @@
       "short": "Bastenaken / Hanze",
       "source": "https://www.icoterminals.com/sites/default/files/SIT%20terminalplan%20SIT%2021%2009%202026.pdf",
       "page": 1,
-      "image": "maps/south.webp",
+      "image": "maps/south.svg",
       "width": 3572,
       "height": 2526,
       "date": "Sep 2026",
-      "note": "Current combined Bastenaken / Hanze plan, published by ICO. Printed revision V1.09-2026.",
+      "note": "Current combined Bastenaken / Hanze plan. Printed revision V1.09-2026.",
       "historical": false,
       "parkings": [
         {
@@ -247,6 +247,104 @@
           ],
           "basis": "pdf-label",
           "terminal": "bastenaken"
+        },
+        {
+          "code": "ALD1",
+          "x": 1927.55,
+          "y": 1687.05,
+          "points": [
+            {
+              "x": 1927.55,
+              "y": 1687.05
+            }
+          ],
+          "basis": "printed-range",
+          "printedRange": "ALD 1 - 7",
+          "terminal": "hanze"
+        },
+        {
+          "code": "ALD2",
+          "x": 1927.55,
+          "y": 1687.05,
+          "points": [
+            {
+              "x": 1927.55,
+              "y": 1687.05
+            }
+          ],
+          "basis": "printed-range",
+          "printedRange": "ALD 1 - 7",
+          "terminal": "hanze"
+        },
+        {
+          "code": "ALD3",
+          "x": 1927.55,
+          "y": 1687.05,
+          "points": [
+            {
+              "x": 1927.55,
+              "y": 1687.05
+            }
+          ],
+          "basis": "printed-range",
+          "printedRange": "ALD 1 - 7",
+          "terminal": "hanze"
+        },
+        {
+          "code": "ALD4",
+          "x": 1927.55,
+          "y": 1687.05,
+          "points": [
+            {
+              "x": 1927.55,
+              "y": 1687.05
+            }
+          ],
+          "basis": "printed-range",
+          "printedRange": "ALD 1 - 7",
+          "terminal": "hanze"
+        },
+        {
+          "code": "ALD5",
+          "x": 1927.55,
+          "y": 1687.05,
+          "points": [
+            {
+              "x": 1927.55,
+              "y": 1687.05
+            }
+          ],
+          "basis": "printed-range",
+          "printedRange": "ALD 1 - 7",
+          "terminal": "hanze"
+        },
+        {
+          "code": "ALD6",
+          "x": 1927.55,
+          "y": 1687.05,
+          "points": [
+            {
+              "x": 1927.55,
+              "y": 1687.05
+            }
+          ],
+          "basis": "printed-range",
+          "printedRange": "ALD 1 - 7",
+          "terminal": "hanze"
+        },
+        {
+          "code": "ALD7",
+          "x": 1927.55,
+          "y": 1687.05,
+          "points": [
+            {
+              "x": 1927.55,
+              "y": 1687.05
+            }
+          ],
+          "basis": "printed-range",
+          "printedRange": "ALD 1 - 7",
+          "terminal": "hanze"
         },
         {
           "code": "BA1",
@@ -1235,7 +1333,8 @@
               "y": 1701.95
             }
           ],
-          "basis": "pdf-label"
+          "basis": "pdf-label",
+          "terminal": "hanze"
         },
         {
           "code": "DRFLX",
@@ -1247,7 +1346,8 @@
               "y": 1903.08
             }
           ],
-          "basis": "pdf-label"
+          "basis": "pdf-label",
+          "terminal": "hanze"
         },
         {
           "code": "DRL",
@@ -1259,7 +1359,8 @@
               "y": 1008.72
             }
           ],
-          "basis": "pdf-label"
+          "basis": "pdf-label",
+          "terminal": "hanze"
         },
         {
           "code": "DRS",
@@ -1279,7 +1380,92 @@
               "y": 877.47
             }
           ],
-          "basis": "pdf-label"
+          "basis": "pdf-label",
+          "terminal": "hanze"
+        },
+        {
+          "code": "DRT001",
+          "x": 1176.48,
+          "y": 1922.93,
+          "points": [
+            {
+              "x": 1176.48,
+              "y": 1922.93
+            }
+          ],
+          "basis": "printed-range",
+          "printedRange": "DRT 001 - 002",
+          "terminal": "hanze"
+        },
+        {
+          "code": "DRT002",
+          "x": 1176.48,
+          "y": 1922.93,
+          "points": [
+            {
+              "x": 1176.48,
+              "y": 1922.93
+            }
+          ],
+          "basis": "printed-range",
+          "printedRange": "DRT 001 - 002",
+          "terminal": "hanze"
+        },
+        {
+          "code": "DRT003",
+          "x": 990.74,
+          "y": 1971.68,
+          "points": [
+            {
+              "x": 990.74,
+              "y": 1971.68
+            }
+          ],
+          "basis": "printed-range",
+          "printedRange": "DRT 003 - 006",
+          "terminal": "hanze"
+        },
+        {
+          "code": "DRT004",
+          "x": 990.74,
+          "y": 1971.68,
+          "points": [
+            {
+              "x": 990.74,
+              "y": 1971.68
+            }
+          ],
+          "basis": "printed-range",
+          "printedRange": "DRT 003 - 006",
+          "terminal": "hanze"
+        },
+        {
+          "code": "DRT005",
+          "x": 990.74,
+          "y": 1971.68,
+          "points": [
+            {
+              "x": 990.74,
+              "y": 1971.68
+            }
+          ],
+          "basis": "printed-range",
+          "printedRange": "DRT 003 - 006",
+          "terminal": "hanze"
+        },
+        {
+          "code": "DRT006",
+          "x": 990.74,
+          "y": 1971.68,
+          "points": [
+            {
+              "x": 990.74,
+              "y": 1971.68
+            }
+          ],
+          "basis": "printed-range",
+          "printedRange": "DRT 003 - 006",
+          "terminal": "hanze"
         },
         {
           "code": "DRTOY",
@@ -1291,7 +1477,8 @@
               "y": 1886.75
             }
           ],
-          "basis": "pdf-label"
+          "basis": "pdf-label",
+          "terminal": "hanze"
         },
         {
           "code": "DRWWL",
@@ -1303,7 +1490,8 @@
               "y": 1773.93
             }
           ],
-          "basis": "pdf-label"
+          "basis": "pdf-label",
+          "terminal": "hanze"
         },
         {
           "code": "EA1",
@@ -3243,19 +3431,6 @@
           "terminal": "bastenaken"
         },
         {
-          "code": "MAX",
-          "x": 3233.47,
-          "y": 695.67,
-          "points": [
-            {
-              "x": 3233.47,
-              "y": 695.67
-            }
-          ],
-          "basis": "pdf-label",
-          "terminal": "bastenaken"
-        },
-        {
           "code": "ME1",
           "x": 1183.45,
           "y": 760.2,
@@ -3463,11 +3638,11 @@
       "short": "Northern terminal",
       "source": "https://www.icoterminals.com/upload/ico_safety_regulations.pdf",
       "page": 5,
-      "image": "maps/north.webp",
+      "image": "maps/north.svg",
       "width": 2340,
       "height": 2730,
       "date": "Date not printed",
-      "note": "Plan published in ICO’s January 2026 document.",
+      "note": "Layout from the January 2026 terminal safety guide.",
       "historical": false,
       "parkings": [
         {
@@ -4316,11 +4491,11 @@
       "short": "Nissan terminal",
       "source": "https://www.icoterminals.com/upload/ico_safety_regulations.pdf",
       "page": 6,
-      "image": "maps/nissan.webp",
+      "image": "maps/nissan.svg",
       "width": 3300,
       "height": 1620,
       "date": "02 Feb 2024",
-      "note": "Plan published in ICO’s January 2026 document.",
+      "note": "Layout from the January 2026 terminal safety guide.",
       "historical": false,
       "parkings": [
         {
@@ -4531,11 +4706,11 @@
       "short": "Bastenaken · older plan",
       "source": "https://cewez.be/wp-content/uploads/2025/04/Onthaalbrochure-ICO.pdf",
       "page": 23,
-      "image": "maps/bastenaken.webp",
+      "image": "maps/bastenaken.svg",
       "width": 1575,
       "height": 2085,
       "date": "Older plan · date not printed",
-      "note": "Historical detail from Cewez’s ICO brochure. Use the combined southern plan for the newer layout.",
+      "note": "Historical detail from the Cewez brochure. Use the combined southern plan for the newer layout.",
       "historical": true,
       "parkings": [
         {
@@ -6756,11 +6931,11 @@
       "short": "Hanze · older plan",
       "source": "https://cewez.be/wp-content/uploads/2025/04/Onthaalbrochure-ICO.pdf",
       "page": 24,
-      "image": "maps/hanze.webp",
+      "image": "maps/hanze.svg",
       "width": 1575,
       "height": 2085,
       "date": "Older plan · date not printed",
-      "note": "Historical detail from Cewez’s ICO brochure. H61 is also on the newer combined southern plan.",
+      "note": "Historical detail from the Cewez brochure. H61 is also on the newer combined southern plan.",
       "historical": true,
       "parkings": [
         {
@@ -7340,7 +7515,7 @@
       "short": "Toyota terminal · older plan",
       "source": "https://cewez.be/wp-content/uploads/2025/04/Onthaalbrochure-ICO.pdf",
       "page": 25,
-      "image": "maps/toyota.webp",
+      "image": "maps/toyota.svg",
       "width": 1575,
       "height": 2085,
       "date": "Older plan · date not printed",

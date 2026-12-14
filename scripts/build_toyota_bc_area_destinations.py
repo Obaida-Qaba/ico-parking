@@ -1,9 +1,9 @@
-"""One historical Toyota B/C MACRO-CORRIDOR road approach, never23 bay centres.
+"""One road approach for the historical Toyota B/C storage area.
 
 The old B and C columns are between the separate quay strip and the eastern
 yard/Y corridor, below the A field and above the southern rail/R01 band. The
-independent C11 turbine remains inside the closed six-road macro. Official
-aerial imagery and Toyota5230 operator controls retain those whole-corridor
+independent C11 turbine remains inside the closed four-road boundary. Official
+aerial imagery and Toyota 5230 operator controls retain those whole-corridor
 relationships while internal partitions have changed. No B/C split or current
 FLUX-to-old-B-number equivalence is inferred. All labels stay at one actual
 southwest road junction. No Google data or reflected source transform is used.
@@ -21,9 +21,7 @@ REGION = 'toyota-historical-bc-whole-corridor-road-approach'
 ARRIVAL = '2494477505'
 ARRIVAL_SEGMENT = ['2494477505', '2494477514']
 ROAD_GUARDS = {
-    '241869964': ('6aed3e73b461d10dda791b2fb8cc9afd60f525c3af759d508afb55f2bd698052', False),
-    '241869927': ('bdae5f88892b549ca2293dc37085fcbfb3db35fa7dfdad8de438afa482c4c559', True),
-    '746744824': ('cc0ed740018c999c0fe05e828de836d46ee0652c8872e4a2ffe0cc503d02e9a9', False),
+    '241869944': ('28e0e09fd38bdf7004e978ac1824cb731e0eed86b93cfe1eaa4dcb5f2245d3a3', False),
     '241869968': ('ba9384e204a574516a39abed33a4c332adb460482834f8d3202b7fdf9492aaed', False),
     '241869952': ('bbeb51d85d0c48efeeb93d378e00518902f14f8c3552217fcd3edb7dc419c1a0', False),
     '241869946': ('32c7e2bf5c85361086a372bbecb1f5e6976c28460124ff494c363c8b71c72ba9', False),
@@ -73,12 +71,10 @@ def build(atlas=None, roads=None):
     if {code for code in parkings if code[0] in 'BC' and code[1:].isdigit()} != set(SOURCE_POINTS):
         raise ValueError('Reviewed historical Toyota B/C inventory changed')
     boundaries = [
-        chain(ways, '241869964', '2494477622', '2494477658', 'northern cross-road; the separate A loop remains outside this macro'),
-        chain(ways, '241869927', '2494477658', '2494477632', 'northeastern boundary; one-way direction retained'),
-        chain(ways, '746744824', '2494477632', '2494477605', 'northern east-side service-road boundary'),
+        chain(ways, '241869944', '2494477575', '2494477605', 'cross-lane below the historical A storage band'),
         chain(ways, '241869968', '2494477605', '2494477510', 'eastern corridor boundary; Y/D/E compounds remain outside'),
         chain(ways, '241869952', '2494477510', ARRIVAL, 'southern rail/R01-side boundary and actual southwest road approach'),
-        chain(ways, '241869946', ARRIVAL, '2494477622', 'western distributor; separate H quay strips remain outside'),
+        chain(ways, '241869946', ARRIVAL, '2494477575', 'western distributor; separate H quay strips remain outside'),
     ]
     polygon = []
     for i, boundary in enumerate(boundaries):
@@ -100,10 +96,15 @@ def build(atlas=None, roads=None):
         'sourceTopology': 'The old B01-B10 and C01-C13 columns form one western storage corridor below the A01-A04 field, east of DRAAD2 and the separate H quay strips, west of the processing/Y/D/E corridor and north of R01 plus the southern railway. Their B/C dividing row and all individual current partitions remain unlocated.',
         'ownerEvidence': {'dataset': PORT_URL, 'queried': '2026-11-20', 'company': 'TOYOTA MOTOR EUROPE',
                           'terminal': '5230', 'objectId': 33,
-                          'pointsLonLat': [[3.2383, 51.3047], [3.2395, 51.303], [3.2405, 51.301], [3.2406611, 51.3007641]],
+                          'adjacentABandControlLonLat': [3.2383, 51.3047],
+                          'pointsLonLat': [[3.2395, 51.303], [3.2405, 51.301], [3.2406611, 51.3007641]],
                           'limitation': 'Operator attribution supports the macro geography, not old code positions, current gate operation or driving permission.'},
-        'separateAField': {'pointLonLat': [3.2363, 51.3055], 'company': 'ICO', 'terminal': '5250', 'objectId': 296,
-                           'basis': 'Fresh Port layer20 query supports the separate northern A-loop control; it is not folded into the Toyota B/C macro.'},
+        'separateNorthernLoop': {'pointLonLat': [3.2363, 51.3055], 'company': 'ICO', 'terminal': '5250', 'objectId': 296,
+                           'basis': 'Operator attribution for the loop beyond the pier road. The historical A field lies south of that road.'},
+        'northernBoundary': {'service': 'https://geo.api.vlaanderen.be/OMW/wms',
+                             'layersCompared': ['OMWRGB12VL','OMWRGB16VL','OMWRGB19VL','OMWRGB23VL','OMWRGB26VL'],
+                             'bboxLonLat': [3.234,51.3015,3.2488,51.307], 'width': 1870, 'height': 1110,
+                             'basis': 'The storage band beside H01 had already been developed when the later loop north of the pier road was a tank yard. The first transverse lane south of the pier road separates that historical A band from B/C.'},
         'imageryEvidence': {'service': OFW_URL, 'imageryLayer': 'OFW', 'reviewed': '2026-11-20',
                             'reviewImageRequest': {'version': '1.1.1', 'CRS': 'EPSG:4326',
                                                    'bboxLonLat': [3.234, 51.2995, 3.243, 51.306],
@@ -114,9 +115,9 @@ def build(atlas=None, roads=None):
     limitation = ('The closed macro contains the broad historical B/C corridor and current service/cross-field subdivisions. '
                   'No B/C split, individual numbered parking position or precise operational gate is established. '
                   'Current FLUX callouts are not equated with any historical B or C code. '
-                  'H quay strips, the northern A field and eastern Y/D/E areas are excluded.')
+                  'H quay strips, the historical A band and eastern Y/D/E areas are excluded.')
     basis = (controls['sourceTopology'] + ' The C11 turbine, retained road/rail/quay controls, official aerial imagery and Toyota5230 attribution support one combined macro-corridor road approach. '
-             'Routing stops at the actual southwest distributor/rail-side road junction2494477505, not at an inferred numbered bay.')
+             'Routing stops at the actual southwest distributor/rail-side road junction 2494477505, not at an inferred numbered bay.')
     note = 'Route ends at the shared historical B/C area road approach. Historical numbered rows, the B/C split and exact gate remain unconfirmed; follow current terminal signs.'
     bounds, out = [139, 184, 209, 495], {}
     for code, expected in SOURCE_POINTS.items():
@@ -140,7 +141,7 @@ def build(atlas=None, roads=None):
             'roadWay': '241869946', 'roadSegment': ARRIVAL_SEGMENT, 'arrivalNode': ARRIVAL,
             'basis': basis, 'areaAccessNote': note,
             'junctionMatch': {'arrivalNode': ARRIVAL, 'entrySegment': ARRIVAL_SEGMENT,
-                              'adjoiningLane': boundaries[4], 'boundaryLanes': boundaries},
+                              'adjoiningLane': boundaries[2], 'boundaryLanes': boundaries},
             'mappedArea': {'areaName': 'Historical Toyota B/C area', 'boundaryReferences': boundaries,
                            'boundaryPolygonLatLon': polygon, 'individualParkingVerified': False,
                            'boundaryLimitation': limitation},
@@ -150,14 +151,14 @@ def build(atlas=None, roads=None):
                               'precision': 'area-approach-only', 'individualParkingVerified': False,
                               'basis': 'Display at the SAME real macro-corridor road approach. No individual B/C centre, source-fit point or FLUX equivalence is emitted.'},
         }
-    return {'version': 1, 'reviewed': '2026-11-20', 'destinations': out,
+    return {'version': 1, 'reviewed': '2026-12-14', 'destinations': out,
             'regions': [{'id': REGION, 'codes': list(SOURCE_POINTS), 'sourceMap': 'toyota',
                          'sourceUrl': SOURCE_URL, 'sourcePage': 25, 'sourceBounds': bounds,
                          'areaName': 'Historical Toyota B/C area', 'precision': 'area-approach-only',
                          'individualParkingVerified': False, 'arrivalNode': ARRIVAL,
                          'arrivalLatLon': point, 'boundaryLanes': boundaries, 'boundaryPolygonLatLon': polygon,
                          'controls': controls, 'basis': basis, 'limitation': limitation}],
-            'sourceUrls': [SOURCE_URL, OFW_URL, PORT_URL],
+            'sourceUrls': [SOURCE_URL, OFW_URL, PORT_URL, controls['northernBoundary']['service']],
             'roadGuards': {ident: {'orderedGeometrySHA256': fingerprint, 'oneway': direction, 'private': True}
                            for ident, (fingerprint, direction) in ROAD_GUARDS.items()},
             'unresolved': [], 'coverage': '23 historical Toyota B/C references share one whole-corridor road approach. No individual row, B/C split, current FLUX equivalence or operating gate claimed.'}

@@ -28,6 +28,21 @@ export function destinationChoices(hit,catalogue={}) {
   return (selected?[selected]:options).map(option=>({...hit,approach:option.id,approachName:option.name,approachSourceIndices:option.sourceIndicesByMap?.[hit.map.id]||option.sourceIndices}));
 }
 
+// A historical drawing can reuse a current parking name for a different area.
+// Only documented aliases can share a device pin. Keep restricted sources
+// separate even when a newer catalogue adds a second, independent approach.
+export function savedKey(hit,catalogue={}){
+  const key=parkingKey(hit);
+  if(!['bastenaken','hanze'].includes(hit.map.id))return key;
+  const primary=catalogue.destinations?.['south:'+hit.parking.code];
+  const own=catalogue.destinations?.[hit.map.id+':'+hit.parking.code];
+  if(primary?.supportedMaps&&!primary.supportedMaps.includes(hit.map.id) ||
+     own&&primary&&(own.lat!==primary.lat||own.lon!==primary.lon)){
+    return hit.map.id+key.slice('south'.length);
+  }
+  return key;
+}
+
 /** Saved measurements can refine a built-in parking approach; PDF line labels are never treated as GPS fixes. */
 export function resolveDestination(hit,saved={},catalogue={}) {
   if(!hit)return null;
@@ -37,7 +52,7 @@ export function resolveDestination(hit,saved={},catalogue={}) {
     if(!option)return null;
     point={...point,...option,approachName:option.name};
   }
-  const exactKey=parkingKey(hit),parkingKeyOnly=parkingKey({...hit,line:null});
+  const exactKey=savedKey(hit,catalogue),parkingKeyOnly=savedKey({...hit,line:null},catalogue);
   const exact=saved[exactKey];
   if(validPin(exact))return {...exact,automatic:false,exactLine:!!hit.line,scope:hit.line?'line':'parking'};
   const parking=saved[parkingKeyOnly];

@@ -17,7 +17,7 @@ const page=await context.newPage(),errors=[];page.on('pageerror',error=>errors.p
 mkdirSync('test-results',{recursive:true});
 try{
  for(const code of ['AH1','AH2','AH3','AH4','AH5','AH6','BH1','BH2','BH3','BH4']){
-  await page.goto(base);await page.locator('.map-card').last().waitFor({state:'attached'});
+  await page.goto(base);await page.locator('body[data-ready="true"]').waitFor();
   await page.locator('#destination').fill(code+' line 15');await page.locator('.find-button').click();
   await page.locator('.destination-code').waitFor();
   assert.equal(await page.locator('.destination-code').innerText(),code);

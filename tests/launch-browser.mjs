@@ -57,8 +57,8 @@ try {
  assert.deepEqual(markers,[true,true,true],'all three printed Z03 markers fit above the destination card and clear the controls');
  await page.screenshot({path:'test-results/quaypin-layout.png'});
  await page.locator('#layout-return').click();
- assert.equal(await page.locator('#street-view').getAttribute('aria-pressed'),'true');
- await page.locator('#map-options').click();await page.locator('#about').click();
+ assert.equal(await page.locator('.map-workspace.street-mode').isVisible(),true);
+ await page.locator('#settings-button').click();await page.locator('#about').click();
  assert.match(await page.locator('#dialog-content').innerText(),/truck/i);
  assert.doesNotMatch(await page.locator('#dialog-content').innerText(),/\bICO\b|Portway/i);
  await page.waitForFunction(()=>navigator.serviceWorker.controller&&document.getElementById('offline-status').textContent==='Maps saved offline');

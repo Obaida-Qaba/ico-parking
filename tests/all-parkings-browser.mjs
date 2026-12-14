@@ -63,7 +63,7 @@ try{
      assert.equal(await page.locator('.road-route').count(),0,'no unsupported automatic road route');
      assert.match(await page.locator('.destination-meta').innerText(),/Location unverified/);
      assert.match(button,/Show on map/);await page.locator('#route-button').click();
-     await page.waitForFunction(()=>document.getElementById('street-view').getAttribute('aria-pressed')==='true');
+     await page.locator('.map-workspace.street-mode').waitFor();
      assert.equal(await page.locator('.leaflet-image-layer').count(),0,'an unverified destination never opens a schematic drawing');
      assert.equal(await page.locator('.destination-marker').count(),0,'no source drawing marker is passed off as a live-map location');
      assert.equal(await page.locator('.gps-target').count(),0,'map focus must not invent a parking position');

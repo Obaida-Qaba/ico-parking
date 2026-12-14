@@ -1,20 +1,20 @@
 {
   "base": "http://127.0.0.1:4181",
-  "generatedAt": "2026-12-14T22:08:01.675Z",
+  "generatedAt": "2026-12-14T22:38:38.816Z",
   "inputHashFormat": "SHA256 of JSON.stringify(JSON.parse(file)); whitespace and line endings ignored.",
   "inputSHA256": {
     "data.json": "b07d0fd5a7bb18dad3a31dcfa3a550aea7676ce83f41d9373b5e597000eca9c1",
-    "destinations.json": "364ec7a4fffa66ea008d6b03c0b2f5ca5892637dd3df615a9a214e19ab11b6e6",
+    "destinations.json": "100db13586a493176eec223802df79ab7f3c76fa11130d28878c3919584cb734",
     "roads.json": "0f6aca537a8b532b473c60fec538cada3cd784dc2eb1586498bb2c3e7efbfde4"
   },
   "servedInputSHA256": {
     "data.json": "b07d0fd5a7bb18dad3a31dcfa3a550aea7676ce83f41d9373b5e597000eca9c1",
-    "destinations.json": "364ec7a4fffa66ea008d6b03c0b2f5ca5892637dd3df615a9a214e19ab11b6e6",
+    "destinations.json": "100db13586a493176eec223802df79ab7f3c76fa11130d28878c3919584cb734",
     "roads.json": "0f6aca537a8b532b473c60fec538cada3cd784dc2eb1586498bb2c3e7efbfde4"
   },
   "servedFinalSHA256": {
     "data.json": "b07d0fd5a7bb18dad3a31dcfa3a550aea7676ce83f41d9373b5e597000eca9c1",
-    "destinations.json": "364ec7a4fffa66ea008d6b03c0b2f5ca5892637dd3df615a9a214e19ab11b6e6",
+    "destinations.json": "100db13586a493176eec223802df79ab7f3c76fa11130d28878c3919584cb734",
     "roads.json": "0f6aca537a8b532b473c60fec538cada3cd784dc2eb1586498bb2c3e7efbfde4"
   },
   "inputStable": true,

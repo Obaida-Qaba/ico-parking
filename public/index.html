@@ -27,16 +27,7 @@
           <a href="./" class="search-brand" aria-label="QuayPin home"><img src="icon.svg" width="32" height="32" alt=""></a>
           <div class="search-copy"><input id="destination" type="search" placeholder="Search parking or line" autocomplete="off" spellcheck="false" maxlength="80" enterkeyhint="search" aria-describedby="location-context"><span id="location-context" class="location-context" role="status">Finding your location…</span></div>
           <button class="primary find-button" type="submit" aria-label="Search parking"><i data-icon="search"></i></button>
-          <details id="search-settings" class="search-options">
-            <summary aria-label="Choose terminal or line" title="Choose terminal or line"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9m4 0h3M4 17h3m4 0h9M13 4v6M7 14v6"/></svg><span class="visually-hidden">Search options</span></summary>
-            <div class="search-options-content">
-              <div class="form-row">
-                <div class="terminal-field"><label for="terminal-filter">Search area</label><select id="terminal-filter"><option value="auto">Automatic · near me first</option><option value="all">All terminals</option></select></div>
-                <div class="line-field"><label for="line">Line <span>(optional)</span></label><input id="line" type="number" min="1" max="9999" step="1" inputmode="numeric" placeholder="15"></div>
-              </div>
-              <p>Or type a parking and line together, like HC2 line 15.</p>
-            </div>
-          </details>
+          <button id="settings-button" type="button" class="icon-button" aria-label="Settings" title="Settings" aria-expanded="false" aria-controls="settings-panel"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9m4 0h3M4 17h3m4 0h9M13 4v6M7 14v6"/></svg></button>
         </div>
         <p class="form-error" id="search-error" role="alert" hidden></p>
       </form>
@@ -56,24 +47,24 @@
       <button id="map-fullscreen" class="map-toolbar-button" aria-pressed="false"><i data-icon="expand"></i><span>Full screen</span></button>
       <button id="all-parkings" class="map-toolbar-button" aria-pressed="false" title="Show parking areas on the live map"><i data-icon="layers"></i><span>All parkings</span></button>
       <span id="gps-summary" class="gps-summary" hidden>GPS</span>
-      <button id="map-options" class="map-toolbar-button" aria-expanded="false" aria-controls="map-options-panel"><i data-icon="layers"></i> Maps</button>
     </div>
     <div class="map-controls"><button id="locate" class="map-control" aria-label="Show my GPS location" title="Follow my driving direction"><i data-icon="locate"></i></button><div class="zoom-group"><button id="zoom-in" class="map-control" aria-label="Zoom in"><i data-icon="plus"></i></button><button id="zoom-out" class="map-control" aria-label="Zoom out"><i data-icon="minus"></i></button></div><button id="north-up" class="map-control north-up" aria-label="Show north at the top" aria-pressed="false" title="North up" hidden>N</button><button id="fit-map" class="map-control" aria-label="Show whole route or map" title="Show whole route or map"><i data-icon="fit"></i></button></div>
     <button id="layout-return" class="map-toolbar-button" hidden>Code layout only · Back to GPS</button>
     <div id="map-loading" class="map-loading" role="status">Loading parking map…</div>
     <div id="gps-status-alert" class="gps-status-alert" role="status" hidden></div>
     <div id="navigation-panel" class="navigation-panel" hidden><div class="navigation-heading"><span id="navigation-destination"></span><button id="stop-navigation" aria-label="Stop navigation" title="End route">×</button></div><strong id="navigation-instruction">Waiting for GPS…</strong><div id="navigation-distance">—</div></div>
-    <section id="map-options-panel" class="map-options-panel" aria-label="Map options" hidden>
-      <div class="map-options-heading"><h2>Maps & GPS</h2><button id="close-map-options" class="icon-button" aria-label="Close map options"><i data-icon="close"></i></button></div>
-      <div class="view-switch" role="group" aria-label="Map view"><button id="plan-view" class="active" aria-pressed="true"><i data-icon="layers"></i> Code layout</button><button id="street-view" aria-pressed="false"><i data-icon="globe"></i> GPS map</button></div>
-      <div class="map-heading"><span class="live-pill">CODE LAYOUT</span><h2 id="map-title">Zuidelijke Insteek</h2><p id="map-subtitle">Loading parking map…</p></div>
+    <section id="settings-panel" class="settings-panel" aria-label="Settings" hidden>
+      <div class="settings-heading"><h2>Settings</h2><button id="close-settings" class="icon-button" aria-label="Close settings"><i data-icon="close"></i></button></div>
+      <div class="line-search">
+        <label for="line">Line <span>(optional)</span></label>
+        <input id="line" type="number" form="search-form" min="1" max="9999" step="1" inputmode="numeric" placeholder="15">
+        <button type="submit" class="secondary" form="search-form">Find</button>
+      </div>
       <div id="street-notice" class="street-notice" hidden>Routes are for authorised access only. No truck routing. Follow signs and dispatch instructions. Use your phone only while parked in a designated place.</div>
       <div class="satellite-information"><p id="satellite-status" role="status">Local road map</p><button id="retry-satellite" class="secondary" hidden>Retry Google satellite</button></div>
       <div id="gps-panel" class="gps-panel" hidden><div class="gps-status-row"><span class="gps-live-dot"></span><strong id="gps-text">GPS is off</strong><button id="gps-toggle">Start GPS</button></div><div class="gps-actions"><button id="follow-gps" hidden>Follow my position</button><button id="cancel-pin" hidden>Cancel location selection</button></div></div>
       <button id="live-gps-start" class="gps-start-button"><i data-icon="locate"></i> Show my location</button>
-      <div class="map-bottom"><div class="map-library-heading"><span>Code layouts</span><button id="source" class="inline-button">Source <i data-icon="external"></i></button></div><div id="map-library" class="map-library" aria-label="Available terminal plans"></div></div>
       <div class="route-information"><h3>Route details</h3><p id="navigation-detail">Choose a parking to see route details.</p><div id="destination-options" hidden></div></div>
-      <div class="map-source"><span id="map-date"></span><span>QuayPin · Independent parking finder</span></div>
       <div class="app-utilities"><span id="offline-status" class="connection">Preparing offline maps…</span><button id="install" class="secondary" hidden>Install app</button><button id="about" class="inline-button" aria-label="About maps and coverage"><i data-icon="info"></i> About QuayPin</button><a href="privacy.html" target="_blank" rel="noopener">Privacy</a><a href="terms.html" target="_blank" rel="noopener">Map terms</a></div>
     </section>
   </section>

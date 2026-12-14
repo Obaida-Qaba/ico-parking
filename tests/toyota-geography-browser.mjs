@@ -33,7 +33,9 @@ try{
   await page.evaluate(pin=>{window.__map.fire('dragstart');window.__map.setView([pin.lat,pin.lon],18,{animate:false});window.__map.setBearing(0);},pin);
   await page.waitForFunction(pin=>{
    const marker=Array.from(Object.values(window.__map._layers)).find(layer=>layer.getElement?.()?.classList.contains('gps-target'));
-   return marker&&marker.getLatLng().equals([pin.lat,pin.lon]);
+   const display=pin.blockPosition||pin.labelPosition||pin;
+   const arrival=Object.values(window.__map._layers).find(layer=>layer.getElement?.()?.classList.contains('route-endpoint'));
+   return marker&&marker.getLatLng().equals([display.lat,display.lon])&&arrival&&arrival.getLatLng().equals([pin.lat,pin.lon]);
   },pin);
   const labels=await page.locator('.nearby-parking').evaluateAll(nodes=>nodes.map(node=>node.dataset.parking));
   assert.ok(!labels.some(code=>['TP4','TP5','TP8','TP9','TP10','MAX'].includes(code)),'unsupported historical positions cannot leak into the GPS labels');
@@ -45,7 +47,7 @@ try{
  assert.match(await page.locator('.line-note').innerText(),/two.*dispatch/i);
  assert.match(await page.locator('.destination-meta').innerText(),/Location unverified/);
  await page.locator('#route-button').click();
- await page.waitForFunction(()=>document.getElementById('street-view').getAttribute('aria-pressed')==='true');
+ await page.locator('.map-workspace.street-mode').waitFor();
  assert.equal(await page.locator('.leaflet-image-layer').count(),0,'an unverified TP5 location keeps the live map visible');
  assert.equal(await page.locator('.gps-target').count(),0,'TP5 is not assigned an unverified truck arrival');
  assert.equal(await page.locator('.road-route').count(),0);

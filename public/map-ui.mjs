@@ -1,7 +1,7 @@
 /** Fullscreen changes layout only: it never starts/stops GPS or changes a route. */
 export function createMapUI({getMap}) {
   const $=id=>document.getElementById(id);
-  const fullscreen=$('map-fullscreen'),options=$('map-options'),panel=$('map-options-panel');
+  const fullscreen=$('map-fullscreen'),options=$('settings-button'),panel=$('settings-panel');
   let expanded=false,wanted=false,lastNativeExit=0;
   function resize(){requestAnimationFrame(()=>requestAnimationFrame(()=>getMap()?.invalidateSize({pan:false})));}
   function closeOptions(){panel.hidden=true;options.setAttribute('aria-expanded','false');}
@@ -34,7 +34,7 @@ export function createMapUI({getMap}) {
     lastNativeExit=Date.now();wanted=false;apply(false);
   });
   options.onclick=()=>{panel.hidden=!panel.hidden;options.setAttribute('aria-expanded',String(!panel.hidden));};
-  $('close-map-options').onclick=()=>{closeOptions();options.focus();};
+  $('close-settings').onclick=()=>{closeOptions();options.focus();};
   document.addEventListener('pointerdown',e=>{if(!panel.hidden&&!panel.contains(e.target)&&!options.contains(e.target))closeOptions();});
   document.addEventListener('keydown',e=>{
     if(e.key!=='Escape'||$('info-dialog').open)return;

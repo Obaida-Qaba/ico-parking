@@ -109,3 +109,39 @@ sourceChecks=sum(reject(parks[code]['points'][0],'x',0) for code in m['SOURCE_PO
 print(json.dumps([roadChecks,sourceChecks]))`],{cwd,encoding:'utf8'}));
  assert.deepEqual(counts,[24*5,78]);
 });
+
+test('only ten identifiable historical H blocks get separate non-routing labels',()=>{
+ const expected={
+  H01:[51.303910,3.236491],H02:[51.303324,3.236953],H03:[51.302786,3.237402],
+  H04:[51.302250,3.237864],H05:[51.301723,3.238300],H06:[51.301190,3.238922],
+  H07:[51.300532,3.239416],H08:[51.300024,3.239771],
+  H10:[51.299766,3.241792],H11:[51.299176,3.242279],
+ };
+ const entries=Object.values(reviewed.destinations).filter(p=>p.blockPosition);
+ assert.deepEqual(entries.map(p=>p.parking),Object.keys(expected));
+ const graph=buildGraph(roads);
+ for(const p of entries){
+  const block=p.blockPosition,code=p.parking;
+  assert.equal(block.precision,'estimated-block');assert.equal(block.scope,'parking-block-label');
+  assert.equal(block.routeTarget,false);assert.equal(block.individualParkingVerified,false);
+  assert.deepEqual([block.lat,block.lon],expected[code]);
+  assert.ok(nearestRoad(graph,[block.lat,block.lon]).distance>12,code+' is inside its block');
+  assert.deepEqual([p.labelPosition.lat,p.labelPosition.lon],[p.lat,p.lon]);
+  assert.deepEqual(published['toyota:'+code].blockPosition,block);
+  const parking=toyota.parkings.find(item=>item.code===code),hit={map:toyota,parking,line:'15'};
+  const automatic=resolveDestination(hit,{},reviewed);
+  assert.ok(isAreaApproach(automatic));assert.equal(automatic.exactLine,false);
+  const saved=resolveDestination(hit,{['toyota:'+code+':15']:{lat:51.3022,lon:3.2421,method:'gps',accuracy:2}},reviewed);
+  assert.equal(saved.exactLine,true);assert.equal(saved.blockPosition,undefined);
+  const evidence=reviewed.regions.find(r=>r.id===p.region).blockEvidence;
+  assert.equal(evidence.flightDate,'2026-03-05');
+  assert.deepEqual(Object.keys(evidence.centresIJ),reviewed.regions.find(r=>r.id===p.region).codes);
+  const {width,height,bboxLonLat:[west,south,east,north]}=evidence.view;
+  const [x,y]=evidence.centresIJ[code];
+  assert.ok(Math.abs(block.lat-(north-y*(north-south)/height))<.00000051);
+  assert.ok(Math.abs(block.lon-(west+x*(east-west)/width))<.00000051);
+ }
+ for(const code of ['H09','H12','H13','H14','P10','P70']){
+  assert.equal(published['toyota:'+code].blockPosition,undefined,code+' lacks an individual match');
+ }
+});

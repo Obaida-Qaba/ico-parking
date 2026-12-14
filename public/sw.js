@@ -1,4 +1,4 @@
-const CACHE='quaypin-v28-road-approaches';
+const CACHE='quaypin-v29-one-search';
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
     const cache=await caches.open(CACHE);

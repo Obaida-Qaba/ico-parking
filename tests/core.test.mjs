@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { parseDestination, searchParkings, routeStatus, terminalFromInput } from '../public/core.mjs';
+import { parseDestination, searchAllParkings, searchParkings, routeStatus, terminalFromInput } from '../public/core.mjs';
 import {resolveDestination,isAreaApproach} from '../public/destinations.mjs';
 
 test('B5 resolves the reviewed Toyota B/C whole-area approach and preserves its official code',()=>{
@@ -212,4 +212,91 @@ test('terminal aliases keep Toyota numeric parking codes and line numbers intact
     assert.equal(terminalFromInput(input),terminal);
     assert.deepEqual(parseDestination(input),{parking:code,line:'3',error:null});
   }
+});
+
+test('global search returns every current and historical source reference even with a different place typed',()=>{
+  const {maps}=JSON.parse(readFileSync(new URL('../public/data.json',import.meta.url)));
+  const byCode=new Map();
+  for(const map of maps)for(const parking of map.parkings){
+    if(!byCode.has(parking.code))byCode.set(parking.code,[]);
+    byCode.get(parking.code).push(map.id);
+  }
+  for(const [code,expected] of byCode){
+    const elsewhere=expected.includes('nissan')?'Toyota':'Nissan';
+    for(const input of [code,elsewhere+' '+code]){
+      const hits=searchAllParkings(maps,input,{preferredTerminal:'north'});
+      const matches=hits.filter(h=>h.exactMatch&&h.parking.code===code);
+      assert.deepEqual(matches.map(h=>h.map.id).sort(),[...expected].sort(),input);
+      assert.ok(matches.every(h=>h.typedTerminal===false),input);
+    }
+  }
+});
+
+test('typed places take priority and preserve GPS context and fallback matches',()=>{
+  const maps=[
+    {id:'north',name:'North',parkings:[{code:'Z03'},{code:'Z04'}]},
+    {id:'toyota',name:'Toyota',historical:true,parkings:[{code:'Z03'}]}
+  ];
+  const hits=searchAllParkings(maps,'Toyota Z03 line 4',{preferredTerminal:'north'});
+  assert.deepEqual(hits.map(h=>[h.matchedTerminal,h.typedTerminal,h.preferred,h.exactMatch,h.line]),
+    [['toyota',true,false,true,'4'],['north',false,true,true,'4']]);
+  assert.deepEqual(searchParkings(maps,'Toyota Z03').map(h=>h.map.id),['toyota'],'audit filters remain strict');
+  const elsewhere=searchAllParkings(maps,'Z04 Toyota',{preferredTerminal:'north'});
+  assert.equal(elsewhere.length,1);assert.equal(elsewhere[0].matchedTerminal,'north');
+  assert.equal(elsewhere[0].preferred,true);assert.equal(elsewhere[0].typedTerminal,false);
+  assert.deepEqual(searchAllParkings(maps,'Nissan Z03',{preferredTerminal:'north'}).map(h=>h.map.id),['north','toyota']);
+});
+
+test('whole codes precede prefixes, then nearby results keep stable current and older plan order',()=>{
+  const maps=[...nearbyMaps,{id:'nissan',name:'Nissan',parkings:[{code:'N120'},{code:'N121'}]}];
+  const hits=searchAllParkings(maps,'Nissan N12',{preferredTerminal:'nissan'});
+  assert.deepEqual(hits.map(h=>[h.parking.code,h.exactMatch]),[['N12',true],['N120',false],['N121',false]]);
+  assert.deepEqual(searchAllParkings(maps,'N12').map(h=>h.exactMatch),[true,false,false]);
+  const order=()=>searchAllParkings(maps,'A0',{preferredTerminal:'toyota'}).map(h=>h.map.id+':'+h.parking.code);
+  assert.deepEqual(order(),['toyota:A01','toyota:A03','north:A01','north:A02']);
+  assert.deepEqual(order(),order());
+  for(const [terminal,code] of [['hanze','H61'],['bastenaken','HC1']]){
+    const regional=searchAllParkings(maps,terminal+' '+code);
+    assert.deepEqual(regional.map(h=>h.map.id),['south',terminal]);
+    assert.ok(regional.every(h=>h.matchedTerminal===terminal&&h.typedTerminal));
+    const local=searchAllParkings(maps,code,{preferredTerminal:terminal});
+    assert.ok(local.every(h=>h.matchedTerminal===terminal&&h.preferred&&!h.typedTerminal));
+  }
+});
+
+test('numeric aliases respect official padding and never turn a missing odd code into a neighbouring parking',()=>{
+  const {maps}=JSON.parse(readFileSync(new URL('../public/data.json',import.meta.url)));
+  const exact=(input,source=maps)=>searchAllParkings(source,input,{preferredTerminal:'north'})
+    .filter(h=>h.exactMatch).map(h=>h.map.id+':'+h.parking.code);
+  assert.deepEqual(exact('Y038'),['toyota:Y38']);
+  assert.deepEqual(exact('Y2'),['toyota:Y02']);
+  const evenOnly=[{id:'toyota',name:'Toyota',parkings:[{code:'Y02'},{code:'Y10'},{code:'Y12'}]}];
+  assert.deepEqual(exact('Y1',evenOnly),[]);
+  assert.deepEqual(exact('Y1',[{...evenOnly[0],parkings:[...evenOnly[0].parkings,{code:'Y01'}]}]),['toyota:Y01']);
+  assert.deepEqual(exact('A01'),['toyota:A01']);
+  assert.deepEqual(exact('Toyota A1'),['toyota:A01','north:A1']);
+  assert.deepEqual(exact('B5',[{id:'toyota',parkings:[{code:'B5'},{code:'B05'}]}]),['toyota:B5']);
+});
+
+test('global search preserves spoken H61 variants, line numbers and Dutch terminal names',()=>{
+  for(const input of ['H61 line 15','Hanze H61 lijn 15','h 61 / 15','H61 rij 15 Hanze','Zuidelijk Insteekdok H061,15']){
+    const hits=searchAllParkings(nearbyMaps,input);
+    assert.deepEqual(hits.map(h=>[h.map.id,h.parking.code,h.line,h.exactMatch]),
+      [['south','H61','15',true],['hanze','H61','15',true]],input);
+  }
+  assert.equal(searchAllParkings(nearbyMaps,'Noordelijke Insteek N12')[0].typedTerminal,true);
+  for(const input of ['','Hanze','Toyota line 2','parking H61 lijn 0','H61 line -3']){
+    assert.deepEqual(searchAllParkings(nearbyMaps,input),[],input);
+  }
+});
+
+test('a single letter browses local rows before a one-letter parking elsewhere',()=>{
+  const {maps}=JSON.parse(readFileSync(new URL('../public/data.json',import.meta.url)));
+  for(const [input,preferredTerminal] of [['Y','toyota'],['Toyota Y','north']]){
+    const results=searchAllParkings(maps,input,{preferredTerminal});
+    assert.equal(results[0].parking.code,'Y02');
+    assert.equal(results[20].parking.code,'Y38');
+    assert.ok(results.some(h=>h.map.id==='north'&&h.parking.code==='Y'&&h.exactMatch));
+  }
+  assert.equal(searchAllParkings(maps,'Y',{preferredTerminal:'north'})[0].parking.code,'Y');
 });

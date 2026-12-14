@@ -1,4 +1,4 @@
-import { normalizeCode, parseDestination, searchParkings } from './core.mjs';
+import { normalizeCode, parseDestination, searchAllParkings } from './core.mjs';
 import { createGPS } from './gps.mjs';
 import { createMapUI } from './map-ui.mjs';
 import { detectTerminal,destinationOverview } from './location-context.mjs';
@@ -35,7 +35,7 @@ const resizeObserver=new ResizeObserver(()=>map?.invalidateSize());
 resizeObserver.observe($('map'));
 function toast(message) { $('toast').textContent=message;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,6500); }
 function dialog(html) { $('dialog-content').innerHTML=html; if (!$('info-dialog').open) $('info-dialog').showModal(); }
-const gps=createGPS({getMap:()=>map,getSelected:()=>selected,getCatalogue:()=>catalogue,showStreet:()=>{if(!street){street=true;renderMap();}},toast,dialog,escape:esc,onPinChanged:()=>{if(selected)renderGPSActions();},onLocation:locationChanged,onLocationState:locationStateChanged,overview:hit=>destinationOverview(hit,terminalData),onUnmapped:hit=>{if(selected!==hit)choose(hit);viewMapArea(hit);}});
+const gps=createGPS({getMap:()=>map,getSelected:()=>selected,getCatalogue:()=>catalogue,showStreet:()=>{if(!street){street=true;renderMap();}},toast,dialog,escape:esc,onParking:chooseLabel,onPinChanged:()=>{if(selected)renderGPSActions();},onLocation:locationChanged,onLocationState:locationStateChanged,overview:hit=>destinationOverview(hit,terminalData),onUnmapped:hit=>{if(selected!==hit)choose(hit);viewMapArea(hit);}});
 const mapUI=createMapUI({getMap:()=>map});
 const satellite=createGoogleSatellite({element:$('google-map'),apiKey:location.origin===GOOGLE_MAPS.siteOrigin?GOOGLE_MAPS.apiKey:'',onState:state=>{
   document.body.classList.toggle('google-satellite-active',state==='ready');
@@ -50,17 +50,13 @@ $('info-dialog').addEventListener('click',e=>{if(e.target===$('info-dialog')) {c
 
 function toLatLng(point) {return [current.height-point.y, point.x];}
 function updateLocationContext(){
-  const filter=$('terminal-filter').value,automatic=filter==='auto';
-  const manual=atlas?.maps.find(m=>m.id===filter);
-  const context=automatic?(nearbyTerminal?`Near ${nearbyTerminal.name}`:locationState==='locating'?'Finding your location…':locationState==='live'?'All terminals':'Location off'):manual?.name||'All terminals';
-  if($('location-context').textContent!==context)$('location-context').textContent=context;
-  $('location-context').dataset.state=nearbyTerminal||locationState==='live'?'ready':locationState;
-  const option=$('terminal-filter').querySelector('option[value="auto"]');
-  if(option)option.textContent=nearbyTerminal?`Nearby · ${nearbyTerminal.name}`:'Nearby · automatic';
+  const context=nearbyTerminal?`Near ${nearbyTerminal.name}`:locationState==='locating'?'Finding your location…':locationState==='live'?'All terminals':'Location off';
+  const status=$('location-context');
+  if(status.textContent!==context)status.textContent=context;
+  status.dataset.terminal=nearbyTerminal?.id||'';
+  status.dataset.state=nearbyTerminal||locationState==='live'?'ready':locationState;
 }
-function markCurrentMap(){
-  document.querySelectorAll('.map-card').forEach(b=>{b.classList.toggle('active',b.dataset.map===current.id);b.setAttribute('aria-pressed',String(b.dataset.map===current.id));});
-}
+function markCurrentMap(){document.body.dataset.map=current.id;}
 function selectContextMap(id){
   const target=atlas?.maps.find(m=>m.id===(['bastenaken','hanze'].includes(id)?'south':id));
   if(!target||selected||target.id===current.id)return;
@@ -70,31 +66,29 @@ function locationStateChanged(state){
   const previous=nearbyTerminal;locationState=state;
   if(state!=='locating')nearbyTerminal=null;
   updateLocationContext();
-  if(previous&&!nearbyTerminal&&$('terminal-filter').value==='auto'&&document.body.classList.contains('searching')&&$('destination').value)showResults(false);
+  if(previous&&!nearbyTerminal&&document.body.classList.contains('searching')&&$('destination').value)showResults(false);
 }
 function parkingArea(hit){
   const names={bastenaken:'Bastenaken',hanze:'Hanze',toyota:'Toyota',north:'Noordelijke Insteek',nissan:'Nissan',south:'Zuidelijke Insteek'};
-  const region=hit.parking.terminal;
-  return (region&&region!==hit.map.id?(names[region]||region)+' · ':'')+hit.map.name;
+  return names[hit.parking.terminal]||hit.map.name;
 }
 function locationChanged(fix){
   const previous=nearbyTerminal;
   nearbyTerminal=detectTerminal(fix,terminalData,{previous});locationState='live';updateLocationContext();
-  if($('terminal-filter').value!=='auto'||previous?.id===nearbyTerminal?.id)return;
+  if(previous?.id===nearbyTerminal?.id)return;
   selectContextMap(nearbyTerminal?.mapId||nearbyTerminal?.id);
   if(document.body.classList.contains('searching')&&$('destination').value)showResults(false);
 }
 function closeSearch(){
   document.body.classList.remove('searching');$('search-results').hidden=true;$('welcome-content').hidden=true;
   $('destination-card').hidden=!selected;
-  const settings=$('search-settings');if(settings)settings.open=false;
+  clearTimeout(debounce);
 }
 function viewSelectedPlan(){
   if(!selected)return;closeSearch();street=false;renderMap(selected.map,selectedPlanParking());mapUI.closeOptions();
 }
 function viewMapArea(hit=null){
-  const filter=$('terminal-filter').value;
-  hit??=selected||{map:current,parking:{terminal:filter==='auto'?nearbyTerminal?.id:filter}};
+  hit??=selected||{map:current,parking:{terminal:nearbyTerminal?.id}};
   closeSearch();mapUI.closeOptions();
   if(!street){street=true;renderMap(hit.map||current);}
   const area=destinationOverview(hit,terminalData);
@@ -110,8 +104,6 @@ function selectedPlanParking(){
   return points.length?{...selected.parking,points}:selected.parking;
 }
 function setViewButtons() {
-  $('plan-view').classList.toggle('active',!street);$('street-view').classList.toggle('active',street);
-  $('plan-view').setAttribute('aria-pressed',String(!street));$('street-view').setAttribute('aria-pressed',String(street));
   $('street-notice').hidden=!street;
   $('layout-return').hidden=street;
   $('all-parkings').removeAttribute('aria-pressed');
@@ -129,10 +121,6 @@ function renderMap(next=current, focus=null) {
   document.querySelector('.map-workspace').classList.toggle('street-mode',street);
   if (currentImage) {currentImage.onload=null;currentImage.onerror=null;}
   setViewButtons();
-  $('map-title').textContent=street?'Port of Zeebrugge':current.name;
-  document.querySelector('.live-pill').textContent=street?'GPS MAP':'CODE LAYOUT';
-  $('map-subtitle').textContent=street?'GPS position · parking codes · route':`${current.parkings.length} parking references · ${current.historical?'older source plan':'terminal document'}`;
-  $('map-date').textContent=street?'Routing data © OpenStreetMap contributors':`Plan: ${current.date}`;
   markCurrentMap();
   map=L.map('map',{crs:street?L.CRS.EPSG3857:L.CRS.Simple,zoomControl:false,minZoom:street?8:-5,maxZoom:street?19:2,zoomSnap:.25,zoomDelta:.5,attributionControl:street,rotate:street,rotateControl:false,dragRotate:false,touchRotate:false,shiftKeyRotate:false,preventPageGestures:false});
   if(street)optimizeDrivingMap(map);
@@ -207,7 +195,7 @@ function renderRecents() {
     const m=atlas.maps.find(m=>m.id===item.map),p=m?.parkings.find(p=>p.code===item.code);if(!m||!p)return;
     const base={map:m,parking:p,line:item.line,approach:item.approach},choices=destinationChoices(base,catalogue),hit=choices.length===1?choices[0]:base;
     const b=document.createElement('button');b.className='recent-row';
-    b.innerHTML=`<span class="result-icon">${icon('clock')}</span><span><strong>${esc(p.code)}${item.line?` · line ${esc(item.line)}`:''}</strong><small>${hit.approachName?esc(hit.approachName)+' · ':''}${esc(m.name)}</small></span>${icon('arrow')}`;
+    b.innerHTML=`<span class="result-icon">${icon('clock')}</span><span><strong>${esc(p.code)}${item.line?` · line ${esc(item.line)}`:''}</strong><small>${hit.approachName?esc(hit.approachName)+' · ':''}${esc(parkingArea(hit))}</small></span>${icon('arrow')}`;
     b.onclick=()=>choose(hit);$('recent-list').append(b);
   });
 }
@@ -216,7 +204,13 @@ function saveRecent(hit) {
   try {localStorage.setItem('portway-recents',JSON.stringify(recents));} catch {}
   renderRecents();
 }
+function chooseLabel({mapId,code,approach}){
+  const source=atlas.maps.find(m=>m.id===mapId);
+  const parking=source?.parkings.find(p=>p.code===code);
+  if(parking)choose({map:source,parking,line:null,approach});
+}
 function choose(hit, remember=true) {
+  mapUI.closeOptions();
   clearTimeout(debounce);
   const choices=destinationChoices(hit,catalogue);
   if(choices.length>1){
@@ -234,8 +228,9 @@ function choose(hit, remember=true) {
   $('destination-card').hidden=false;
   $('destination-card').innerHTML=`<div class="destination-top"><div><div class="destination-kicker">YOUR DESTINATION</div><div class="destination-code">${esc(hit.parking.code)}</div>${hit.line?`<div class="destination-line">Line ${esc(hit.line)}</div>`:''}</div><button class="icon-button" id="clear-destination" aria-label="Clear destination">${icon('close')}</button></div>
 
-    <div class="destination-meta">${hit.approachName?`<small>${esc(hit.approachName)} · </small>`:''}${esc(parkingArea(hit))}${hit.map.historical?' · Older plan':''}<span class="destination-routing-scope"></span></div>
+    <div class="destination-meta"><span class="area-name">${esc(parkingArea(hit))}</span>${hit.approachName?` · <small>${esc(hit.approachName)}</small>`:''}${hit.map.historical?' · Older plan':''}<span class="destination-routing-scope"></span></div>
     <div class="line-note"></div>
+    <div class="same-access" role="group" aria-label="Parkings sharing this access road" hidden></div>
     <div class="destination-actions"><button class="primary" id="route-button">${icon('route')} Route coverage ${icon('arrow')}</button><button class="secondary" id="view-plan-button">Layout</button><button class="secondary" id="share-button" aria-label="Share destination">${icon('share')}</button></div>
     <div class="parking-safety">Use only while parked · No truck routing</div>`;
   $('clear-destination').onclick=clearDestination;
@@ -247,12 +242,35 @@ function choose(hit, remember=true) {
   const url=new URL(location.href);url.search='';url.searchParams.set('map',hit.map.id);url.searchParams.set('parking',hit.parking.code);if(hit.line)url.searchParams.set('line',hit.line);if(hit.approach)url.searchParams.set('approach',hit.approach);history.replaceState(null,'',url);
   if(!gps.pinFor(hit))viewMapArea(hit);else gps.preview(hit);
 }
+// Keep distinct codes selectable even where only a common entrance is known.
+function renderSiblings(pin){
+  const list=$('destination-card').querySelector('.same-access');
+  list.replaceChildren();list.hidden=true;
+  if(!pin?.automatic||selected.approach)return;
+  const source=selected.map;
+  const neighbors=source.parkings.filter(parking=>{
+    if(parking.terminal!==selected.parking.terminal)return false;
+    const other=gps.pinFor({map:source,parking,line:null});
+    return other?.automatic&&pin.lat===other.lat&&pin.lon===other.lon;
+  }).sort((a,b)=>a.code.localeCompare(b.code,'en',{numeric:true}));
+  if(neighbors.length<2)return;
+  list.hidden=false;
+  for(const parking of neighbors){
+    const b=document.createElement('button');b.type='button';b.textContent=parking.code;
+    b.setAttribute('aria-pressed',String(parking===selected.parking));
+    b.onclick=()=>{if(parking!==selected.parking)choose({map:source,parking,line:null});};
+    list.append(b);
+  }
+  const active=list.querySelector('[aria-pressed="true"]');
+  if(active)list.scrollLeft=active.offsetLeft+(active.offsetWidth-list.clientWidth)/2;
+}
 function renderGPSActions(){
   if(!selected)return;
   const pin=gps.pinFor(selected);
   const internal=pin?.automatic&&pin.routingScope==='terminal-internal';
   const areaEntry=isAreaEntry(pin),areaApproach=isAreaApproach(pin);
   const shared=pin?.automatic&&pin.scope==='parking-group-approach';
+  renderSiblings(pin);
   const scopeText=!pin?'Location unverified':areaEntry?'Area entrance':areaApproach?'Area approach':internal?'Within Nissan only':shared?'Shared approach':pin.automatic?'Parking approach':'Saved on device';
   $('route-button').innerHTML=internal&&!areaEntry&&!areaApproach?'Route inside Nissan':`${icon(pin?'route':'globe')} ${areaEntry||areaApproach?'Route to area':pin?'Start route':'Show on map'} ${icon('arrow')}`;
   const scope=$('destination-card').querySelector('.destination-routing-scope');
@@ -270,6 +288,8 @@ function renderGPSActions(){
     note.textContent=archived?.reason?archived.reason+(/dispatch/i.test(archived.reason)?'':' Check with dispatch.'):'Position unverified. Only the terminal area is shown. Check with dispatch.';
   }
   else if(!pin.automatic)note.textContent=(pin.method==='gps'?'Your GPS point (±'+Math.round(pin.accuracy)+' m).':'Your selected map point.')+line;
+  else if(pin.rowPosition)note.textContent='Estimated row. Route stops at the shared entrance.'+line;
+  else if(pin.blockPosition)note.textContent='Estimated block. Route stops on the shared access road.'+line;
   else if(areaApproach||areaEntry){
     const limit=pin.areaAccessNote?.includes('railway-crossing')?'Stops before the railway crossing.':areaEntry?'Shared entrance only.':'Shared access road only.';
     const detail=selected.map.historical&&selected.parking.code==='BDR'?'Older BDR near Natie 3. Current BDR is elsewhere.':
@@ -298,9 +318,17 @@ function showResults(submitted=false) {
   clearTimeout(debounce);
   const parsed=query();$('search-error').hidden=!parsed.error;
   if(parsed.error){$('search-error').textContent=parsed.error;$('search-results').hidden=true;return;}
-  if(!parsed.parking){if(submitted){$('search-error').hidden=false;$('search-error').textContent='Enter a parking reference, for example H61.';$('destination').focus();}return;}
-  const filter=$('terminal-filter').value;
-  const expanded=searchParkings(atlas.maps,$('destination').value,filter,{preferredTerminal:filter==='auto'?nearbyTerminal?.id:null}).flatMap(h=>destinationChoices({...h,line:parsed.line},catalogue));
+  if(!parsed.parking){$('search-results').hidden=true;if(submitted){$('search-error').hidden=false;$('search-error').textContent='Enter a parking reference, for example H61.';$('destination').focus();}return;}
+  const options={preferredTerminal:nearbyTerminal?.id};
+  let hits=searchAllParkings(atlas.maps,$('destination').value,options);
+  const family=parsed.parking.match(/^([A-Z]+)\d+$/)?.[1];
+  const alternatives=!hits.length&&!!family;
+  if(alternatives){
+    // Missing numbers must not automatically select a neighbouring row.
+    hits=searchAllParkings(atlas.maps,family,options).filter(h=>
+      /^\d+$/.test(h.parking.code.slice(family.length))&&!h.exactMatch);
+  }
+  const expanded=hits.flatMap(h=>destinationChoices({...h,line:parsed.line},catalogue));
   // Some old codes refer to a different part of the port. Only merge
   // duplicates when both maps lead to the same actual endpoint.
   const keyOf=hit=>parkingKey({...hit,line:null});
@@ -312,35 +340,42 @@ function showResults(submitted=false) {
     const a=gps.pinFor(hit),b=gps.pinFor(newer);
     return a?.lat!==b?.lat||a?.lon!==b?.lon;
   });
-  const exact=results.filter(r=>r.exactMatch);
-  if(submitted && exact.length===1){choose(exact[0]);return;}
+  const matches=results.filter(r=>r.exactMatch),named=matches.filter(r=>r.typedTerminal);
+  const exact=named.length?named:matches;
+  // Y and H are both individual North codes and prefixes for entire rows.
+  // Never send a one-letter browse request straight to the other terminal.
+  if(submitted&&parsed.parking.length===1&&!named.length&&results.length>exact.length){
+    renderSearchResults(results,parsed.parking);return;
+  }
+  if(submitted&&exact.length===1){choose(exact[0]);return;}
   if(submitted&&exact.length>1){renderSearchResults(exact,parsed.parking);return;}
-  renderSearchResults(results,parsed.parking);
+  renderSearchResults(results,parsed.parking,alternatives||submitted&&!exact.length);
 }
-function renderSearchResults(results,parking){
+function renderSearchResults(results,parking,noExact=false){
   $('search-results').hidden=false;$('welcome-content').hidden=true;$('destination-card').hidden=true;
   document.body.classList.add('searching');
-  $('result-count').textContent=(results.some(r=>r.preferred)&&nearbyTerminal?`${nearbyTerminal.name} first · `:'')+(results.length>40?`${results.length} matches · first 40`:`${results.length} found`);
-  $('result-list').replaceChildren();
-  if(!results.length){const p=document.createElement('p');p.className='result-list-note';p.textContent=`No indexed parking matches “${parking}”${$('terminal-filter').value!=='all'?' in this terminal':''}. Try another map or a shorter reference. You can also browse the code layouts.`;$('result-list').append(p);}
-  for(const hit of results.slice(0,40)){
+  $('result-count').textContent=`${results.length} found`;
+  $('result-list').replaceChildren();$('search-results').scrollTop=0;
+  if(!results.length||noExact){
+    const p=document.createElement('p');p.className='result-list-note';
+    p.textContent=`No exact match for “${parking}”. `+(results.length?'Similar codes are listed below.':'Check the code or search by its first letter.');
+    $('result-list').append(p);
+  }
+  for(const hit of results){
     const pin=gps.pinFor(hit),coverage=!pin?'Location unverified':isAreaEntry(pin)?'Area entrance route':isAreaApproach(pin)?'Area road approach':pin.automatic&&pin.routingScope==='terminal-internal'?'Within Nissan only':pin.scope==='parking-group-approach'?'Shared approach':'GPS route';
     const b=document.createElement('button');b.type='button';b.className='result-row';
-    b.dataset.terminal=hit.matchedTerminal||hit.map.id;b.dataset.preferred=String(!!hit.preferred);
-    b.innerHTML=`<span class="result-icon">${icon('pin')}</span><span><strong>${esc(hit.parking.code)}${hit.line?` · line ${esc(hit.line)}`:''}</strong><small>${hit.approachName?esc(hit.approachName)+' · ':''}${esc(parkingArea(hit))} · ${esc(coverage)}${hit.map.historical?' · older plan':''}</small></span>${icon('arrow')}`;
+    b.dataset.terminal=hit.parking.terminal||hit.map.id;b.dataset.preferred=String(!!hit.preferred);
+    b.innerHTML=`<span class="result-icon">${icon('pin')}</span><span><strong>${esc(hit.parking.code)}${hit.line?` · line ${esc(hit.line)}`:''}</strong><small><span class="result-area">${esc(parkingArea(hit))}</span>${hit.approachName?' · '+esc(hit.approachName):''} · ${esc(coverage)}${hit.map.historical?' · older plan':''}</small></span>${icon('arrow')}`;
     b.onclick=()=>choose(hit);$('result-list').append(b);
   }
 }
-function showSource() {
-  dialog(`<h2>${esc(current.name)}</h2><p>${esc(current.note)}</p><p><strong>Plan date:</strong> ${esc(current.date)}<br><strong>Source page:</strong> ${current.page}<br><strong>Indexed references:</strong> ${current.parkings.length}</p><h3>What the marker means</h3><p>Markers identify labels on the code layout. They do not establish the precise entrance, current availability, an exact line position or a verified driving route. Older plans may differ from the current terminal layout.</p><a class="primary" href="${esc(current.source)}#page=${current.page}" target="_blank" rel="noopener">Open original PDF ${icon('external')}</a>`);
-}
 function showAbout() {
-  dialog(`<h2>QuayPin · Zeebrugge</h2><p>Independent parking finder for authorised terminal users. Check the route while parked in a designated place. Never use your phone while driving.</p><h3>Where the route ends</h3><p>Road approaches and shared entrances may serve several codes. Check signs and dispatch instructions for the final parking and line. No live vehicle tracking, gate status or truck-specific directions are available.</p><p>Code layouts show the relative positions of labels in source documents. Older layouts may have changed. The GPS map and routes use separate geographic data. Personal pins stay on this device.</p><h3>Source documents</h3><ul class="source-list">${atlas.maps.map(m=>`<li><a href="${esc(m.source)}#page=${m.page}" target="_blank" rel="noopener">${esc(m.name)} ${icon('external')}</a><br>${esc(m.date)} · page ${m.page}</li>`).join('')}</ul><p>Parking references from terminal publications and the Cewez brochure. Routing geometry © OpenStreetMap contributors.</p>`);
+  dialog(`<h2>QuayPin · Zeebrugge</h2><p>Independent parking finder for authorised terminal users. Check the route while parked in a designated place. Never use your phone while driving.</p><h3>Where the route ends</h3><p>Road approaches and shared entrances may serve several codes. Check signs and dispatch instructions for the final parking and line. No live vehicle tracking, gate status or truck-specific directions are available.</p><p>Code layouts show the relative positions of labels in source documents. Older layouts may have changed. The GPS map and routes use separate geographic data. Personal pins stay on this device.</p><h3>Source documents</h3><ul class="source-list">${atlas.maps.map(m=>`<li><a href="${esc(m.source)}#page=${m.page}" target="_blank" rel="noopener">${esc(m.name)} ${icon('external')}</a><br>${esc(m.date)} · page ${m.page}</li>`).join('')}</ul><p>Parking references from terminal publications and the Cewez brochure. Dashed Toyota row and block labels are estimates based on the older layout and <a href="https://www.vlaanderen.be/datavindplaats/catalogus/orthofotomozaiek-middenschalig-winteropnamen" target="_blank" rel="noopener">Digitaal Vlaanderen aerial imagery</a>. Confirm row numbers on site. Routing geometry © OpenStreetMap contributors.</p>`);
 }
 async function shareDestination() {
   const pin=gps.pinFor(selected);
   const scope=!pin?'Terminal overview only':!pin.automatic?'Personal pin excluded':isAreaEntry(pin)?'Area entrance':isAreaApproach(pin)?'Area approach':pin.routingScope==='terminal-internal'?'Inside terminal only':pin.scope==='parking-group-approach'?'Shared approach':'Parking approach';
-  const text=`QuayPin · ${selected.map.name} · ${selected.parking.code}${selected.approachName?` · ${selected.approachName}`:''}${selected.line?` · line ${selected.line}`:''} · ${scope}${pin?.routingScope==='terminal-internal'&&isAreaApproach(pin)?' · Inside Nissan only':''}${selected.map.historical?' · Older plan':''}`;
+  const text=`QuayPin · ${parkingArea(selected)} · ${selected.parking.code}${selected.approachName?` · ${selected.approachName}`:''}${selected.line?` · line ${selected.line}`:''} · ${scope}${pin?.routingScope==='terminal-internal'&&isAreaApproach(pin)?' · Inside Nissan only':''}${selected.map.historical?' · Older plan':''}`;
   const url=location.href;
   if(navigator.share){try{await navigator.share({title:'QuayPin destination',text,url});return;}catch(e){if(e.name==='AbortError')return;}}
   try{await navigator.clipboard.writeText(url);toast('Destination link copied. It opens this parking and keeps the line reference.');}catch{dialog(`<h2>Share this destination</h2><p>${esc(text)}</p><p>Copy the link below. Other devices need access to the server hosting this app.</p><input aria-label="Destination link" readonly value="${esc(url)}" style="width:100%;padding:10px">`);}
@@ -364,33 +399,36 @@ try {
   if(responses.some(r=>!r.ok))throw new Error('catalogue');
   [atlas,catalogue,terminalData]=await Promise.all(responses.map(r=>r.json()));
   current=atlas.maps[0];
-  for(const m of atlas.maps){
-    const option=document.createElement('option');option.value=m.id;option.textContent=m.name+(m.historical&&!['bastenaken','hanze'].includes(m.id)?' · older':'');$('terminal-filter').append(option);
-    const b=document.createElement('button');b.className='map-card';b.dataset.map=m.id;b.title=m.name+' · '+m.date;
-    b.innerHTML=`<img src="${esc(m.image)}" alt="" loading="lazy"><strong>${esc(m.name)}</strong><span>${m.historical?'Older layout':m.id==='south'?'September 2026':'Code layout'}</span>`;
-    b.onclick=()=>{clearDestination();street=false;$('terminal-filter').value=m.id;updateLocationContext();renderMap(m);mapUI.closeOptions();};$('map-library').append(b);
-  }
   $('catalogue-count').textContent=`6 plans · ${atlas.maps.reduce((n,m)=>n+m.parkings.length,0)} references`;
   renderMap();renderRecents();updateLocationContext();
-  $('search-form').onsubmit=e=>{e.preventDefault();showResults(true);};
-  $('destination').oninput=()=>{clearTimeout(debounce);if(!$('destination').value){clearDestination();return;}debounce=setTimeout(()=>showResults(false),180);};
-  $('line').oninput=()=>{if($('destination').value)showResults(false);};
-  $('terminal-filter').onchange=()=>{const filter=$('terminal-filter').value;selectContextMap(filter==='auto'?(nearbyTerminal?.mapId||nearbyTerminal?.id):filter);updateLocationContext();if($('destination').value)showResults(false);};
-  $('destination').onfocus=()=>{if($('search-settings'))$('search-settings').open=false;document.body.classList.add('searching');if($('destination').value)showResults(false);else $('welcome-content').hidden=false;};
+  $('search-form').onsubmit=e=>{e.preventDefault();mapUI.closeOptions();showResults(true);};
+  $('destination').oninput=()=>{
+    clearTimeout(debounce);
+    if(!$('destination').value){clearDestination();return;}
+    $('search-results').hidden=true;
+    debounce=setTimeout(()=>showResults(false),80);
+  };
+
+  $('settings-button').addEventListener('click',closeSearch);
+  $('destination').onfocus=()=>{mapUI.closeOptions();document.body.classList.add('searching');if($('destination').value)showResults(false);else $('welcome-content').hidden=false;};
   document.addEventListener('pointerdown',e=>{if(!e.target.closest('.sidebar')&&!e.target.closest('#destination-card'))closeSearch();});
-  document.querySelectorAll('[data-quick]').forEach(b=>b.onclick=()=>{$('destination').value=b.dataset.quick;$('line').value='';$('terminal-filter').value='all';showResults(true);});
   $('clear-recents').onclick=()=>{recents=[];try{localStorage.removeItem('portway-recents');}catch{}renderRecents();};
-  $('plan-view').onclick=()=>{if(street){street=false;renderMap(current,selectedPlanParking());}mapUI.closeOptions();};
-  $('street-view').onclick=$('layout-return').onclick=()=>{if(!street){street=true;renderMap();if(selected)gps.preview(selected);}mapUI.closeOptions();};
+  $('layout-return').onclick=()=>{if(!street){street=true;renderMap();if(selected)gps.preview(selected);}mapUI.closeOptions();};
   $('all-parkings').onclick=()=>viewMapArea();
   $('zoom-in').onclick=()=>map.zoomIn(undefined,{animate:satellite.state!=='ready'});$('zoom-out').onclick=()=>map.zoomOut(undefined,{animate:satellite.state!=='ready'});$('fit-map').onclick=()=>{if(!gps.fitRoute())fit();};$('locate').onclick=()=>gps.start();$('live-gps-start').onclick=()=>gps.start();
-  $('source').onclick=showSource;$('about').onclick=showAbout;
+  $('about').onclick=showAbout;
   document.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();$('destination').focus();}if(e.key==='Escape'&&!$('info-dialog').open){if(document.body.classList.contains('searching')){closeSearch();$('destination').blur();}else clearDestination();}});
   const params=new URL(location.href).searchParams, m=atlas.maps.find(m=>m.id===params.get('map'));
   const p=m?.parkings.find(p=>normalizeCode(p.code)===normalizeCode(params.get('parking')));
   if(m&&p){const line=params.get('line');choose({map:m,parking:p,line:/^[1-9]\d{0,3}$/.test(line??'')?line:null,approach:params.get('approach')},false);}
+  else if(params.get('parking')){
+    $('destination').value=params.get('parking');
+    if(/^[1-9]\d{0,3}$/.test(params.get('line')||''))$('line').value=params.get('line');
+    showResults(true);
+  }
   gps.start({quiet:true});
   if(selected){if(gps.pinFor(selected))gps.preview(selected);else viewMapArea(selected);}
+  document.body.dataset.ready='true';
   offlineSetup();
 } catch(e) {
   console.error(e);$('map-loading').hidden=false;$('map-loading').textContent='Could not load the map library. Reconnect and reload.';$('offline-status').textContent='Map library unavailable';

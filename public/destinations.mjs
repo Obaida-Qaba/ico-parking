@@ -3,6 +3,13 @@ import {parkingKey,validPin} from './navigation.mjs';
 export const isAreaEntry=pin=>!!pin?.automatic&&pin.precision==='area-entry-only';
 export const isAreaApproach=pin=>!!pin?.automatic&&pin.precision==='area-approach-only';
 
+// The visual position can be inside an area. Route calculations always use
+// the road point returned by resolveDestination, or the user's saved pin.
+export function displayPoint(pin){
+  if(!pin||pin.automatic===false)return pin;
+  return [pin.rowPosition,pin.blockPosition,pin.labelPosition].find(validPin)||pin;
+}
+
 export function destinationEvidenceGap(hit,catalogue={}) {
   if(!hit)return null;
   const code=hit.parking.code,canonical=['bastenaken','hanze'].includes(hit.map.id)?'south':hit.map.id;

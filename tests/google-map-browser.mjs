@@ -105,10 +105,32 @@ try{
  await page.screenshot({path:'test-results/google-satellite-navigation.png',fullPage:true});
  await page.locator('#stop-navigation').click();await page.locator('#view-plan-button').click();await page.locator('.leaflet-image-layer').waitFor();
  assert.equal(await page.evaluate(()=>document.body.classList.contains('google-satellite-active')),false);
- await page.locator('#map-options').click();await page.locator('#street-view').click();
+ await page.locator('#layout-return').click();
  await page.waitForFunction(()=>document.body.classList.contains('google-satellite-active'));
  assert.equal(await page.evaluate(()=>window.__googleConstructs),1,'source previews reuse the native map');
  assert.equal(await page.evaluate(()=>window.__gpsStarts),1,'Google switching preserves one GPS watch');
+ assert.equal(await page.locator('#map-options,#map-library,#terminal-filter,.map-card').count(),0);
+ await page.locator('#destination').fill('H61');
+ await page.locator('.result-row').filter({hasText:'H61'}).first().waitFor();
+ assert.equal(await page.locator('.result-area').first().innerText(),'Hanze');
+ await page.evaluate(()=>{
+  window.__rowsReady=false;
+  google.maps.event.addListenerOnce(window.__googleMap,'tilesloaded',()=>window.__rowsReady=true);
+ });
+ await page.locator('#destination').fill('Y038');
+ await page.locator('.find-button').click();
+ await page.waitForFunction(()=>window.__rowsReady&&document.querySelector('.destination-code')?.textContent==='Y38'&&window.__googleMap.getZoom()===18.5);
+ const y=catalogue['toyota:Y38'].rowPosition;
+ await page.waitForFunction(({lat,lon})=>{
+  const p=window.__googleProjection.getProjection().fromLatLngToContainerPixel(new google.maps.LatLng(lat,lon));
+  const box=document.querySelector('.gps-target span').getBoundingClientRect();
+  return Math.hypot(p.x-box.x-box.width/2,p.y-box.y-box.height/2)<2.5;
+ },y);
+ assert.equal(await page.locator('.same-access button').count(),21);
+ await page.waitForFunction(()=>getComputedStyle(document.getElementById('destination-card')).opacity==='1');
+ await page.screenshot({path:'test-results/google-satellite-y38.png',fullPage:true});
+ await page.locator('.nearby-parking[data-parking="Y37"] button').tap();
+ assert.equal(await page.locator('.destination-code').innerText(),'Y37');
  if(live){
   await page.waitForFunction(()=>navigator.serviceWorker.controller&&document.getElementById('offline-status').textContent==='Maps saved offline');
   const cachedOrigins=await page.evaluate(async()=>{const result=[];for(const key of await caches.keys())for(const request of await (await caches.open(key)).keys())result.push(new URL(request.url).origin);return result;});

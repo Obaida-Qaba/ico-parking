@@ -12,7 +12,7 @@ await context.addInitScript(()=>{
 });
 const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
 try{
- await page.goto(base);await page.locator('.map-card').last().waitFor({state:'attached'});
+ await page.goto(base);await page.locator('body[data-ready="true"]').waitFor();
  await page.locator('#destination').fill('CD1 line 15');await page.locator('.find-button').click();
  assert.equal(await page.locator('.destination-code').innerText(),'CD1');
  assert.match(await page.locator('#route-button').innerText(),/Start route/,'CD1 has a built-in road approach, not a locate-yourself action');

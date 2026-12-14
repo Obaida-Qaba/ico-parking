@@ -87,13 +87,13 @@ async function verifyPlan(page,approach){
   const points=[];window.__posMap.eachLayer(layer=>{if(layer.options?.icon?.options?.className==='destination-marker'){const point=layer.getLatLng();points.push([point.lat,point.lng]);}});return points;
  });
  assert.deepEqual(points,expected.approachSourceIndices.map(index=>{const point=expected.parking.points[index];return [expected.map.height-point.y,point.x];}),'source plan highlights only the chosen POS area labels');
- if(!await page.locator('#map-options-panel').isVisible())await page.locator('#map-options').click();
- await page.locator('#street-view').click();
+ await page.locator('#layout-return').click();
+ await page.locator('.map-workspace.street-mode').waitFor();
 }
 
 try{
  const searched=await freshDevice(),page=searched.page;
- await page.goto(base);await page.locator('.map-card').last().waitFor({state:'attached'});
+ await page.goto(base);await page.locator('body[data-ready="true"]').waitFor();
  await search(page,'POS');
  await choices(page,'Fresh normal POS search');
  assert.equal(await page.locator('#destination-card').isVisible(),false,'generic POS is not silently selected');
@@ -117,7 +117,7 @@ try{
  assert.ok(distanceMetres(...arrivals)>50,'POS choices route to different actual areas');
  const recents=await page.evaluate(()=>JSON.parse(localStorage.getItem('portway-recents')));
  assert.deepEqual(recents.filter(item=>item.code==='POS').map(item=>item.approach).sort(),['ee1-de1','ge2'],'recents distinguish both POS areas');
- await page.goto(base);await page.locator('.map-card').last().waitFor({state:'attached'});await page.locator('#destination').click();await page.locator('.recent-row').first().waitFor();
+ await page.goto(base);await page.locator('body[data-ready="true"]').waitFor();await page.locator('#destination').click();await page.locator('.recent-row').first().waitFor();
  for(const name of Object.values(names))assert.equal(await page.locator('.recent-row').filter({hasText:name}).count(),1,'recent label includes '+name);
  await page.locator('.recent-row').filter({hasText:names['ee1-de1']}).click();
  await route(page,'POS','ee1-de1');
@@ -130,7 +130,7 @@ try{
  const linked=await freshDevice();
  for(const suffix of ['','&approach=invalid']){
   await linked.page.goto(base+'/?map=south&parking=POS&line=15'+suffix);
-  await linked.page.locator('.map-card').last().waitFor({state:'attached'});
+  await linked.page.locator('body[data-ready="true"]').waitFor();
   await choices(linked.page,'Generic or invalid POS deep link');
   assert.equal(await linked.page.locator('#destination-card').isVisible(),false,'deep link requires an explicit area choice');
  }
@@ -139,7 +139,7 @@ try{
 
  const os=await freshDevice();
  for(const code of ['IOS','JOS','KOS','LOS']){
-  await os.page.goto(base);await os.page.locator('.map-card').last().waitFor({state:'attached'});
+  await os.page.goto(base);await os.page.locator('body[data-ready="true"]').waitFor();
   await search(os.page,code);await os.page.locator('.destination-code').waitFor();
   assert.equal(new URL(os.page.url()).searchParams.get('map'),'south','OS search selects the current source plan');
   await route(os.page,code);

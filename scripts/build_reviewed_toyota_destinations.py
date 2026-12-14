@@ -170,6 +170,55 @@ GROUPS = [
 ]
 
 
+# Centres read separately inside the retained block edges on OFW. These are
+# display estimates only. Never substitute them for a reviewed road approach.
+# H09 is the railhead. H12-H14 no longer have a one-to-one physical match.
+H_BLOCKS = {
+    'broad-quay': ('quay', {
+        'H01': [268,355], 'H02': [372,565], 'H03': [473,758],
+        'H04': [577,950], 'H05': [675,1139],
+    }, 'Five wide quay blocks run from the pier to the point where the access lane bends inland. '
+       'The fence separates them from A and B/C. Four transverse lanes divide the five blocks.'),
+    'narrow-quay': ('quay', {
+        'H06': [815,1330], 'H07': [926,1566], 'H08': [1006,1748],
+    }, 'Three narrower fields follow the bend. The cross-road beside the C11 turbine separates H06 '
+       'from H07. Their lengths agree with the historical capacity order of 252, 180 and 216 spaces. '
+       'The last strip ends beside the railhead.'),
+    'north-h-yard': ('western-yard', {
+        'H10': [861,417], 'H11': [1011,712],
+    }, 'The first two equal-width blocks south of the railway retain the 2015 layout between heavy '
+       'cargo and the I/J fence. The transverse access lane divides the pair. Redevelopment begins '
+       'below the next lane.'),
+}
+
+
+def add_block_labels(group, region, destinations):
+    view, centres, basis = H_BLOCKS[group['id']]
+    if list(centres) != group['codes']:
+        raise ValueError('Historical H block association changed')
+    request = image_request(view)
+    west, south, east, north = request['bboxLonLat']
+    width, height = request['width'], request['height']
+    region['blockEvidence'] = {
+        'view': request, 'centresIJ': centres, 'basis': basis,
+        'pixelUnits': 'OFW pixels from top left, i right and j down',
+        'flightDate': '2026-03-05', 'reviewed': REVIEWED,
+        'flightQuery': {
+            'version':'1.3.0', 'request':'GetFeatureInfo', 'CRS':'EPSG:4326',
+            'bboxLatLon':[south,west,north,east], 'width':width, 'height':height,
+            'layers':'OFW', 'queryLayers':'OFW_vdc', 'infoFormat':'application/geo+json',
+            'samples':'centresIJ', 'property':'OpnDatum', 'valueAtAllSamples':'5/3/2026', 'featureId':'4',
+        },
+        'limitation': 'The historical order identifies the visible blocks. Confirm current signs and access on site.',
+    }
+    for code,(x,y) in centres.items():
+        destinations['toyota:'+code]['blockPosition'] = {
+            'lat': round(north-y*(north-south)/height, 6), 'lon': round(west+x*(east-west)/width, 6),
+            'name': code+' · estimated block', 'precision':'estimated-block', 'scope':'parking-block-label',
+            'individualParkingVerified':False, 'routeTarget':False, 'lineExact':False,
+        }
+
+
 def build(atlas=None, roads=None):
     if atlas is None:
         atlas = json.loads((ROOT/'public/data.json').read_text(encoding='utf-8'))
@@ -252,6 +301,8 @@ def build(atlas=None, roads=None):
                                  'method':'shared-area-road-approach','precision':'area-approach-only',
                                  'individualParkingVerified':False,'basis':'Same road junction as the area approach. No individual bay projection.'},
             }
+        if group['id'] in H_BLOCKS:
+            add_block_labels(group, regions[-1], out)
     if set(out) != {'toyota:'+c for c in SOURCE_POINTS}:
         raise ValueError('Incomplete reviewed historical Toyota inventory')
     return {'version':1,'reviewed':REVIEWED,'sourceUrls':[SOURCE,OMW,OFW],

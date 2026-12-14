@@ -18184,20 +18184,30 @@
             "way": "241869968",
             "nodes": [
               "2494477523",
-              "2494477550",
-              "2494477567",
-              "2494477605"
+              "2494477550"
             ],
             "oneway": false,
-            "role": "western approach-corridor control"
+            "role": "western boundary beside B/C"
+          },
+          {
+            "way": "241869958",
+            "nodes": [
+              "2494477550",
+              "2494477554",
+              "2494477561",
+              "2494477562",
+              "2494477563",
+              "2494477571"
+            ],
+            "oneway": false,
+            "role": "northern lane with the offset beside the truck apron"
           },
           {
             "way": "241869962",
             "nodes": [
               "2494477553",
               "6988020211",
-              "2494477571",
-              "2494477590"
+              "2494477571"
             ],
             "oneway": false,
             "role": "eastern F/G field-lane control"
@@ -18222,20 +18232,30 @@
             "way": "241869968",
             "nodes": [
               "2494477523",
-              "2494477550",
-              "2494477567",
-              "2494477605"
+              "2494477550"
             ],
             "oneway": false,
-            "role": "western approach-corridor control"
+            "role": "western boundary beside B/C"
+          },
+          {
+            "way": "241869958",
+            "nodes": [
+              "2494477550",
+              "2494477554",
+              "2494477561",
+              "2494477562",
+              "2494477563",
+              "2494477571"
+            ],
+            "oneway": false,
+            "role": "northern lane with the offset beside the truck apron"
           },
           {
             "way": "241869962",
             "nodes": [
               "2494477553",
               "6988020211",
-              "2494477571",
-              "2494477590"
+              "2494477571"
             ],
             "oneway": false,
             "role": "eastern F/G field-lane control"
@@ -18279,7 +18299,29 @@
         "precision": "area-entry-only",
         "individualParkingVerified": false,
         "basis": "Display at the SAME confirmed area arrival, not a guessed location of this numbered parking bay."
-      }
+      },
+      "rowPosition": {
+        "lat": 51.302009,
+        "lon": 3.241016,
+        "axisLatLon": [
+          [
+            51.302469,
+            3.240642
+          ],
+          [
+            51.30155,
+            3.24139
+          ]
+        ],
+        "name": "Y02 \u00b7 estimated row",
+        "method": "historical-order-orthophoto-strip-match",
+        "precision": "estimated-row",
+        "scope": "parking-row-label",
+        "routeTarget": false,
+        "individualParkingVerified": false,
+        "lineExact": false
+      },
+      "areaAccessNote": "Y rows are estimated from historical numbering. Check the signs at the entrance."
     },
     "toyota:Y04": {
       "lat": 51.3019547,
@@ -18358,20 +18400,30 @@
             "way": "241869968",
             "nodes": [
               "2494477523",
-              "2494477550",
-              "2494477567",
-              "2494477605"
+              "2494477550"
             ],
             "oneway": false,
-            "role": "western approach-corridor control"
+            "role": "western boundary beside B/C"
+          },
+          {
+            "way": "241869958",
+            "nodes": [
+              "2494477550",
+              "2494477554",
+              "2494477561",
+              "2494477562",
+              "2494477563",
+              "2494477571"
+            ],
+            "oneway": false,
+            "role": "northern lane with the offset beside the truck apron"
           },
           {
             "way": "241869962",
             "nodes": [
               "2494477553",
               "6988020211",
-              "2494477571",
-              "2494477590"
+              "2494477571"
             ],
             "oneway": false,
             "role": "eastern F/G field-lane control"
@@ -18396,20 +18448,30 @@
             "way": "241869968",
             "nodes": [
               "2494477523",
-              "2494477550",
-              "2494477567",
-              "2494477605"
+              "2494477550"
             ],
             "oneway": false,
-            "role": "western approach-corridor control"
+            "role": "western boundary beside B/C"
+          },
+          {
+            "way": "241869958",
+            "nodes": [
+              "2494477550",
+              "2494477554",
+              "2494477561",
+              "2494477562",
+              "2494477563",
+              "2494477571"
+            ],
+            "oneway": false,
+            "role": "northern lane with the offset beside the truck apron"
           },
           {
             "way": "241869962",
             "nodes": [
               "2494477553",
               "6988020211",
-              "2494477571",
-              "2494477590"
+              "2494477571"
             ],
             "oneway": false,
             "role": "eastern F/G field-lane control"
@@ -18453,7 +18515,29 @@
         "precision": "area-entry-only",
         "individualParkingVerified": false,
         "basis": "Display at the SAME confirmed area arrival, not a guessed location of this numbered parking bay."
-      }
+      },
+      "rowPosition": {
+        "lat": 51.302053,
+        "lon": 3.241149,
+        "axisLatLon": [
+          [
+            51.302512,
+            3.240777
+          ],
+          [
+            51.301593,
+            3.241522
+          ]
+        ],
+        "name": "Y04 \u00b7 estimated row",
+        "method": "historical-order-orthophoto-strip-match",
+        "precision": "estimated-row",
+        "scope": "parking-row-label",
+        "routeTarget": false,
+        "individualParkingVerified": false,
+        "lineExact": false
+      },
+      "areaAccessNote": "Y rows are estimated from historical numbering. Check the signs at the entrance."
     },
     "toyota:Y06": {
       "lat": 51.3019547,
@@ -18532,20 +18616,30 @@
             "way": "241869968",
             "nodes": [
               "2494477523",
-              "2494477550",
-              "2494477567",
-              "2494477605"
+              "2494477550"
             ],
             "oneway": false,
-            "role": "western approach-corridor control"
+            "role": "western boundary beside B/C"
+          },
+          {
+            "way": "241869958",
+            "nodes": [
+              "2494477550",
+              "2494477554",
+              "2494477561",
+              "2494477562",
+              "2494477563",
+              "2494477571"
+            ],
+            "oneway": false,
+            "role": "northern lane with the offset beside the truck apron"
           },
           {
             "way": "241869962",
             "nodes": [
               "2494477553",
               "6988020211",
-              "2494477571",
-              "2494477590"
+              "2494477571"
             ],
             "oneway": false,
             "role": "eastern F/G field-lane control"
@@ -18570,20 +18664,30 @@
             "way": "241869968",
             "nodes": [
               "2494477523",
-              "2494477550",
-              "2494477567",
-              "2494477605"
+              "2494477550"
             ],
             "oneway": false,
-            "role": "western approach-corridor control"
+            "role": "western boundary beside B/C"
+          },
+          {
+            "way": "241869958",
+            "nodes": [
+              "2494477550",
+              "2494477554",
+              "2494477561",
+              "2494477562",
+              "2494477563",
+              "2494477571"
+            ],
+            "oneway": false,
+            "role": "northern lane with the offset beside the truck apron"
           },
           {
             "way": "241869962",
             "nodes": [
               "2494477553",
               "6988020211",
-              "2494477571",
-              "2494477590"
+              "2494477571"
             ],
             "oneway": false,
             "role": "eastern F/G field-lane control"
@@ -18627,7 +18731,29 @@
         "precision": "area-entry-only",
         "individualParkingVerified": false,
         "basis": "Display at the SAME confirmed area arrival, not a guessed location of this numbered parking bay."
-      }
+      },
+      "rowPosition": {
+        "lat": 51.302101,
+        "lon": 3.241304,
+        "axisLatLon": [
+          [
+            51.30256,
+            3.240932
+          ],
+          [
+            51.301642,
+            3.241677
+          ]
+        ],
+        "name": "Y06 \u00b7 estimated row",
+        "method": "historical-order-orthophoto-strip-match",
+        "precision": "estimated-row",
+        "scope": "parking-row-label",
+        "routeTarget": false,
+        "individualParkingVerified": false,
+        "lineExact": false
+      },
+      "areaAccessNote": "Y rows are estimated from historical numbering. Check the signs at the entrance."
     },
     "toyota:Y08": {
       "lat": 51.3019547,
@@ -18706,20 +18832,30 @@
             "way": "241869968",
             "nodes": [
               "2494477523",
-              "2494477550",
-              "2494477567",
-              "2494477605"
+              "2494477550"
             ],
             "oneway": false,
-            "role": "western approach-corridor control"
+            "role": "western boundary beside B/C"
+          },
+          {
+            "way": "241869958",
+            "nodes": [
+              "2494477550",
+              "2494477554",
+              "2494477561",
+              "2494477562",
+              "2494477563",
+              "2494477571"
+            ],
+            "oneway": false,
+            "role": "northern lane with the offset beside the truck apron"
           },
           {
             "way": "241869962",
             "nodes": [
               "2494477553",
               "6988020211",
-              "2494477571",
-              "2494477590"
+              "2494477571"
             ],
             "oneway": false,
             "role": "eastern F/G field-lane control"
@@ -18744,20 +18880,30 @@
             "way": "241869968",
             "nodes": [
               "2494477523",
-              "2494477550",
-              "2494477567",
-              "2494477605"
+              "2494477550"
             ],
             "oneway": false,
-            "role": "western approach-corridor control"
+            "role": "western boundary beside B/C"
+          },
+          {
+            "way": "241869958",
+            "nodes": [
+              "2494477550",
+              "2494477554",
+              "2494477561",
+              "2494477562",
+              "2494477563",
+              "2494477571"
+            ],
+            "oneway": false,
+            "role": "northern lane with the offset beside the truck apron"
           },
           {
             "way": "241869962",
             "nodes": [
               "2494477553",
               "6988020211",
-              "2494477571",
-              "2494477590"
+              "2494477571"
             ],
             "oneway": false,
             "role": "eastern F/G field-lane control"
@@ -18801,7 +18947,29 @@
         "precision": "area-entry-only",
         "individualParkingVerified": false,
         "basis": "Display at the SAME confirmed area arrival, not a guessed location of this numbered parking bay."
-      }
+      },
+      "rowPosition": {
+        "lat": 51.302152,
+        "lon": 3.241461,
+        "axisLatLon": [
+          [
+            51.302611,
+            3.241089
+          ],
+          [
+            51.301693,
+            3.241832
+          ]
+        ],
+        "name": "Y08 \u00b7 estimated row",
+        "method": "historical-order-orthophoto-strip-match",
+        "precision": "estimated-row",
+        "scope": "parking-row-label",
+        "routeTarget": false,
+        "individualParkingVerified": false,
+        "lineExact": false
+      },
+      "areaAccessNote": "Y rows are estimated from historical numbering. Check the signs at the entrance."
     },
     "toyota:Y10": {
       "lat": 51.3019547,
@@ -18880,20 +19048,30 @@
             "way": "241869968",
             "nodes": [
               "2494477523",
-              "2494477550",
-              "2494477567",
-              "2494477605"
+              "2494477550"
             ],
             "oneway": false,
-            "role": "western approach-corridor control"
+            "role": "western boundary beside B/C"
+          },
+          {
+            "way": "241869958",
+            "nodes": [
+              "2494477550",
+              "2494477554",
+              "2494477561",
+              "2494477562",
+              "2494477563",
+              "2494477571"
+            ],
+            "oneway": false,
+            "role": "northern lane with the offset beside the truck apron"
           },
           {
             "way": "241869962",
             "nodes": [
               "2494477553",
               "6988020211",
-              "2494477571",
-              "2494477590"
+              "2494477571"
             ],
             "oneway": false,
             "role": "eastern F/G field-lane control"
@@ -18918,20 +19096,30 @@
             "way": "241869968",
             "nodes": [
               "2494477523",
-              "2494477550",
-              "2494477567",
-              "2494477605"
+              "2494477550"
             ],
             "oneway": false,
-            "role": "western approach-corridor control"
+            "role": "western boundary beside B/C"
+          },
+          {
+            "way": "241869958",
+            "nodes": [
+              "2494477550",
+              "2494477554",
+              "2494477561",
+              "2494477562",
+              "2494477563",
+              "2494477571"
+            ],
+            "oneway": false,
+            "role": "northern lane with the offset beside the truck apron"
           },
           {
             "way": "241869962",
             "nodes": [
               "2494477553",
               "6988020211",
-              "2494477571",
-              "2494477590"
+              "2494477571"
             ],
             "oneway": false,
             "role": "eastern F/G field-lane control"
@@ -18975,7 +19163,29 @@
         "precision": "area-entry-only",
         "individualParkingVerified": false,
         "basis": "Display at the SAME confirmed area arrival, not a guessed location of this numbered parking bay."
-      }
+      },
+      "rowPosition": {
+        "lat": 51.302201,
+        "lon": 3.241616,
+        "axisLatLon": [
+          [
+            51.30266,
+            3.241244
+          ],
+          [
+            51.301742,
+            3.241987
+          ]
+        ],
+        "name": "Y10 \u00b7 estimated row",
+        "method": "historical-order-orthophoto-strip-match",
+        "precision": "estimated-row",
+        "scope": "parking-row-label",
+        "routeTarget": false,
+        "individualParkingVerified": false,
+        "lineExact": false
+      },
+      "areaAccessNote": "Y rows are estimated from historical numbering. Check the signs at the entrance."
     },
     "toyota:Y12": {
       "lat": 51.3019547,
@@ -19054,20 +19264,30 @@
             "way": "241869968",
             "nodes": [
               "2494477523",
-              "2494477550",
-              "2494477567",
-              "2494477605"
+              "2494477550"
             ],
             "oneway": false,
-            "role": "western approach-corridor control"
+            "role": "western boundary beside B/C"
+          },
+          {
+            "way": "241869958",
+            "nodes": [
+              "2494477550",
+              "2494477554",
+              "2494477561",
+              "2494477562",
+              "2494477563",
+              "2494477571"
+            ],
+            "oneway": false,
+            "role": "northern lane with the offset beside the truck apron"
           },
           {
             "way": "241869962",
             "nodes": [
               "2494477553",
               "6988020211",
-              "2494477571",
-              "2494477590"
+              "2494477571"
             ],
             "oneway": false,
             "role": "eastern F/G field-lane control"
@@ -19092,20 +19312,30 @@
             "way": "241869968",
             "nodes": [
               "2494477523",
-              "2494477550",
-              "2494477567",
-              "2494477605"
+              "2494477550"
             ],
             "oneway": false,
-            "role": "western approach-corridor control"
+            "role": "western boundary beside B/C"
+          },
+          {
+            "way": "241869958",
+            "nodes": [
+              "2494477550",
+              "2494477554",
+              "2494477561",
+              "2494477562",
+              "2494477563",
+              "2494477571"
+            ],
+            "oneway": false,
+            "role": "northern lane with the offset beside the truck apron"
           },
           {
             "way": "241869962",
             "nodes": [
               "2494477553",
               "6988020211",
-              "2494477571",
-              "2494477590"
+              "2494477571"
             ],
             "oneway": false,
             "role": "eastern F/G field-lane control"
@@ -19149,7 +19379,29 @@
         "precision": "area-entry-only",
         "individualParkingVerified": false,
         "basis": "Display at the SAME confirmed area arrival, not a guessed location of this numbered parking bay."
-      }
+      },
+      "rowPosition": {
+        "lat": 51.30225,
+        "lon": 3.241772,
+        "axisLatLon": [
+          [
+            51.302709,
+            3.241399
+          ],
+          [
+            51.301791,
+            3.242145
+          ]
+        ],
+        "name": "Y12 \u00b7 estimated row",
+        "method": "historical-order-orthophoto-strip-match",
+        "precision": "estimated-row",
+        "scope": "parking-row-label",
+        "routeTarget": false,
+        "individualParkingVerified": false,
+        "lineExact": false
+      },
+      "areaAccessNote": "Y rows are estimated from historical numbering. Check the signs at the entrance."
     },
     "toyota:Y14": {
       "lat": 51.3019547,
@@ -19228,20 +19480,30 @@
             "way": "241869968",
             "nodes": [
               "2494477523",
-              "2494477550",
-              "2494477567",
-              "2494477605"
+              "2494477550"
             ],
             "oneway": false,
-            "role": "western approach-corridor control"
+            "role": "western boundary beside B/C"
+          },
+          {
+            "way": "241869958",
+            "nodes": [
+              "2494477550",
+              "2494477554",
+              "2494477561",
+              "2494477562",
+              "2494477563",
+              "2494477571"
+            ],
+            "oneway": false,
+            "role": "northern lane with the offset beside the truck apron"
           },
           {
             "way": "241869962",
             "nodes": [
               "2494477553",
               "6988020211",
-              "2494477571",
-              "2494477590"
+              "2494477571"
             ],
             "oneway": false,
             "role": "eastern F/G field-lane control"
@@ -19266,20 +19528,30 @@
             "way": "241869968",
             "nodes": [
               "2494477523",
-              "2494477550",
-              "2494477567",
-              "2494477605"
+              "2494477550"
             ],
             "oneway": false,
-            "role": "western approach-corridor control"
+            "role": "western boundary beside B/C"
+          },
+          {
+            "way": "241869958",
+            "nodes": [
+              "2494477550",
+              "2494477554",
+              "2494477561",
+              "2494477562",
+              "2494477563",
+              "2494477571"
+            ],
+            "oneway": false,
+            "role": "northern lane with the offset beside the truck apron"
           },
           {
             "way": "241869962",
             "nodes": [
               "2494477553",
               "6988020211",
-              "2494477571",
-              "2494477590"
+              "2494477571"
             ],
             "oneway": false,
             "role": "eastern F/G field-lane control"
@@ -19323,7 +19595,29 @@
         "precision": "area-entry-only",
         "individualParkingVerified": false,
         "basis": "Display at the SAME confirmed area arrival, not a guessed location of this numbered parking bay."
-      }
+      },
+      "rowPosition": {
+        "lat": 51.3023,
+        "lon": 3.24193,
+        "axisLatLon": [
+          [
+            51.30276,
+            3.241557
+          ],
+          [
+            51.30184,
+            3.242302
+          ]
+        ],
+        "name": "Y14 \u00b7 estimated row",
+        "method": "historical-order-orthophoto-strip-match",
+        "precision": "estimated-row",
+        "scope": "parking-row-label",
+        "routeTarget": false,
+        "individualParkingVerified": false,
+        "lineExact": false
+      },
+      "areaAccessNote": "Y rows are estimated from historical numbering. Check the signs at the entrance."
     },
     "toyota:Y16": {
       "lat": 51.3019547,
@@ -19402,20 +19696,30 @@
             "way": "241869968",
             "nodes": [
               "2494477523",
-              "2494477550",
-              "2494477567",
-              "2494477605"
+              "2494477550"
             ],
             "oneway": false,
-            "role": "western approach-corridor control"
+            "role": "western boundary beside B/C"
+          },
+          {
+            "way": "241869958",
+            "nodes": [
+              "2494477550",
+              "2494477554",
+              "2494477561",
+              "2494477562",
+              "2494477563",
+              "2494477571"
+            ],
+            "oneway": false,
+            "role": "northern lane with the offset beside the truck apron"
           },
           {
             "way": "241869962",
             "nodes": [
               "2494477553",
               "6988020211",
-              "2494477571",
-              "2494477590"
+              "2494477571"
             ],
             "oneway": false,
             "role": "eastern F/G field-lane control"
@@ -19440,20 +19744,30 @@
             "way": "241869968",
             "nodes": [
               "2494477523",
-              "2494477550",
-              "2494477567",
-              "2494477605"
+              "2494477550"
             ],
             "oneway": false,
-            "role": "western approach-corridor control"
+            "role": "western boundary beside B/C"
+          },
+          {
+            "way": "241869958",
+            "nodes": [
+              "2494477550",
+              "2494477554",
+              "2494477561",
+              "2494477562",
+              "2494477563",
+              "2494477571"
+            ],
+            "oneway": false,
+            "role": "northern lane with the offset beside the truck apron"
           },
           {
             "way": "241869962",
             "nodes": [
               "2494477553",
               "6988020211",
-              "2494477571",
-              "2494477590"
+              "2494477571"
             ],
             "oneway": false,
             "role": "eastern F/G field-lane control"
@@ -19497,7 +19811,29 @@
         "precision": "area-entry-only",
         "individualParkingVerified": false,
         "basis": "Display at the SAME confirmed area arrival, not a guessed location of this numbered parking bay."
-      }
+      },
+      "rowPosition": {
+        "lat": 51.30235,
+        "lon": 3.242085,
+        "axisLatLon": [
+          [
+            51.302809,
+            3.241712
+          ],
+          [
+            51.301891,
+            3.242457
+          ]
+        ],
+        "name": "Y16 \u00b7 estimated row",
+        "method": "historical-order-orthophoto-strip-match",
+        "precision": "estimated-row",
+        "scope": "parking-row-label",
+        "routeTarget": false,
+        "individualParkingVerified": false,
+        "lineExact": false
+      },
+      "areaAccessNote": "Y rows are estimated from historical numbering. Check the signs at the entrance."
     },
     "toyota:Y18": {
       "lat": 51.3019547,
@@ -19576,20 +19912,30 @@
             "way": "241869968",
             "nodes": [
               "2494477523",
-              "2494477550",
-              "2494477567",
-              "2494477605"
+              "2494477550"
             ],
             "oneway": false,
-            "role": "western approach-corridor control"
+            "role": "western boundary beside B/C"
+          },
+          {
+            "way": "241869958",
+            "nodes": [
+              "2494477550",
+              "2494477554",
+              "2494477561",
+              "2494477562",
+              "2494477563",
+              "2494477571"
+            ],
+            "oneway": false,
+            "role": "northern lane with the offset beside the truck apron"
           },
           {
             "way": "241869962",
             "nodes": [
               "2494477553",
               "6988020211",
-              "2494477571",
-              "2494477590"
+              "2494477571"
             ],
             "oneway": false,
             "role": "eastern F/G field-lane control"
@@ -19614,20 +19960,30 @@
             "way": "241869968",
             "nodes": [
               "2494477523",
-              "2494477550",
-              "2494477567",
-              "2494477605"
+              "2494477550"
             ],
             "oneway": false,
-            "role": "western approach-corridor control"
+            "role": "western boundary beside B/C"
+          },
+          {
+            "way": "241869958",
+            "nodes": [
+              "2494477550",
+              "2494477554",
+              "2494477561",
+              "2494477562",
+              "2494477563",
+              "2494477571"
+            ],
+            "oneway": false,
+            "role": "northern lane with the offset beside the truck apron"
           },
           {
             "way": "241869962",
             "nodes": [
               "2494477553",
               "6988020211",
-              "2494477571",
-              "2494477590"
+              "2494477571"
             ],
             "oneway": false,
             "role": "eastern F/G field-lane control"
@@ -19671,7 +20027,29 @@
         "precision": "area-entry-only",
         "individualParkingVerified": false,
         "basis": "Display at the SAME confirmed area arrival, not a guessed location of this numbered parking bay."
-      }
+      },
+      "rowPosition": {
+        "lat": 51.3024,
+        "lon": 3.242242,
+        "axisLatLon": [
+          [
+            51.302859,
+            3.241869
+          ],
+          [
+            51.301941,
+            3.242615
+          ]
+        ],
+        "name": "Y18 \u00b7 estimated row",
+        "method": "historical-order-orthophoto-strip-match",
+        "precision": "estimated-row",
+        "scope": "parking-row-label",
+        "routeTarget": false,
+        "individualParkingVerified": false,
+        "lineExact": false
+      },
+      "areaAccessNote": "Y rows are estimated from historical numbering. Check the signs at the entrance."
     },
     "toyota:Y20": {
       "lat": 51.3019547,
@@ -19750,20 +20128,30 @@
             "way": "241869968",
             "nodes": [
               "2494477523",
-              "2494477550",
-              "2494477567",
-              "2494477605"
+              "2494477550"
             ],
             "oneway": false,
-            "role": "western approach-corridor control"
+            "role": "western boundary beside B/C"
+          },
+          {
+            "way": "241869958",
+            "nodes": [
+              "2494477550",
+              "2494477554",
+              "2494477561",
+              "2494477562",
+              "2494477563",
+              "2494477571"
+            ],
+            "oneway": false,
+            "role": "northern lane with the offset beside the truck apron"
           },
           {
             "way": "241869962",
             "nodes": [
               "2494477553",
               "6988020211",
-              "2494477571",
-              "2494477590"
+              "2494477571"
             ],
             "oneway": false,
             "role": "eastern F/G field-lane control"
@@ -19788,20 +20176,30 @@
             "way": "241869968",
             "nodes": [
               "2494477523",
-              "2494477550",
-              "2494477567",
-              "2494477605"
+              "2494477550"
             ],
             "oneway": false,
-            "role": "western approach-corridor control"
+            "role": "western boundary beside B/C"
+          },
+          {
+            "way": "241869958",
+            "nodes": [
+              "2494477550",
+              "2494477554",
+              "2494477561",
+              "2494477562",
+              "2494477563",
+              "2494477571"
+            ],
+            "oneway": false,
+            "role": "northern lane with the offset beside the truck apron"
           },
           {
             "way": "241869962",
             "nodes": [
               "2494477553",
               "6988020211",
-              "2494477571",
-              "2494477590"
+              "2494477571"
             ],
             "oneway": false,
             "role": "eastern F/G field-lane control"
@@ -19845,7 +20243,29 @@
         "precision": "area-entry-only",
         "individualParkingVerified": false,
         "basis": "Display at the SAME confirmed area arrival, not a guessed location of this numbered parking bay."
-      }
+      },
+      "rowPosition": {
+        "lat": 51.30245,
+        "lon": 3.242397,
+        "axisLatLon": [
+          [
+            51.30291,
+            3.242024
+          ],
+          [
+            51.30199,
+            3.24277
+          ]
+        ],
+        "name": "Y20 \u00b7 estimated row",
+        "method": "historical-order-orthophoto-strip-match",
+        "precision": "estimated-row",
+        "scope": "parking-row-label",
+        "routeTarget": false,
+        "individualParkingVerified": false,
+        "lineExact": false
+      },
+      "areaAccessNote": "Y rows are estimated from historical numbering. Check the signs at the entrance."
     },
     "toyota:Y22": {
       "lat": 51.3019547,
@@ -19924,20 +20344,30 @@
             "way": "241869968",
             "nodes": [
               "2494477523",
-              "2494477550",
-              "2494477567",
-              "2494477605"
+              "2494477550"
             ],
             "oneway": false,
-            "role": "western approach-corridor control"
+            "role": "western boundary beside B/C"
+          },
+          {
+            "way": "241869958",
+            "nodes": [
+              "2494477550",
+              "2494477554",
+              "2494477561",
+              "2494477562",
+              "2494477563",
+              "2494477571"
+            ],
+            "oneway": false,
+            "role": "northern lane with the offset beside the truck apron"
           },
           {
             "way": "241869962",
             "nodes": [
               "2494477553",
               "6988020211",
-              "2494477571",
-              "2494477590"
+              "2494477571"
             ],
             "oneway": false,
             "role": "eastern F/G field-lane control"
@@ -19962,20 +20392,30 @@
             "way": "241869968",
             "nodes": [
               "2494477523",
-              "2494477550",
-              "2494477567",
-              "2494477605"
+              "2494477550"
             ],
             "oneway": false,
-            "role": "western approach-corridor control"
+            "role": "western boundary beside B/C"
+          },
+          {
+            "way": "241869958",
+            "nodes": [
+              "2494477550",
+              "2494477554",
+              "2494477561",
+              "2494477562",
+              "2494477563",
+              "2494477571"
+            ],
+            "oneway": false,
+            "role": "northern lane with the offset beside the truck apron"
           },
           {
             "way": "241869962",
             "nodes": [
               "2494477553",
               "6988020211",
-              "2494477571",
-              "2494477590"
+              "2494477571"
             ],
             "oneway": false,
             "role": "eastern F/G field-lane control"
@@ -20019,7 +20459,29 @@
         "precision": "area-entry-only",
         "individualParkingVerified": false,
         "basis": "Display at the SAME confirmed area arrival, not a guessed location of this numbered parking bay."
-      }
+      },
+      "rowPosition": {
+        "lat": 51.3025,
+        "lon": 3.242552,
+        "axisLatLon": [
+          [
+            51.302959,
+            3.24218
+          ],
+          [
+            51.302041,
+            3.242925
+          ]
+        ],
+        "name": "Y22 \u00b7 estimated row",
+        "method": "historical-order-orthophoto-strip-match",
+        "precision": "estimated-row",
+        "scope": "parking-row-label",
+        "routeTarget": false,
+        "individualParkingVerified": false,
+        "lineExact": false
+      },
+      "areaAccessNote": "Y rows are estimated from historical numbering. Check the signs at the entrance."
     },
     "toyota:Y24": {
       "lat": 51.3019547,
@@ -20098,20 +20560,30 @@
             "way": "241869968",
             "nodes": [
               "2494477523",
-              "2494477550",
-              "2494477567",
-              "2494477605"
+              "2494477550"
             ],
             "oneway": false,
-            "role": "western approach-corridor control"
+            "role": "western boundary beside B/C"
+          },
+          {
+            "way": "241869958",
+            "nodes": [
+              "2494477550",
+              "2494477554",
+              "2494477561",
+              "2494477562",
+              "2494477563",
+              "2494477571"
+            ],
+            "oneway": false,
+            "role": "northern lane with the offset beside the truck apron"
           },
           {
             "way": "241869962",
             "nodes": [
               "2494477553",
               "6988020211",
-              "2494477571",
-              "2494477590"
+              "2494477571"
             ],
             "oneway": false,
             "role": "eastern F/G field-lane control"
@@ -20136,20 +20608,30 @@
             "way": "241869968",
             "nodes": [
               "2494477523",
-              "2494477550",
-              "2494477567",
-              "2494477605"
+              "2494477550"
             ],
             "oneway": false,
-            "role": "western approach-corridor control"
+            "role": "western boundary beside B/C"
+          },
+          {
+            "way": "241869958",
+            "nodes": [
+              "2494477550",
+              "2494477554",
+              "2494477561",
+              "2494477562",
+              "2494477563",
+              "2494477571"
+            ],
+            "oneway": false,
+            "role": "northern lane with the offset beside the truck apron"
           },
           {
             "way": "241869962",
             "nodes": [
               "2494477553",
               "6988020211",
-              "2494477571",
-              "2494477590"
+              "2494477571"
             ],
             "oneway": false,
             "role": "eastern F/G field-lane control"
@@ -20193,7 +20675,29 @@
         "precision": "area-entry-only",
         "individualParkingVerified": false,
         "basis": "Display at the SAME confirmed area arrival, not a guessed location of this numbered parking bay."
-      }
+      },
+      "rowPosition": {
+        "lat": 51.302551,
+        "lon": 3.24271,
+        "axisLatLon": [
+          [
+            51.30301,
+            3.242337
+          ],
+          [
+            51.302092,
+            3.243083
+          ]
+        ],
+        "name": "Y24 \u00b7 estimated row",
+        "method": "historical-order-orthophoto-strip-match",
+        "precision": "estimated-row",
+        "scope": "parking-row-label",
+        "routeTarget": false,
+        "individualParkingVerified": false,
+        "lineExact": false
+      },
+      "areaAccessNote": "Y rows are estimated from historical numbering. Check the signs at the entrance."
     },
     "toyota:Y26": {
       "lat": 51.3019547,
@@ -20272,20 +20776,30 @@
             "way": "241869968",
             "nodes": [
               "2494477523",
-              "2494477550",
-              "2494477567",
-              "2494477605"
+              "2494477550"
             ],
             "oneway": false,
-            "role": "western approach-corridor control"
+            "role": "western boundary beside B/C"
+          },
+          {
+            "way": "241869958",
+            "nodes": [
+              "2494477550",
+              "2494477554",
+              "2494477561",
+              "2494477562",
+              "2494477563",
+              "2494477571"
+            ],
+            "oneway": false,
+            "role": "northern lane with the offset beside the truck apron"
           },
           {
             "way": "241869962",
             "nodes": [
               "2494477553",
               "6988020211",
-              "2494477571",
-              "2494477590"
+              "2494477571"
             ],
             "oneway": false,
             "role": "eastern F/G field-lane control"
@@ -20310,20 +20824,30 @@
             "way": "241869968",
             "nodes": [
               "2494477523",
-              "2494477550",
-              "2494477567",
-              "2494477605"
+              "2494477550"
             ],
             "oneway": false,
-            "role": "western approach-corridor control"
+            "role": "western boundary beside B/C"
+          },
+          {
+            "way": "241869958",
+            "nodes": [
+              "2494477550",
+              "2494477554",
+              "2494477561",
+              "2494477562",
+              "2494477563",
+              "2494477571"
+            ],
+            "oneway": false,
+            "role": "northern lane with the offset beside the truck apron"
           },
           {
             "way": "241869962",
             "nodes": [
               "2494477553",
               "6988020211",
-              "2494477571",
-              "2494477590"
+              "2494477571"
             ],
             "oneway": false,
             "role": "eastern F/G field-lane control"
@@ -20367,7 +20891,29 @@
         "precision": "area-entry-only",
         "individualParkingVerified": false,
         "basis": "Display at the SAME confirmed area arrival, not a guessed location of this numbered parking bay."
-      }
+      },
+      "rowPosition": {
+        "lat": 51.302601,
+        "lon": 3.242866,
+        "axisLatLon": [
+          [
+            51.30306,
+            3.242494
+          ],
+          [
+            51.302141,
+            3.243238
+          ]
+        ],
+        "name": "Y26 \u00b7 estimated row",
+        "method": "historical-order-orthophoto-strip-match",
+        "precision": "estimated-row",
+        "scope": "parking-row-label",
+        "routeTarget": false,
+        "individualParkingVerified": false,
+        "lineExact": false
+      },
+      "areaAccessNote": "Y rows are estimated from historical numbering. Check the signs at the entrance."
     },
     "toyota:Y28": {
       "lat": 51.3019547,
@@ -20446,20 +20992,30 @@
             "way": "241869968",
             "nodes": [
               "2494477523",
-              "2494477550",
-              "2494477567",
-              "2494477605"
+              "2494477550"
             ],
             "oneway": false,
-            "role": "western approach-corridor control"
+            "role": "western boundary beside B/C"
+          },
+          {
+            "way": "241869958",
+            "nodes": [
+              "2494477550",
+              "2494477554",
+              "2494477561",
+              "2494477562",
+              "2494477563",
+              "2494477571"
+            ],
+            "oneway": false,
+            "role": "northern lane with the offset beside the truck apron"
           },
           {
             "way": "241869962",
             "nodes": [
               "2494477553",
               "6988020211",
-              "2494477571",
-              "2494477590"
+              "2494477571"
             ],
             "oneway": false,
             "role": "eastern F/G field-lane control"
@@ -20484,20 +21040,30 @@
             "way": "241869968",
             "nodes": [
               "2494477523",
-              "2494477550",
-              "2494477567",
-              "2494477605"
+              "2494477550"
             ],
             "oneway": false,
-            "role": "western approach-corridor control"
+            "role": "western boundary beside B/C"
+          },
+          {
+            "way": "241869958",
+            "nodes": [
+              "2494477550",
+              "2494477554",
+              "2494477561",
+              "2494477562",
+              "2494477563",
+              "2494477571"
+            ],
+            "oneway": false,
+            "role": "northern lane with the offset beside the truck apron"
           },
           {
             "way": "241869962",
             "nodes": [
               "2494477553",
               "6988020211",
-              "2494477571",
-              "2494477590"
+              "2494477571"
             ],
             "oneway": false,
             "role": "eastern F/G field-lane control"
@@ -20541,7 +21107,29 @@
         "precision": "area-entry-only",
         "individualParkingVerified": false,
         "basis": "Display at the SAME confirmed area arrival, not a guessed location of this numbered parking bay."
-      }
+      },
+      "rowPosition": {
+        "lat": 51.302664,
+        "lon": 3.243011,
+        "axisLatLon": [
+          [
+            51.303138,
+            3.242626
+          ],
+          [
+            51.30219,
+            3.243395
+          ]
+        ],
+        "name": "Y28 \u00b7 estimated row",
+        "method": "historical-order-orthophoto-strip-match",
+        "precision": "estimated-row",
+        "scope": "parking-row-label",
+        "routeTarget": false,
+        "individualParkingVerified": false,
+        "lineExact": false
+      },
+      "areaAccessNote": "Y rows are estimated from historical numbering. Check the signs at the entrance."
     },
     "toyota:Y30": {
       "lat": 51.3019547,
@@ -20620,20 +21208,30 @@
             "way": "241869968",
             "nodes": [
               "2494477523",
-              "2494477550",
-              "2494477567",
-              "2494477605"
+              "2494477550"
             ],
             "oneway": false,
-            "role": "western approach-corridor control"
+            "role": "western boundary beside B/C"
+          },
+          {
+            "way": "241869958",
+            "nodes": [
+              "2494477550",
+              "2494477554",
+              "2494477561",
+              "2494477562",
+              "2494477563",
+              "2494477571"
+            ],
+            "oneway": false,
+            "role": "northern lane with the offset beside the truck apron"
           },
           {
             "way": "241869962",
             "nodes": [
               "2494477553",
               "6988020211",
-              "2494477571",
-              "2494477590"
+              "2494477571"
             ],
             "oneway": false,
             "role": "eastern F/G field-lane control"
@@ -20658,20 +21256,30 @@
             "way": "241869968",
             "nodes": [
               "2494477523",
-              "2494477550",
-              "2494477567",
-              "2494477605"
+              "2494477550"
             ],
             "oneway": false,
-            "role": "western approach-corridor control"
+            "role": "western boundary beside B/C"
+          },
+          {
+            "way": "241869958",
+            "nodes": [
+              "2494477550",
+              "2494477554",
+              "2494477561",
+              "2494477562",
+              "2494477563",
+              "2494477571"
+            ],
+            "oneway": false,
+            "role": "northern lane with the offset beside the truck apron"
           },
           {
             "way": "241869962",
             "nodes": [
               "2494477553",
               "6988020211",
-              "2494477571",
-              "2494477590"
+              "2494477571"
             ],
             "oneway": false,
             "role": "eastern F/G field-lane control"
@@ -20715,7 +21323,29 @@
         "precision": "area-entry-only",
         "individualParkingVerified": false,
         "basis": "Display at the SAME confirmed area arrival, not a guessed location of this numbered parking bay."
-      }
+      },
+      "rowPosition": {
+        "lat": 51.302729,
+        "lon": 3.243155,
+        "axisLatLon": [
+          [
+            51.303218,
+            3.242758
+          ],
+          [
+            51.302241,
+            3.243553
+          ]
+        ],
+        "name": "Y30 \u00b7 estimated row",
+        "method": "historical-order-orthophoto-strip-match",
+        "precision": "estimated-row",
+        "scope": "parking-row-label",
+        "routeTarget": false,
+        "individualParkingVerified": false,
+        "lineExact": false
+      },
+      "areaAccessNote": "Y rows are estimated from historical numbering. Check the signs at the entrance."
     },
     "toyota:Y32": {
       "lat": 51.3019547,
@@ -20794,20 +21424,30 @@
             "way": "241869968",
             "nodes": [
               "2494477523",
-              "2494477550",
-              "2494477567",
-              "2494477605"
+              "2494477550"
             ],
             "oneway": false,
-            "role": "western approach-corridor control"
+            "role": "western boundary beside B/C"
+          },
+          {
+            "way": "241869958",
+            "nodes": [
+              "2494477550",
+              "2494477554",
+              "2494477561",
+              "2494477562",
+              "2494477563",
+              "2494477571"
+            ],
+            "oneway": false,
+            "role": "northern lane with the offset beside the truck apron"
           },
           {
             "way": "241869962",
             "nodes": [
               "2494477553",
               "6988020211",
-              "2494477571",
-              "2494477590"
+              "2494477571"
             ],
             "oneway": false,
             "role": "eastern F/G field-lane control"
@@ -20832,20 +21472,30 @@
             "way": "241869968",
             "nodes": [
               "2494477523",
-              "2494477550",
-              "2494477567",
-              "2494477605"
+              "2494477550"
             ],
             "oneway": false,
-            "role": "western approach-corridor control"
+            "role": "western boundary beside B/C"
+          },
+          {
+            "way": "241869958",
+            "nodes": [
+              "2494477550",
+              "2494477554",
+              "2494477561",
+              "2494477562",
+              "2494477563",
+              "2494477571"
+            ],
+            "oneway": false,
+            "role": "northern lane with the offset beside the truck apron"
           },
           {
             "way": "241869962",
             "nodes": [
               "2494477553",
               "6988020211",
-              "2494477571",
-              "2494477590"
+              "2494477571"
             ],
             "oneway": false,
             "role": "eastern F/G field-lane control"
@@ -20889,7 +21539,29 @@
         "precision": "area-entry-only",
         "individualParkingVerified": false,
         "basis": "Display at the SAME confirmed area arrival, not a guessed location of this numbered parking bay."
-      }
+      },
+      "rowPosition": {
+        "lat": 51.30278,
+        "lon": 3.243313,
+        "axisLatLon": [
+          [
+            51.303269,
+            3.242916
+          ],
+          [
+            51.302291,
+            3.24371
+          ]
+        ],
+        "name": "Y32 \u00b7 estimated row",
+        "method": "historical-order-orthophoto-strip-match",
+        "precision": "estimated-row",
+        "scope": "parking-row-label",
+        "routeTarget": false,
+        "individualParkingVerified": false,
+        "lineExact": false
+      },
+      "areaAccessNote": "Y rows are estimated from historical numbering. Check the signs at the entrance."
     },
     "toyota:Y34": {
       "lat": 51.3019547,
@@ -20968,20 +21640,30 @@
             "way": "241869968",
             "nodes": [
               "2494477523",
-              "2494477550",
-              "2494477567",
-              "2494477605"
+              "2494477550"
             ],
             "oneway": false,
-            "role": "western approach-corridor control"
+            "role": "western boundary beside B/C"
+          },
+          {
+            "way": "241869958",
+            "nodes": [
+              "2494477550",
+              "2494477554",
+              "2494477561",
+              "2494477562",
+              "2494477563",
+              "2494477571"
+            ],
+            "oneway": false,
+            "role": "northern lane with the offset beside the truck apron"
           },
           {
             "way": "241869962",
             "nodes": [
               "2494477553",
               "6988020211",
-              "2494477571",
-              "2494477590"
+              "2494477571"
             ],
             "oneway": false,
             "role": "eastern F/G field-lane control"
@@ -21006,20 +21688,30 @@
             "way": "241869968",
             "nodes": [
               "2494477523",
-              "2494477550",
-              "2494477567",
-              "2494477605"
+              "2494477550"
             ],
             "oneway": false,
-            "role": "western approach-corridor control"
+            "role": "western boundary beside B/C"
+          },
+          {
+            "way": "241869958",
+            "nodes": [
+              "2494477550",
+              "2494477554",
+              "2494477561",
+              "2494477562",
+              "2494477563",
+              "2494477571"
+            ],
+            "oneway": false,
+            "role": "northern lane with the offset beside the truck apron"
           },
           {
             "way": "241869962",
             "nodes": [
               "2494477553",
               "6988020211",
-              "2494477571",
-              "2494477590"
+              "2494477571"
             ],
             "oneway": false,
             "role": "eastern F/G field-lane control"
@@ -21063,7 +21755,29 @@
         "precision": "area-entry-only",
         "individualParkingVerified": false,
         "basis": "Display at the SAME confirmed area arrival, not a guessed location of this numbered parking bay."
-      }
+      },
+      "rowPosition": {
+        "lat": 51.30283,
+        "lon": 3.243469,
+        "axisLatLon": [
+          [
+            51.303319,
+            3.243073
+          ],
+          [
+            51.302342,
+            3.243865
+          ]
+        ],
+        "name": "Y34 \u00b7 estimated row",
+        "method": "historical-order-orthophoto-strip-match",
+        "precision": "estimated-row",
+        "scope": "parking-row-label",
+        "routeTarget": false,
+        "individualParkingVerified": false,
+        "lineExact": false
+      },
+      "areaAccessNote": "Y rows are estimated from historical numbering. Check the signs at the entrance."
     },
     "toyota:Y35": {
       "lat": 51.3019547,
@@ -21142,20 +21856,30 @@
             "way": "241869968",
             "nodes": [
               "2494477523",
-              "2494477550",
-              "2494477567",
-              "2494477605"
+              "2494477550"
             ],
             "oneway": false,
-            "role": "western approach-corridor control"
+            "role": "western boundary beside B/C"
+          },
+          {
+            "way": "241869958",
+            "nodes": [
+              "2494477550",
+              "2494477554",
+              "2494477561",
+              "2494477562",
+              "2494477563",
+              "2494477571"
+            ],
+            "oneway": false,
+            "role": "northern lane with the offset beside the truck apron"
           },
           {
             "way": "241869962",
             "nodes": [
               "2494477553",
               "6988020211",
-              "2494477571",
-              "2494477590"
+              "2494477571"
             ],
             "oneway": false,
             "role": "eastern F/G field-lane control"
@@ -21180,20 +21904,30 @@
             "way": "241869968",
             "nodes": [
               "2494477523",
-              "2494477550",
-              "2494477567",
-              "2494477605"
+              "2494477550"
             ],
             "oneway": false,
-            "role": "western approach-corridor control"
+            "role": "western boundary beside B/C"
+          },
+          {
+            "way": "241869958",
+            "nodes": [
+              "2494477550",
+              "2494477554",
+              "2494477561",
+              "2494477562",
+              "2494477563",
+              "2494477571"
+            ],
+            "oneway": false,
+            "role": "northern lane with the offset beside the truck apron"
           },
           {
             "way": "241869962",
             "nodes": [
               "2494477553",
               "6988020211",
-              "2494477571",
-              "2494477590"
+              "2494477571"
             ],
             "oneway": false,
             "role": "eastern F/G field-lane control"
@@ -21237,7 +21971,29 @@
         "precision": "area-entry-only",
         "individualParkingVerified": false,
         "basis": "Display at the SAME confirmed area arrival, not a guessed location of this numbered parking bay."
-      }
+      },
+      "rowPosition": {
+        "lat": 51.302879,
+        "lon": 3.243627,
+        "axisLatLon": [
+          [
+            51.303367,
+            3.243231
+          ],
+          [
+            51.302391,
+            3.244023
+          ]
+        ],
+        "name": "Y35 \u00b7 estimated row",
+        "method": "historical-order-orthophoto-strip-match",
+        "precision": "estimated-row",
+        "scope": "parking-row-label",
+        "routeTarget": false,
+        "individualParkingVerified": false,
+        "lineExact": false
+      },
+      "areaAccessNote": "Y rows are estimated from historical numbering. Check the signs at the entrance."
     },
     "toyota:Y36": {
       "lat": 51.3019547,
@@ -21316,20 +22072,30 @@
             "way": "241869968",
             "nodes": [
               "2494477523",
-              "2494477550",
-              "2494477567",
-              "2494477605"
+              "2494477550"
             ],
             "oneway": false,
-            "role": "western approach-corridor control"
+            "role": "western boundary beside B/C"
+          },
+          {
+            "way": "241869958",
+            "nodes": [
+              "2494477550",
+              "2494477554",
+              "2494477561",
+              "2494477562",
+              "2494477563",
+              "2494477571"
+            ],
+            "oneway": false,
+            "role": "northern lane with the offset beside the truck apron"
           },
           {
             "way": "241869962",
             "nodes": [
               "2494477553",
               "6988020211",
-              "2494477571",
-              "2494477590"
+              "2494477571"
             ],
             "oneway": false,
             "role": "eastern F/G field-lane control"
@@ -21354,20 +22120,30 @@
             "way": "241869968",
             "nodes": [
               "2494477523",
-              "2494477550",
-              "2494477567",
-              "2494477605"
+              "2494477550"
             ],
             "oneway": false,
-            "role": "western approach-corridor control"
+            "role": "western boundary beside B/C"
+          },
+          {
+            "way": "241869958",
+            "nodes": [
+              "2494477550",
+              "2494477554",
+              "2494477561",
+              "2494477562",
+              "2494477563",
+              "2494477571"
+            ],
+            "oneway": false,
+            "role": "northern lane with the offset beside the truck apron"
           },
           {
             "way": "241869962",
             "nodes": [
               "2494477553",
               "6988020211",
-              "2494477571",
-              "2494477590"
+              "2494477571"
             ],
             "oneway": false,
             "role": "eastern F/G field-lane control"
@@ -21411,7 +22187,29 @@
         "precision": "area-entry-only",
         "individualParkingVerified": false,
         "basis": "Display at the SAME confirmed area arrival, not a guessed location of this numbered parking bay."
-      }
+      },
+      "rowPosition": {
+        "lat": 51.30293,
+        "lon": 3.243781,
+        "axisLatLon": [
+          [
+            51.303417,
+            3.243383
+          ],
+          [
+            51.302442,
+            3.244178
+          ]
+        ],
+        "name": "Y36 \u00b7 estimated row",
+        "method": "historical-order-orthophoto-strip-match",
+        "precision": "estimated-row",
+        "scope": "parking-row-label",
+        "routeTarget": false,
+        "individualParkingVerified": false,
+        "lineExact": false
+      },
+      "areaAccessNote": "Y rows are estimated from historical numbering. Check the signs at the entrance."
     },
     "toyota:Y37": {
       "lat": 51.3019547,
@@ -21490,20 +22288,30 @@
             "way": "241869968",
             "nodes": [
               "2494477523",
-              "2494477550",
-              "2494477567",
-              "2494477605"
+              "2494477550"
             ],
             "oneway": false,
-            "role": "western approach-corridor control"
+            "role": "western boundary beside B/C"
+          },
+          {
+            "way": "241869958",
+            "nodes": [
+              "2494477550",
+              "2494477554",
+              "2494477561",
+              "2494477562",
+              "2494477563",
+              "2494477571"
+            ],
+            "oneway": false,
+            "role": "northern lane with the offset beside the truck apron"
           },
           {
             "way": "241869962",
             "nodes": [
               "2494477553",
               "6988020211",
-              "2494477571",
-              "2494477590"
+              "2494477571"
             ],
             "oneway": false,
             "role": "eastern F/G field-lane control"
@@ -21528,20 +22336,30 @@
             "way": "241869968",
             "nodes": [
               "2494477523",
-              "2494477550",
-              "2494477567",
-              "2494477605"
+              "2494477550"
             ],
             "oneway": false,
-            "role": "western approach-corridor control"
+            "role": "western boundary beside B/C"
+          },
+          {
+            "way": "241869958",
+            "nodes": [
+              "2494477550",
+              "2494477554",
+              "2494477561",
+              "2494477562",
+              "2494477563",
+              "2494477571"
+            ],
+            "oneway": false,
+            "role": "northern lane with the offset beside the truck apron"
           },
           {
             "way": "241869962",
             "nodes": [
               "2494477553",
               "6988020211",
-              "2494477571",
-              "2494477590"
+              "2494477571"
             ],
             "oneway": false,
             "role": "eastern F/G field-lane control"
@@ -21585,7 +22403,29 @@
         "precision": "area-entry-only",
         "individualParkingVerified": false,
         "basis": "Display at the SAME confirmed area arrival, not a guessed location of this numbered parking bay."
-      }
+      },
+      "rowPosition": {
+        "lat": 51.302979,
+        "lon": 3.243938,
+        "axisLatLon": [
+          [
+            51.303468,
+            3.243541
+          ],
+          [
+            51.302489,
+            3.244335
+          ]
+        ],
+        "name": "Y37 \u00b7 estimated row",
+        "method": "historical-order-orthophoto-strip-match",
+        "precision": "estimated-row",
+        "scope": "parking-row-label",
+        "routeTarget": false,
+        "individualParkingVerified": false,
+        "lineExact": false
+      },
+      "areaAccessNote": "Y rows are estimated from historical numbering. Check the signs at the entrance."
     },
     "toyota:Y38": {
       "lat": 51.3019547,
@@ -21664,20 +22504,30 @@
             "way": "241869968",
             "nodes": [
               "2494477523",
-              "2494477550",
-              "2494477567",
-              "2494477605"
+              "2494477550"
             ],
             "oneway": false,
-            "role": "western approach-corridor control"
+            "role": "western boundary beside B/C"
+          },
+          {
+            "way": "241869958",
+            "nodes": [
+              "2494477550",
+              "2494477554",
+              "2494477561",
+              "2494477562",
+              "2494477563",
+              "2494477571"
+            ],
+            "oneway": false,
+            "role": "northern lane with the offset beside the truck apron"
           },
           {
             "way": "241869962",
             "nodes": [
               "2494477553",
               "6988020211",
-              "2494477571",
-              "2494477590"
+              "2494477571"
             ],
             "oneway": false,
             "role": "eastern F/G field-lane control"
@@ -21702,20 +22552,30 @@
             "way": "241869968",
             "nodes": [
               "2494477523",
-              "2494477550",
-              "2494477567",
-              "2494477605"
+              "2494477550"
             ],
             "oneway": false,
-            "role": "western approach-corridor control"
+            "role": "western boundary beside B/C"
+          },
+          {
+            "way": "241869958",
+            "nodes": [
+              "2494477550",
+              "2494477554",
+              "2494477561",
+              "2494477562",
+              "2494477563",
+              "2494477571"
+            ],
+            "oneway": false,
+            "role": "northern lane with the offset beside the truck apron"
           },
           {
             "way": "241869962",
             "nodes": [
               "2494477553",
               "6988020211",
-              "2494477571",
-              "2494477590"
+              "2494477571"
             ],
             "oneway": false,
             "role": "eastern F/G field-lane control"
@@ -21759,7 +22619,29 @@
         "precision": "area-entry-only",
         "individualParkingVerified": false,
         "basis": "Display at the SAME confirmed area arrival, not a guessed location of this numbered parking bay."
-      }
+      },
+      "rowPosition": {
+        "lat": 51.303035,
+        "lon": 3.244113,
+        "axisLatLon": [
+          [
+            51.303523,
+            3.243717
+          ],
+          [
+            51.302547,
+            3.244509
+          ]
+        ],
+        "name": "Y38 \u00b7 estimated row",
+        "method": "historical-order-orthophoto-strip-match",
+        "precision": "estimated-row",
+        "scope": "parking-row-label",
+        "routeTarget": false,
+        "individualParkingVerified": false,
+        "lineExact": false
+      },
+      "areaAccessNote": "Y rows are estimated from historical numbering. Check the signs at the entrance."
     },
     "toyota:R01": {
       "lat": 51.301143,
@@ -69368,6 +70250,16 @@
         "precision": "area-approach-only",
         "individualParkingVerified": false,
         "basis": "Same road junction as the area approach. No individual bay projection."
+      },
+      "blockPosition": {
+        "lat": 51.30391,
+        "lon": 3.236491,
+        "name": "H01 \u00b7 estimated block",
+        "precision": "estimated-block",
+        "scope": "parking-block-label",
+        "individualParkingVerified": false,
+        "routeTarget": false,
+        "lineExact": false
       }
     },
     "toyota:H02": {
@@ -69512,6 +70404,16 @@
         "precision": "area-approach-only",
         "individualParkingVerified": false,
         "basis": "Same road junction as the area approach. No individual bay projection."
+      },
+      "blockPosition": {
+        "lat": 51.303324,
+        "lon": 3.236953,
+        "name": "H02 \u00b7 estimated block",
+        "precision": "estimated-block",
+        "scope": "parking-block-label",
+        "individualParkingVerified": false,
+        "routeTarget": false,
+        "lineExact": false
       }
     },
     "toyota:H03": {
@@ -69656,6 +70558,16 @@
         "precision": "area-approach-only",
         "individualParkingVerified": false,
         "basis": "Same road junction as the area approach. No individual bay projection."
+      },
+      "blockPosition": {
+        "lat": 51.302786,
+        "lon": 3.237402,
+        "name": "H03 \u00b7 estimated block",
+        "precision": "estimated-block",
+        "scope": "parking-block-label",
+        "individualParkingVerified": false,
+        "routeTarget": false,
+        "lineExact": false
       }
     },
     "toyota:H04": {
@@ -69800,6 +70712,16 @@
         "precision": "area-approach-only",
         "individualParkingVerified": false,
         "basis": "Same road junction as the area approach. No individual bay projection."
+      },
+      "blockPosition": {
+        "lat": 51.30225,
+        "lon": 3.237864,
+        "name": "H04 \u00b7 estimated block",
+        "precision": "estimated-block",
+        "scope": "parking-block-label",
+        "individualParkingVerified": false,
+        "routeTarget": false,
+        "lineExact": false
       }
     },
     "toyota:H05": {
@@ -69944,6 +70866,16 @@
         "precision": "area-approach-only",
         "individualParkingVerified": false,
         "basis": "Same road junction as the area approach. No individual bay projection."
+      },
+      "blockPosition": {
+        "lat": 51.301723,
+        "lon": 3.2383,
+        "name": "H05 \u00b7 estimated block",
+        "precision": "estimated-block",
+        "scope": "parking-block-label",
+        "individualParkingVerified": false,
+        "routeTarget": false,
+        "lineExact": false
       }
     },
     "toyota:H06": {
@@ -70087,6 +71019,16 @@
         "precision": "area-approach-only",
         "individualParkingVerified": false,
         "basis": "Same road junction as the area approach. No individual bay projection."
+      },
+      "blockPosition": {
+        "lat": 51.30119,
+        "lon": 3.238922,
+        "name": "H06 \u00b7 estimated block",
+        "precision": "estimated-block",
+        "scope": "parking-block-label",
+        "individualParkingVerified": false,
+        "routeTarget": false,
+        "lineExact": false
       }
     },
     "toyota:H07": {
@@ -70230,6 +71172,16 @@
         "precision": "area-approach-only",
         "individualParkingVerified": false,
         "basis": "Same road junction as the area approach. No individual bay projection."
+      },
+      "blockPosition": {
+        "lat": 51.300532,
+        "lon": 3.239416,
+        "name": "H07 \u00b7 estimated block",
+        "precision": "estimated-block",
+        "scope": "parking-block-label",
+        "individualParkingVerified": false,
+        "routeTarget": false,
+        "lineExact": false
       }
     },
     "toyota:H08": {
@@ -70373,6 +71325,16 @@
         "precision": "area-approach-only",
         "individualParkingVerified": false,
         "basis": "Same road junction as the area approach. No individual bay projection."
+      },
+      "blockPosition": {
+        "lat": 51.300024,
+        "lon": 3.239771,
+        "name": "H08 \u00b7 estimated block",
+        "precision": "estimated-block",
+        "scope": "parking-block-label",
+        "individualParkingVerified": false,
+        "routeTarget": false,
+        "lineExact": false
       }
     },
     "toyota:H09": {
@@ -70638,6 +71600,16 @@
         "precision": "area-approach-only",
         "individualParkingVerified": false,
         "basis": "Same road junction as the area approach. No individual bay projection."
+      },
+      "blockPosition": {
+        "lat": 51.299766,
+        "lon": 3.241792,
+        "name": "H10 \u00b7 estimated block",
+        "precision": "estimated-block",
+        "scope": "parking-block-label",
+        "individualParkingVerified": false,
+        "routeTarget": false,
+        "lineExact": false
       }
     },
     "toyota:H11": {
@@ -70775,6 +71747,16 @@
         "precision": "area-approach-only",
         "individualParkingVerified": false,
         "basis": "Same road junction as the area approach. No individual bay projection."
+      },
+      "blockPosition": {
+        "lat": 51.299176,
+        "lon": 3.242279,
+        "name": "H11 \u00b7 estimated block",
+        "precision": "estimated-block",
+        "scope": "parking-block-label",
+        "individualParkingVerified": false,
+        "routeTarget": false,
+        "lineExact": false
       }
     },
     "toyota:H12": {
@@ -92001,6 +92983,436 @@
         380,
         426
       ],
+      "sourceGlyphs": {
+        "Y02": [
+          [
+            218.5,
+            338.1
+          ]
+        ],
+        "Y04": [
+          [
+            225.8,
+            338.2
+          ]
+        ],
+        "Y06": [
+          [
+            233.0,
+            338.2
+          ]
+        ],
+        "Y08": [
+          [
+            240.4,
+            338.2
+          ]
+        ],
+        "Y10": [
+          [
+            250.6,
+            338.2
+          ]
+        ],
+        "Y12": [
+          [
+            258.0,
+            338.2
+          ]
+        ],
+        "Y14": [
+          [
+            265.1,
+            338.3
+          ]
+        ],
+        "Y16": [
+          [
+            272.5,
+            338.2
+          ]
+        ],
+        "Y18": [
+          [
+            282.9,
+            338.3
+          ]
+        ],
+        "Y20": [
+          [
+            290.3,
+            338.3
+          ]
+        ],
+        "Y22": [
+          [
+            297.4,
+            338.3
+          ]
+        ],
+        "Y24": [
+          [
+            304.8,
+            338.3
+          ]
+        ],
+        "Y26": [
+          [
+            315.0,
+            338.3
+          ]
+        ],
+        "Y28": [
+          [
+            322.4,
+            338.4
+          ]
+        ],
+        "Y30": [
+          [
+            329.5,
+            338.4
+          ]
+        ],
+        "Y32": [
+          [
+            336.7,
+            338.4
+          ]
+        ],
+        "Y34": [
+          [
+            347.0,
+            338.5
+          ]
+        ],
+        "Y35": [
+          [
+            354.4,
+            338.5
+          ]
+        ],
+        "Y36": [
+          [
+            361.6,
+            338.5
+          ]
+        ],
+        "Y37": [
+          [
+            368.8,
+            338.5
+          ]
+        ],
+        "Y38": [
+          [
+            376.1,
+            338.5
+          ]
+        ]
+      },
+      "rowEvidence": {
+        "service": "https://geo.api.vlaanderen.be/OMW/wms",
+        "version": "1.1.1",
+        "request": "GetMap",
+        "srs": "EPSG:4326",
+        "bboxLonLat": [
+          3.2402,
+          51.30135,
+          3.2449,
+          51.30375
+        ],
+        "width": 2030,
+        "height": 1660,
+        "layersCompared": [
+          "OMWRGB23VL",
+          "OMWRGB25VL",
+          "OMWRGB26VL"
+        ],
+        "styles": "",
+        "format": "image/png",
+        "reviewed": "2026-12-14",
+        "flightDates": [
+          "2023-02-08",
+          "2025-02-23",
+          "2026-03-05"
+        ],
+        "flightQuery": {
+          "version": "1.3.0",
+          "request": "GetFeatureInfo",
+          "crs": "EPSG:4326",
+          "bboxLatLon": [
+            51.30135,
+            3.2402,
+            51.30375,
+            3.2449
+          ],
+          "queryLayers": [
+            "OMWRGB23VL_vdc",
+            "OMWRGB25VL_vdc",
+            "OMWRGB26VL_vdc"
+          ],
+          "samplesIJ": [
+            [
+              352,
+              1204
+            ],
+            [
+              949,
+              899
+            ],
+            [
+              1690,
+              495
+            ]
+          ],
+          "infoFormat": "application/geo+json",
+          "property": "OpnDatum",
+          "valuesAtAllSamples": [
+            "8/2/2023",
+            "23/2/2025",
+            "5/3/2026"
+          ]
+        },
+        "pixelUnits": "WMS image pixels from the top left, x right and y down",
+        "stripAxes": [
+          {
+            "code": "Y02",
+            "north": [
+              191,
+              886
+            ],
+            "south": [
+              514,
+              1522
+            ]
+          },
+          {
+            "code": "Y04",
+            "north": [
+              249,
+              856
+            ],
+            "south": [
+              571,
+              1492
+            ]
+          },
+          {
+            "code": "Y06",
+            "north": [
+              316,
+              823
+            ],
+            "south": [
+              638,
+              1458
+            ]
+          },
+          {
+            "code": "Y08",
+            "north": [
+              384,
+              788
+            ],
+            "south": [
+              705,
+              1423
+            ]
+          },
+          {
+            "code": "Y10",
+            "north": [
+              451,
+              754
+            ],
+            "south": [
+              772,
+              1389
+            ]
+          },
+          {
+            "code": "Y12",
+            "north": [
+              518,
+              720
+            ],
+            "south": [
+              840,
+              1355
+            ]
+          },
+          {
+            "code": "Y14",
+            "north": [
+              586,
+              685
+            ],
+            "south": [
+              908,
+              1321
+            ]
+          },
+          {
+            "code": "Y16",
+            "north": [
+              653,
+              651
+            ],
+            "south": [
+              975,
+              1286
+            ]
+          },
+          {
+            "code": "Y18",
+            "north": [
+              721,
+              616
+            ],
+            "south": [
+              1043,
+              1251
+            ]
+          },
+          {
+            "code": "Y20",
+            "north": [
+              788,
+              581
+            ],
+            "south": [
+              1110,
+              1217
+            ]
+          },
+          {
+            "code": "Y22",
+            "north": [
+              855,
+              547
+            ],
+            "south": [
+              1177,
+              1182
+            ]
+          },
+          {
+            "code": "Y24",
+            "north": [
+              923,
+              512
+            ],
+            "south": [
+              1245,
+              1147
+            ]
+          },
+          {
+            "code": "Y26",
+            "north": [
+              991,
+              477
+            ],
+            "south": [
+              1312,
+              1113
+            ]
+          },
+          {
+            "code": "Y28",
+            "north": [
+              1048,
+              423
+            ],
+            "south": [
+              1380,
+              1079
+            ]
+          },
+          {
+            "code": "Y30",
+            "north": [
+              1105,
+              368
+            ],
+            "south": [
+              1448,
+              1044
+            ]
+          },
+          {
+            "code": "Y32",
+            "north": [
+              1173,
+              333
+            ],
+            "south": [
+              1516,
+              1009
+            ]
+          },
+          {
+            "code": "Y34",
+            "north": [
+              1241,
+              298
+            ],
+            "south": [
+              1583,
+              974
+            ]
+          },
+          {
+            "code": "Y35",
+            "north": [
+              1309,
+              265
+            ],
+            "south": [
+              1651,
+              940
+            ]
+          },
+          {
+            "code": "Y36",
+            "north": [
+              1375,
+              230
+            ],
+            "south": [
+              1718,
+              905
+            ]
+          },
+          {
+            "code": "Y37",
+            "north": [
+              1443,
+              195
+            ],
+            "south": [
+              1786,
+              872
+            ]
+          },
+          {
+            "code": "Y38",
+            "north": [
+              1519,
+              157
+            ],
+            "south": [
+              1861,
+              832
+            ]
+          }
+        ],
+        "basis": "All 21 printed columns run from the B/C side toward F/G in a single field between the truck apron and D/E. The narrow western Y02 corresponds to the single-sided strip and the half capacity printed there. The northern lane steps at Y28 where the plan first changes from 32 spaces to 35 then longer rows. The eastern Y38 strip beside F/G was narrowed after 2023 and remains visible in 2025 and 2026.",
+        "method": "Compare parallel paint edges across three orthophotos, using the lane along D/E as a reference for measuring transverse offsets. Locate each strip by the midpoint between its two long sides at the apron and D/E ends. The central label is for display only.",
+        "limitation": "Current row names remain unconfirmed. The historical drawing has a central blue line without a corresponding road in the recent imagery. No internal road, numbered space, stopping permission or current operation is inferred."
+      },
+      "areaAccessNote": "Y rows are estimated from historical numbering. Check the signs at the entrance.",
       "association": "The whole source Y field is north of D09/E09 and west of F/G. The current field retains those surrounding road/rail/landmark relationships; its internal rows have changed. The entrance is on its reviewed southern road boundary.",
       "boundaries": [
         {
@@ -92018,20 +93430,30 @@
           "way": "241869968",
           "nodes": [
             "2494477523",
-            "2494477550",
-            "2494477567",
-            "2494477605"
+            "2494477550"
           ],
           "oneway": false,
-          "role": "western approach-corridor control"
+          "role": "western boundary beside B/C"
+        },
+        {
+          "way": "241869958",
+          "nodes": [
+            "2494477550",
+            "2494477554",
+            "2494477561",
+            "2494477562",
+            "2494477563",
+            "2494477571"
+          ],
+          "oneway": false,
+          "role": "northern lane with the offset beside the truck apron"
         },
         {
           "way": "241869962",
           "nodes": [
             "2494477553",
             "6988020211",
-            "2494477571",
-            "2494477590"
+            "2494477571"
           ],
           "oneway": false,
           "role": "eastern F/G field-lane control"
@@ -95478,6 +96900,74 @@
           "j": 250,
           "infoFormat": "application/geo+json"
         }
+      },
+      "blockEvidence": {
+        "view": {
+          "service": "https://geo.api.vlaanderen.be/ofw/wms",
+          "request": "GetMap",
+          "version": "1.1.1",
+          "layersCompared": [
+            "OFW"
+          ],
+          "srs": "EPSG:4326",
+          "bboxLonLat": [
+            3.2353,
+            51.2996,
+            3.2409,
+            51.3049
+          ],
+          "styles": "",
+          "width": 1260,
+          "height": 1900,
+          "format": "image/png"
+        },
+        "centresIJ": {
+          "H01": [
+            268,
+            355
+          ],
+          "H02": [
+            372,
+            565
+          ],
+          "H03": [
+            473,
+            758
+          ],
+          "H04": [
+            577,
+            950
+          ],
+          "H05": [
+            675,
+            1139
+          ]
+        },
+        "basis": "Five wide quay blocks run from the pier to the point where the access lane bends inland. The fence separates them from A and B/C. Four transverse lanes divide the five blocks.",
+        "pixelUnits": "OFW pixels from top left, i right and j down",
+        "flightDate": "2026-03-05",
+        "reviewed": "2026-12-14",
+        "flightQuery": {
+          "version": "1.3.0",
+          "request": "GetFeatureInfo",
+          "CRS": "EPSG:4326",
+          "bboxLatLon": [
+            51.2996,
+            3.2353,
+            51.3049,
+            3.2409
+          ],
+          "width": 1260,
+          "height": 1900,
+          "layers": "OFW",
+          "queryLayers": "OFW_vdc",
+          "infoFormat": "application/geo+json",
+          "samples": "centresIJ",
+          "property": "OpnDatum",
+          "valueAtAllSamples": "5/3/2026",
+          "featureId": "4"
+        },
+        "limitation": "The historical order identifies the visible blocks. Confirm current signs and access on site."
       }
     },
     {
@@ -95603,6 +97093,66 @@
           "j": 250,
           "infoFormat": "application/geo+json"
         }
+      },
+      "blockEvidence": {
+        "view": {
+          "service": "https://geo.api.vlaanderen.be/ofw/wms",
+          "request": "GetMap",
+          "version": "1.1.1",
+          "layersCompared": [
+            "OFW"
+          ],
+          "srs": "EPSG:4326",
+          "bboxLonLat": [
+            3.2353,
+            51.2996,
+            3.2409,
+            51.3049
+          ],
+          "styles": "",
+          "width": 1260,
+          "height": 1900,
+          "format": "image/png"
+        },
+        "centresIJ": {
+          "H06": [
+            815,
+            1330
+          ],
+          "H07": [
+            926,
+            1566
+          ],
+          "H08": [
+            1006,
+            1748
+          ]
+        },
+        "basis": "Three narrower fields follow the bend. The cross-road beside the C11 turbine separates H06 from H07. Their lengths agree with the historical capacity order of 252, 180 and 216 spaces. The last strip ends beside the railhead.",
+        "pixelUnits": "OFW pixels from top left, i right and j down",
+        "flightDate": "2026-03-05",
+        "reviewed": "2026-12-14",
+        "flightQuery": {
+          "version": "1.3.0",
+          "request": "GetFeatureInfo",
+          "CRS": "EPSG:4326",
+          "bboxLatLon": [
+            51.2996,
+            3.2353,
+            51.3049,
+            3.2409
+          ],
+          "width": 1260,
+          "height": 1900,
+          "layers": "OFW",
+          "queryLayers": "OFW_vdc",
+          "infoFormat": "application/geo+json",
+          "samples": "centresIJ",
+          "property": "OpnDatum",
+          "valueAtAllSamples": "5/3/2026",
+          "featureId": "4"
+        },
+        "limitation": "The historical order identifies the visible blocks. Confirm current signs and access on site."
       }
     },
     {
@@ -95835,6 +97385,62 @@
           "j": 250,
           "infoFormat": "application/geo+json"
         }
+      },
+      "blockEvidence": {
+        "view": {
+          "service": "https://geo.api.vlaanderen.be/ofw/wms",
+          "request": "GetMap",
+          "version": "1.1.1",
+          "layersCompared": [
+            "OFW"
+          ],
+          "srs": "EPSG:4326",
+          "bboxLonLat": [
+            3.239,
+            51.2972,
+            3.245,
+            51.3006
+          ],
+          "styles": "",
+          "width": 1850,
+          "height": 1700,
+          "format": "image/png"
+        },
+        "centresIJ": {
+          "H10": [
+            861,
+            417
+          ],
+          "H11": [
+            1011,
+            712
+          ]
+        },
+        "basis": "The first two equal-width blocks south of the railway retain the 2015 layout between heavy cargo and the I/J fence. The transverse access lane divides the pair. Redevelopment begins below the next lane.",
+        "pixelUnits": "OFW pixels from top left, i right and j down",
+        "flightDate": "2026-03-05",
+        "reviewed": "2026-12-14",
+        "flightQuery": {
+          "version": "1.3.0",
+          "request": "GetFeatureInfo",
+          "CRS": "EPSG:4326",
+          "bboxLatLon": [
+            51.2972,
+            3.239,
+            51.3006,
+            3.245
+          ],
+          "width": 1850,
+          "height": 1700,
+          "layers": "OFW",
+          "queryLayers": "OFW_vdc",
+          "infoFormat": "application/geo+json",
+          "samples": "centresIJ",
+          "property": "OpnDatum",
+          "valueAtAllSamples": "5/3/2026",
+          "featureId": "4"
+        },
+        "limitation": "The historical order identifies the visible blocks. Confirm current signs and access on site."
       }
     },
     {

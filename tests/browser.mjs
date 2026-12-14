@@ -8,13 +8,11 @@ await context.addInitScript(()=>{navigator.geolocation.watchPosition=(ok,fail)=>
 const page=await context.newPage();
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
 const base=(process.env.PORTWAY_BASE_URL || 'http://127.0.0.1:4173').replace(/\/$/,'');
-async function openMaps(p){if(!await p.locator('#map-options-panel').isVisible())await p.locator('#map-options').click();}
-async function openSearchSettings(p){await p.locator('#search-settings').evaluate(el=>el.open=true);}
 try {
   await page.goto(base);
-  await page.locator('.map-card').last().waitFor({state:'attached'});
-  assert.equal(await page.locator('.map-card').count(),6);
-  assert.equal(await page.locator('#street-view').getAttribute('aria-pressed'),'true','landing page opens the GPS map');
+  await page.locator('body[data-ready="true"]').waitFor();
+  assert.equal(await page.locator('#settings-button').isVisible(),true,'search offers one settings panel');
+  assert.equal(await page.locator('.map-workspace.street-mode').isVisible(),true,'landing page opens the GPS map');
   assert.equal(await page.locator('.leaflet-image-layer').count(),0,'landing page does not open a PDF plan');
   assert.ok((await page.locator('#map').boundingBox()).height>=960*.85,'landing map fills the viewport');
   await page.screenshot({path:'test-results/desktop-home.png',fullPage:true});
@@ -23,7 +21,7 @@ try {
   await page.locator('.destination-code').waitFor();
   assert.equal(await page.locator('.destination-code').innerText(),'H61');
   assert.match(await page.locator('.destination-line').innerText(),/Line 15/);
-  assert.equal(await page.locator('#street-view').getAttribute('aria-pressed'),'true','choosing a destination preserves the GPS map');
+  assert.equal(await page.locator('.map-workspace.street-mode').isVisible(),true,'choosing a destination preserves the GPS map');
   assert.match(page.url(),/line=15/);
   await page.locator('#destination').fill('H26 line 26');
   await page.locator('.find-button').click();
@@ -36,64 +34,66 @@ try {
   await page.locator('.destination-code').waitFor();
   assert.equal(await page.locator('.destination-code').innerText(),'H61');
   await page.locator('#clear-destination').click();
-  await openSearchSettings(page);
-  await page.locator('#terminal-filter').selectOption('bastenaken');
   await page.locator('#destination').fill('HC1');await page.locator('.find-button').click();
   assert.equal(await page.locator('.destination-code').innerText(),'HC1');
   assert.match(await page.locator('.destination-meta').innerText(),/Bastenaken/);
   assert.match(await page.locator('#route-button').innerText(),/Start route/);
   await page.locator('#clear-destination').click();
-  await openSearchSettings(page);
-  await page.locator('#terminal-filter').selectOption('all');
   await page.locator('#destination').fill('Bastenaken HC1 line 15');await page.locator('.find-button').click();
   assert.equal(await page.locator('.destination-code').innerText(),'HC1');
   assert.match(await page.locator('.destination-line').innerText(),/Line 15/);
   await page.locator('#clear-destination').click();
   await page.locator('#destination').fill('H999');await page.locator('.find-button').click();
-  assert.match(await page.locator('#result-list').innerText(),/No .*parking|No matches|not found/i);
+  assert.match(await page.locator('#result-list').innerText(),/No exact match.*H999/i);
   await page.locator('#destination').fill('H61 line -1');await page.locator('.find-button').click();
   assert.equal(await page.locator('#search-error').isVisible(),true);
-  for(const id of ['north','nissan','bastenaken','hanze','toyota','south']){
-    await openMaps(page);
-    await page.locator(`[data-map="${id}"]`).click();
-    assert.equal(await page.locator(`[data-map="${id}"]`).getAttribute('aria-pressed'),'true');
+  for(const [id,code] of [['north','BB'],['nissan','VA'],['bastenaken','HC1'],['hanze','H61'],['toyota','A01'],['south','H61']]){
+    await page.goto(base+'/?map='+id+'&parking='+code);
+    await page.locator('.destination-code').waitFor();
+    assert.equal(await page.locator('body').getAttribute('data-map'),id);
+    assert.equal(await page.locator('.destination-code').innerText(),code);
+    await page.locator('#view-plan-button').click();
     await page.waitForFunction(()=>document.querySelector('.leaflet-image-layer')?.complete && document.querySelector('.leaflet-image-layer')?.naturalWidth>0);
+    await page.locator('#layout-return').click();
+    await page.locator('.map-workspace.street-mode').waitFor();
   }
-  await openMaps(page);await page.locator('[data-map="toyota"]').click();
+  await page.locator('#clear-destination').click();
   await page.locator('#destination').fill('A01');await page.locator('.find-button').click();
   assert.equal(await page.locator('.destination-code').innerText(),'A01');
   await page.locator('#clear-destination').click();
-  await openMaps(page);await page.locator('[data-map="south"]').click();
   await page.waitForFunction(()=>document.getElementById('offline-status').textContent==='Maps saved offline');
   await context.setOffline(true);
   await page.goto(base+'/?map=south&parking=H61&line=15');
   await page.locator('.destination-code').waitFor();
-  assert.equal(await page.locator('#street-view').getAttribute('aria-pressed'),'true','offline deep link still opens the GPS map');
+  assert.equal(await page.locator('.map-workspace.street-mode').isVisible(),true,'offline deep link still opens the GPS map');
   await page.locator('#view-plan-button').click();
   await page.waitForFunction(()=>document.querySelector('.leaflet-image-layer')?.naturalWidth>0);
   assert.equal(await page.locator('.destination-code').innerText(),'H61');
   await context.setOffline(false);
-  console.log('PASS desktop: six plans, H61 + line, route coverage, deep links, invalid input, map switching, Toyota lookup, GPS-first landing, explicit source-plan view and offline reload');
+  console.log('PASS desktop: six plans, H61 + line, route coverage, deep links, invalid input, layout return, Toyota lookup, GPS-first landing, explicit source-plan view and offline reload');
 
   const mobile=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1});
   await mobile.addInitScript(()=>{navigator.geolocation.watchPosition=(ok,fail)=>{fail({code:1});return 1;};navigator.geolocation.clearWatch=()=>{};});
   const mp=await mobile.newPage();mp.on('pageerror',e=>errors.push(e.message));
-  await mp.goto(base);await mp.locator('.map-card').last().waitFor({state:'attached'});
-  assert.equal(await mp.locator('#street-view').getAttribute('aria-pressed'),'true');
+  await mp.goto(base);await mp.locator('body[data-ready="true"]').waitFor();
+  assert.equal(await mp.locator('.map-workspace.street-mode').isVisible(),true);
   assert.ok((await mp.locator('#map').boundingBox()).height>=844*.85,'mobile landing map fills the viewport');
   await mp.screenshot({path:'test-results/mobile-home.png',fullPage:true});
   assert.ok(await mp.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'no horizontal overflow');
-  await mp.locator('#destination').fill('H61');await openSearchSettings(mp);
-  await mp.locator('#line').fill('15');await mp.locator('.find-button').click();
+  await mp.locator('#destination').fill('H61');await mp.locator('#settings-button').click();
+  await mp.locator('#line').fill('15');await mp.locator('#close-settings').click();
+  await mp.locator('.find-button').click();
   await mp.locator('.destination-code').waitFor();
   assert.equal(await mp.locator('.destination-code').innerText(),'H61');
+  assert.match(await mp.locator('.destination-line').innerText(),/Line 15/);
   assert.ok((await mp.locator('#map').boundingBox()).height>=300);
   await mp.screenshot({path:'test-results/mobile-h61.png',fullPage:true});
   assert.match(await mp.locator('#route-button').innerText(),/Start route/);
   await mp.locator('#clear-destination').click();
-  await openMaps(mp);await mp.locator('[data-map="toyota"]').scrollIntoViewIfNeeded();await mp.locator('[data-map="toyota"]').click();
-  assert.equal(await mp.locator('#map-title').innerText(),'Toyota');
-  console.log('PASS mobile: search, line field, selected destination, map space, route coverage, library scrolling, no page overflow');
+  await mp.locator('#destination').fill('Toyota A01');await mp.locator('.find-button').click();
+  assert.equal(await mp.locator('.destination-code').innerText(),'A01');
+  assert.match(await mp.locator('.destination-meta').innerText(),/Toyota/);
+  console.log('PASS mobile: search, line field, selected destination, map space, route coverage, global Toyota lookup, no page overflow');
   assert.deepEqual(errors,[]);
   console.log('PASS no uncaught browser errors');
 } finally {await browser.close();}

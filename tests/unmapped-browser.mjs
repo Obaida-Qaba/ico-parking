@@ -27,14 +27,14 @@ try{
  assert.equal(await page.locator('.destination-routing-scope').isVisible(),true);
  assert.match(await page.locator('.destination-routing-scope').innerText(),/Location unverified/);
  await page.locator('#route-button').click();
- await page.waitForFunction(()=>document.getElementById('street-view').getAttribute('aria-pressed')==='true');
+ await page.locator('.map-workspace.street-mode').waitFor();
  assert.equal(await page.locator('dialog[open]').count(),0,'primary action never asks the user to record parking GPS');
  assert.equal(await page.locator('#capture-parking').count(),0);
  assert.equal(await page.locator('.destination-code').innerText(),'A01');
  assert.match(await page.locator('.destination-line').innerText(),/Line 15/);
- assert.equal(await page.locator('#plan-view').getAttribute('aria-pressed'),'false');
+ assert.equal(await page.locator('#view-plan-button').isVisible(),false);
  assert.equal(await page.locator('.leaflet-image-layer').count(),0,'no ICO drawing replaces the geographic map');
- assert.equal(await page.locator('[data-map="toyota"]').getAttribute('aria-pressed'),'true','the selected terminal context remains Toyota');
+ assert.equal(await page.locator('body').getAttribute('data-map'),'toyota','the selected terminal context remains Toyota');
  assert.equal(await page.locator('.destination-marker').count(),0,'no schematic marker is displayed as a live-map location');
  assert.equal(await page.locator('.gps-target').count(),0,'an unknown location has no precise destination marker');
  assert.equal(await page.locator('.gps-dot').count(),1,'the live GPS position remains visible');

@@ -23,9 +23,9 @@ async function freshDevice(position){
   navigator.geolocation.clearWatch=()=>window.__nissanStops++;
  },position);
  const page=await context.newPage();page.on('pageerror',error=>errors.push(error.message));
- await page.goto(base+'/');await page.locator('.map-card').last().waitFor({state:'attached'});
+ await page.goto(base+'/');await page.locator('body[data-ready="true"]').waitFor();
  await page.locator('.gps-dot').waitFor();
- assert.equal(await page.locator('#terminal-filter').inputValue(),'auto','fresh devices use automatic search context');
+ assert.equal(await page.locator('#location-context').getAttribute('data-state'),'ready','live GPS drives the automatic search context');
  return {context,page};
 }
 
@@ -38,8 +38,8 @@ async function tracking(page,label){
 
 async function nissanContext(page,label){
  await page.waitForFunction(()=>document.getElementById('location-context').textContent==='Near Nissan');
- assert.equal(await page.locator('[data-map="nissan"]').getAttribute('aria-pressed'),'true',label+': the Nissan source map is current');
- assert.match(await page.locator('#terminal-filter option[value="auto"]').textContent(),/Nissan/,label+': automatic area names Nissan');
+ assert.equal(await page.locator('body').getAttribute('data-map'),'nissan',label+': the Nissan source map is current');
+ assert.equal(await page.locator('#location-context').getAttribute('data-terminal'),'nissan',label+': GPS places the user at Nissan');
  await page.locator('#destination').fill('V');
  await page.waitForFunction(()=>{
   const first=document.querySelector('.result-row');
@@ -65,16 +65,16 @@ try{
  await west.page.screenshot({path:'test-results/nissan-west-context-mobile.png',fullPage:true});
  await move(west.page,[51.301,3.242]);
  await west.page.waitForFunction(()=>document.getElementById('location-context').textContent==='Near Toyota');
- assert.equal(await west.page.locator('[data-map="toyota"]').getAttribute('aria-pressed'),'true','moving to Toyota updates the current source map');
+ assert.equal(await west.page.locator('body').getAttribute('data-map'),'toyota','moving to Toyota updates the current source map');
  await tracking(west.page,'Nissan to Toyota');
  await move(west.page,[51.3208,3.2044]);
  await nissanContext(west.page,'Returning to the northwestern ICO 4070 position');
  await move(west.page,[51.326,3.213]);
  await west.page.waitForFunction(()=>/Near Noordelijke/.test(document.getElementById('location-context').textContent));
- assert.equal(await west.page.locator('[data-map="north"]').getAttribute('aria-pressed'),'true','moving north updates the source map');
+ assert.equal(await west.page.locator('body').getAttribute('data-map'),'north','moving north updates the source map');
  await move(west.page,[51.317,3.2105]);
  await west.page.waitForFunction(()=>!document.getElementById('location-context').textContent.includes('Nissan'));
- assert.notEqual(await west.page.locator('[data-map="nissan"]').getAttribute('aria-pressed'),'true','the eastern BNFW position does not switch the current map to Nissan');
+ assert.notEqual(await west.page.locator('body').getAttribute('data-map'),'nissan','the eastern BNFW position does not switch the current map to Nissan');
  await tracking(west.page,'Moving among terminal contexts');
  await west.context.close();
 
@@ -85,7 +85,7 @@ try{
 
  const east=await freshDevice([51.317,3.2105]);
  assert.doesNotMatch(await east.page.locator('#location-context').innerText(),/Nissan/,'a fresh eastern BNFW position is not reported as Nissan');
- assert.notEqual(await east.page.locator('[data-map="nissan"]').getAttribute('aria-pressed'),'true','a fresh eastern BNFW position does not select the Nissan map');
+ assert.notEqual(await east.page.locator('body').getAttribute('data-map'),'nissan','a fresh eastern BNFW position does not select the Nissan map');
  await east.page.locator('#destination').fill('V');await east.page.locator('.result-row').first().waitFor();
  const preferred=await east.page.locator('.result-row[data-terminal="nissan"][data-preferred="true"]').count();
  assert.equal(preferred,0,'Nissan remains globally searchable without false local preference in BNFW');

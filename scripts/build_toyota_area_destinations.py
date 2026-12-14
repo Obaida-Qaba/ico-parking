@@ -4,9 +4,9 @@ The old Y bays occupy the field north of D09/E09 and west of F/G. Its reviewed
 southern road boundary provides one shared arrival. R01 repeats along the
 staging band NORTH of the railway; its shared arrival uses that northern road,
 not the parallel one-way road across the tracks. OFW imagery dated 2026-03-05
-confirms the surrounding road/rail/field relationships but changes internal
-parking partitions. Therefore all points and display labels stay at the real
-area entrance, with individualParkingVerified=False. No ordinal interpolation.
+confirms the surrounding road/rail/field relationships. The entrance stays
+the only route target. Separate Y display estimates come from the painted
+strips on the 2023, 2025 and 2026 orthoimages. No stall interpolation.
 
 Z01 is the inner G perimeter. The separate Z03/Z04/Z05 triangular apron is
 outside the curved railway; routing stops at its observed crossing approach,
@@ -24,11 +24,95 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE_URL = 'https://cewez.be/wp-content/uploads/2025/04/Onthaalbrochure-ICO.pdf'
 OFW_URL = 'https://geo.api.vlaanderen.be/ofw/wms'
 OWNER_URL = 'https://webapps.portofantwerpbruges.com/arcgis/rest/services/extern/havenmeesterkaart/MapServer/20'
-Y_CODES = [f'Y{n:02}' for n in list(range(2, 35, 2)) + [35, 36, 37, 38]]
+OMW_URL = 'https://geo.api.vlaanderen.be/OMW/wms'
+
+# Each value is one printed glyph (PDF points) and the two independently
+# identifiable ends of a parking strip (orthophoto pixels, north then south).
+# The PDF supports code order and field landmarks only. Do not fit its x/y
+# coordinates to the ground or divide the field into equally spaced rows.
+Y_STRIPS = {
+    'Y02': ([218.5, 338.1], [191, 886], [514, 1522]),
+    'Y04': ([225.8, 338.2], [249, 856], [571, 1492]),
+    'Y06': ([233.0, 338.2], [316, 823], [638, 1458]),
+    'Y08': ([240.4, 338.2], [384, 788], [705, 1423]),
+    'Y10': ([250.6, 338.2], [451, 754], [772, 1389]),
+    'Y12': ([258.0, 338.2], [518, 720], [840, 1355]),
+    'Y14': ([265.1, 338.3], [586, 685], [908, 1321]),
+    'Y16': ([272.5, 338.2], [653, 651], [975, 1286]),
+    'Y18': ([282.9, 338.3], [721, 616], [1043, 1251]),
+    'Y20': ([290.3, 338.3], [788, 581], [1110, 1217]),
+    'Y22': ([297.4, 338.3], [855, 547], [1177, 1182]),
+    'Y24': ([304.8, 338.3], [923, 512], [1245, 1147]),
+    'Y26': ([315.0, 338.3], [991, 477], [1312, 1113]),
+    'Y28': ([322.4, 338.4], [1048, 423], [1380, 1079]),
+    'Y30': ([329.5, 338.4], [1105, 368], [1448, 1044]),
+    'Y32': ([336.7, 338.4], [1173, 333], [1516, 1009]),
+    'Y34': ([347.0, 338.5], [1241, 298], [1583, 974]),
+    'Y35': ([354.4, 338.5], [1309, 265], [1651, 940]),
+    'Y36': ([361.6, 338.5], [1375, 230], [1718, 905]),
+    'Y37': ([368.8, 338.5], [1443, 195], [1786, 872]),
+    'Y38': ([376.1, 338.5], [1519, 157], [1861, 832]),
+}
+Y_CODES = list(Y_STRIPS)
+Y_VIEW = {
+    'service': OMW_URL, 'version': '1.1.1', 'request': 'GetMap', 'srs': 'EPSG:4326',
+    'bboxLonLat': [3.2402, 51.30135, 3.2449, 51.30375], 'width': 2030, 'height': 1660,
+    'layersCompared': ['OMWRGB23VL', 'OMWRGB25VL', 'OMWRGB26VL'],
+    'styles': '', 'format': 'image/png',
+}
+
+
+def y_lat_lon(pixel):
+    west, south, east, north = Y_VIEW['bboxLonLat']
+    x, y = pixel
+    return [round(north - y * (north - south) / Y_VIEW['height'], 6),
+            round(west + x * (east - west) / Y_VIEW['width'], 6)]
+
+
+def y_row_position(code):
+    _, north, south = Y_STRIPS[code]
+    lat, lon = y_lat_lon([(a+b)/2 for a, b in zip(north, south)])
+    return {
+        'lat': lat, 'lon': lon, 'axisLatLon': [y_lat_lon(north), y_lat_lon(south)],
+        'name': code + ' · estimated row', 'method': 'historical-order-orthophoto-strip-match',
+        'precision': 'estimated-row', 'scope': 'parking-row-label',
+        'routeTarget': False, 'individualParkingVerified': False, 'lineExact': False,
+    }
+
+
+def y_row_evidence():
+    return {
+        **Y_VIEW,
+        'reviewed': '2026-12-14',
+        'flightDates': ['2023-02-08', '2025-02-23', '2026-03-05'],
+        'flightQuery': {
+            'version': '1.3.0', 'request': 'GetFeatureInfo', 'crs': 'EPSG:4326',
+            'bboxLatLon': [51.30135, 3.2402, 51.30375, 3.2449],
+            'queryLayers': ['OMWRGB23VL_vdc', 'OMWRGB25VL_vdc', 'OMWRGB26VL_vdc'],
+            'samplesIJ': [[352, 1204], [949, 899], [1690, 495]],
+            'infoFormat': 'application/geo+json', 'property': 'OpnDatum',
+            'valuesAtAllSamples': ['8/2/2023', '23/2/2025', '5/3/2026'],
+        },
+        'pixelUnits': 'WMS image pixels from the top left, x right and y down',
+        'stripAxes': [{'code': code, 'north': pair[1], 'south': pair[2]} for code, pair in Y_STRIPS.items()],
+        'basis': ('All 21 printed columns run from the B/C side toward F/G in a single field between the '
+                  'truck apron and D/E. The narrow western Y02 corresponds to the single-sided strip and '
+                  'the half capacity printed there. The northern lane steps at Y28 where the plan first '
+                  'changes from 32 spaces to 35 then longer rows. The eastern Y38 strip beside F/G was '
+                  'narrowed after 2023 and remains visible in 2025 and 2026.'),
+        'method': ('Compare parallel paint edges across three orthophotos, using the lane along D/E as a '
+                   'reference for measuring transverse offsets. Locate each strip by the midpoint between '
+                   'its two long sides at the apron and D/E ends. The central label is for display only.'),
+        'limitation': ('Current row names remain unconfirmed. The historical drawing '
+                       'has a central blue line without a corresponding road in the recent imagery. No internal road, '
+                       'numbered space, stopping permission or current operation is inferred.'),
+    }
+
 
 # Hashes bind both the actual road geometry and ordered node identities to the
 # reviewed source/OFW match. A changed road requires a new geographic review.
 ROAD_GUARDS = {
+    '241869958': '192bb2846910300840173af9424d6d6e6b5b318187f31065eceb3888296270e3',
     '241869952': 'bbeb51d85d0c48efeeb93d378e00518902f14f8c3552217fcd3edb7dc419c1a0',
     '746744858': '7cd47acefb4b29c25132e3a19809384d68f9fa96cba4b2b7eb8a74dff2a70025',
     '746744859': '58ef0939cf3b9094cfd2e3d814a16504800b17c23f93762031df7cd6a2db6f9b',
@@ -86,6 +170,10 @@ def build(atlas=None, roads=None):
     ways = guarded_ways(roads)
     toyota = next(m for m in atlas['maps'] if m['id'] == 'toyota')
     parkings = {p['code']: p for p in toyota['parkings']}
+    if toyota.get('source') != SOURCE_URL or toyota.get('page') != 25 or toyota.get('historical') is not True:
+        raise ValueError('Historical Toyota Y source needs review')
+    if sorted(p['code'] for p in toyota['parkings'] if p['code'].startswith('Y')) != Y_CODES:
+        raise ValueError('Toyota Y inventory changed')
     if 'Z02' in parkings:
         raise ValueError('Toyota source needs review: indexed Z02 was a repeated Z01 glyph, not a parking code.')
     groups = [
@@ -94,11 +182,15 @@ def build(atlas=None, roads=None):
             'arrivalNode': '6988020209', 'arrivalWay': '746744858',
             'arrivalSegment': ['2494477538', '6988020209'],
             'sourceBounds': [214.7, 330, 380, 426],
+            'sourceGlyphs': {code: [row[0]] for code, row in Y_STRIPS.items()},
+            'rowEvidence': y_row_evidence(),
+            'areaAccessNote': 'Y rows are estimated from historical numbering. Check the signs at the entrance.',
             'association': 'The whole source Y field is north of D09/E09 and west of F/G. The current field retains those surrounding road/rail/landmark relationships; its internal rows have changed. The entrance is on its reviewed southern road boundary.',
             'boundaries': [
                 dict(chain(ways, '746744858', '2494477523', '2494477553'), role='confirmed southern field boundary and shared arrival'),
-                dict(chain(ways, '241869968', '2494477523', '2494477605'), role='western approach-corridor control'),
-                dict(chain(ways, '241869962', '2494477553', '2494477590'), role='eastern F/G field-lane control'),
+                dict(chain(ways, '241869968', '2494477523', '2494477550'), role='western boundary beside B/C'),
+                dict(chain(ways, '241869958', '2494477550', '2494477571'), role='northern lane with the offset beside the truck apron'),
+                dict(chain(ways, '241869962', '2494477553', '2494477571'), role='eastern F/G field-lane control'),
             ],
             'boundaryLimitation': 'These controls identify the shared field access. The forecourt-side northern partition and individual Y bays are not surveyed; no precise parking polygon or individual bay centre is emitted.',
         },
@@ -190,6 +282,10 @@ def build(atlas=None, roads=None):
                                   'precision': 'area-entry-only', 'individualParkingVerified': False,
                                   'basis': 'Display at the SAME confirmed area arrival, not a guessed location of this numbered parking bay.'},
             }
+            if code in Y_STRIPS:
+                if [parking['x'], parking['y']] != [parking['points'][0]['x'], parking['points'][0]['y']]:
+                    raise ValueError('Toyota Y primary anchor changed: ' + code)
+                out['toyota:' + code]['rowPosition'] = y_row_position(code)
             if branch is None:
                 out['toyota:' + code]['junctionMatch'].pop('adjoiningLane')
             for field in ['areaAccessNote', 'observedAccess']:
@@ -200,8 +296,8 @@ def build(atlas=None, roads=None):
                         'precision': 'area-entry-only', 'individualParkingVerified': False,
                         'arrivalLatLon': point, 'flightEvidence': evidence})
     return {
-        'version': 1, 'reviewed': '2026-11-20', 'source': 'Cewez page25 and independently reviewed official Flanders aerial field/road/rail topology',
-        'sourceUrls': [SOURCE_URL, OFW_URL, OWNER_URL], 'destinations': out, 'regions': regions,
+        'version': 2, 'reviewed': '2026-12-14', 'source': 'Cewez page25 and independently reviewed official Flanders aerial field/road/rail topology',
+        'sourceUrls': [SOURCE_URL, OFW_URL, OWNER_URL, OMW_URL], 'destinations': out, 'regions': regions,
         'roadGuards': {way: {'orderedGeometrySHA256': fingerprint, 'oneway': False, 'private': way != '87379708'} for way, fingerprint in ROAD_GUARDS.items()},
         'ownerEvidence': {'dataset': OWNER_URL, 'queried': '2026-11-19',
                           'arrivalNodes': ['6988020209', '6988020210', '6988020212', '2494477580'], 'company': 'TOYOTA MOTOR EUROPE', 'terminal': '5230',

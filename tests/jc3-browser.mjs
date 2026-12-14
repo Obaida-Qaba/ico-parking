@@ -87,10 +87,11 @@ try{
 
  const searched=await freshDevice();
  await searched.page.goto(base);
- await searched.page.locator('.map-card').last().waitFor({state:'attached'});
+ await searched.page.locator('body[data-ready="true"]').waitFor();
  await searched.page.locator('#destination').fill('JC3');
- await searched.page.locator('#search-settings').evaluate(element=>element.open=true);
+ await searched.page.locator('#settings-button').click();
  await searched.page.locator('#line').fill('15');
+ await searched.page.locator('#close-settings').click();
  await searched.page.locator('.find-button').click();
  await searched.page.locator('.destination-code').waitFor();
  await verifyRoute(searched.page,'Fresh normal JC3 search');

@@ -27,7 +27,7 @@ const page=await context.newPage(),errors=[];
 page.on('pageerror',error=>errors.push(error.message));
 try{
   await page.goto(base);
-  await page.locator('.map-card').last().waitFor({state:'attached'});
+  await page.locator('body[data-ready="true"]').waitFor();
   await page.locator('#destination').fill('B5 line 12');
   await page.locator('.find-button').click();
   await page.locator('.destination-code').waitFor({timeout:5000});
@@ -40,7 +40,7 @@ try{
   assert.equal(await page.locator('.nearby-parking[data-parking="B05"]').count(),0,'the selected B05 approach is not duplicated as a nearby bay marker');
   await page.locator('#route-button').click();
   await page.locator('.road-route').waitFor();
-  assert.equal(await page.locator('#street-view').getAttribute('aria-pressed'),'true');
+  assert.equal(await page.locator('.map-workspace.street-mode').isVisible(),true);
   assert.equal(await page.locator('.leaflet-image-layer').count(),0,'the shared area route stays on the geographic map');
   assert.match(await page.locator('#navigation-destination').innerText(),/B05.*line 12.*area approach/i);
   assert.match(await page.locator('#navigation-detail').innerText(),/individual parking position.*not mapped/i);
@@ -57,7 +57,7 @@ try{
     [[51.326,3.213],'Noordelijke','A01'],
     [[51.29689,3.24508],'Hanze','H01']
   ]){
-    await page.goto(base);await page.locator('.map-card').last().waitFor({state:'attached'});
+    await page.goto(base);await page.locator('body[data-ready="true"]').waitFor();
     await page.evaluate(p=>window.__parkingSearchFix({timestamp:Date.now(),coords:{latitude:p[0],longitude:p[1],accuracy:4,heading:null,speed:0}}),position);
     await page.waitForFunction(name=>document.getElementById('location-context').textContent.includes(name),area);
     await page.locator('#destination').fill(code);
@@ -69,7 +69,7 @@ try{
   await page.waitForFunction(()=>navigator.serviceWorker.controller&&document.getElementById('offline-status').textContent==='Maps saved offline');
   await context.setOffline(true);
   await page.goto(base);
-  await page.locator('.map-card').last().waitFor({state:'attached'});
+  await page.locator('body[data-ready="true"]').waitFor();
   await page.locator('#destination').fill('Toyota B5 line 12');
   await page.locator('.find-button').click();
   await page.locator('.destination-code').waitFor();
@@ -77,7 +77,7 @@ try{
   assert.match(await page.locator('#route-button').innerText(),/Route to area/);
   await page.locator('#route-button').click();
   await page.locator('.road-route').waitFor();
-  assert.equal(await page.locator('#street-view').getAttribute('aria-pressed'),'true');
+  assert.equal(await page.locator('.map-workspace.street-mode').isVisible(),true);
   assert.equal(await page.locator('.leaflet-image-layer').count(),0,'offline area routing keeps the geographic map');
   assert.match(await page.locator('#navigation-destination').innerText(),/B05.*line 12.*area approach/i);
   assert.match(await page.locator('#navigation-detail').innerText(),/individual parking position.*not mapped/i);

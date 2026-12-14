@@ -1,5 +1,5 @@
 import {buildGraph,parkingKey,validPin} from './navigation.mjs';
-import {resolveDestination,isAreaEntry,isAreaApproach,savedKey} from './destinations.mjs';
+import {resolveDestination,displayPoint,isAreaEntry,isAreaApproach,savedKey} from './destinations.mjs';
 import {createCourseTracker,screenHeading} from './heading.mjs';
 import {nextInstruction,nearDestination} from './guidance.mjs';
 import {createParkingLabels} from './parking-labels.mjs';
@@ -8,13 +8,13 @@ import {createRouteClient} from './route-client.mjs';
 import {createPositionMotion} from './position-motion.mjs';
 import {panDrivingMap} from './map-performance.mjs';
 
-export function createGPS({getMap,getSelected,getCatalogue,showStreet,toast,dialog,onPinChanged,onLocation,onLocationState,onUnmapped,overview,escape:esc}) {
+export function createGPS({getMap,getSelected,getCatalogue,showStreet,toast,dialog,onPinChanged,onParking,onLocation,onLocationState,onUnmapped,overview,escape:esc}) {
   let watch=null,fix=null,layer=null,boundMap=null,street=false,following=true,active=null,graph=null,graphPromise=null,route=null,pending=null,lastRouteAt=0;
   const course=createCourseTracker();
   let headingUp=true,adjustingCamera=false;
   let movingCamera=false;
   let cameraReady=false,headingCommand=null;
-  let parkingLabels=null;
+  let parkingLabels=null,estimateOverlay=null;
   let quietErrors=false,signalLost=false,watchGeneration=0;
   let accuracyCircle=null,positionMarker=null,targetMarker=null,routeHalo=null,routeLine=null,arrivalMarker=null;
   let markerMode=null,accuracyState=null,targetCode=null,routeGeometry=null;
@@ -24,6 +24,23 @@ export function createGPS({getMap,getSelected,getCatalogue,showStreet,toast,dial
   try{const value=JSON.parse(localStorage.getItem('portway-gps-pins')||'{}');if(value&&typeof value==='object'&&!Array.isArray(value))pins=Object.fromEntries(Object.entries(value).filter(([,p])=>validPin(p)));}catch{}
   const $=id=>document.getElementById(id);
   function pinFor(hit){return resolveDestination(hit,pins,getCatalogue?.());}
+  // Mark the entry separately when the parking itself can be shown.
+  function showEstimate(pin,point){
+    const estimate=pin?.automatic&&(point===pin.rowPosition||point===pin.blockPosition)?point:null;
+    if(estimateOverlay?.point===estimate)return;
+    if(estimateOverlay){layer.removeLayer(estimateOverlay.group);estimateOverlay=null;}
+    if(!estimate)return;
+    const group=L.layerGroup().addTo(layer);
+    const path=estimate.axisLatLon;
+    if(path?.length===2){
+      const style={interactive:false,lineCap:'round',className:'estimated-strip'};
+      L.polyline(path,{...style,color:'#142d31',opacity:.8,weight:7}).addTo(group);
+      L.polyline(path,{...style,color:'#ebfa64',weight:4,dashArray:'10 5'}).addTo(group);
+    }
+    const entry=L.divIcon({className:'row-entry',html:isAreaEntry(pin)?'<span>Entry</span>':'<span>Access road</span>',iconSize:[0,0]});
+    L.marker([pin.lat,pin.lon],{icon:entry,interactive:false,keyboard:false,zIndexOffset:-500}).addTo(group);
+    estimateOverlay={point:estimate,group};
+  }
   function label(hit){return hit.parking.code+(hit.approachName?' · '+hit.approachName:'')+(hit.line?' · line '+hit.line:'');}
   function navigationLabel(hit){const pin=pinFor(hit);return label(hit)+(isAreaEntry(pin)?' · area entrance':isAreaApproach(pin)?' · area approach':'')+(hit.map.historical?' · older plan':'')+(isAreaApproach(pin)&&pin.routingScope==='terminal-internal'?' · inside Nissan':'');}
   async function loadGraph(){
@@ -106,14 +123,15 @@ export function createGPS({getMap,getSelected,getCatalogue,showStreet,toast,dial
     drawPosition();
     const move=(item,position)=>{const previous=item.getLatLng();if(previous.lat!==position[0]||previous.lng!==position[1])item.setLatLng(position);};
     const hit=active||getSelected(),pin=pinFor(hit);
-    const display=pin?.automatic&&validPin(pin.labelPosition)?pin.labelPosition:pin;
-    parkingLabels?.update({activeKey:hit?parkingKey({...hit,line:null}).replace(/:parking$/,''):null,saved:pins,gpsPosition:fix,destination:display});
+    const display=displayPoint(pin);
+    showEstimate(pin,display);
+    parkingLabels?.update({activeKey:hit?savedKey({...hit,line:null},getCatalogue?.()).replace(/:parking$/,''):null,saved:pins,gpsPosition:fix,destination:display});
     if(display){
       const position=[display.lat,display.lon];
-      const code=hit.parking.code+(isAreaEntry(pin)?' · entry':isAreaApproach(pin)?' · area':pin.scope==='parking-group-approach'?' · area':'');
+      const code=hit.parking.code+(estimateOverlay?'':isAreaEntry(pin)?' · entry':isAreaApproach(pin)?' · area':pin.scope==='parking-group-approach'?' · area':'');
       if(!targetMarker)targetMarker=L.marker(position,{icon:L.divIcon({className:'gps-target',html:`<span>${esc(code)}</span>`,iconSize:[0,0]})}).addTo(layer);
       else{move(targetMarker,position);if(targetCode!==code)targetMarker.getElement().querySelector('span').textContent=code;}
-      targetCode=code;targetMarker.getElement().title=navigationLabel(hit)+(isAreaEntry(pin)?'':display!==pin?' · parking area':pin.automatic?' · mapped parking approach':' · saved GPS point');
+      targetCode=code;targetMarker.getElement().title=navigationLabel(hit)+(estimateOverlay?(pin.blockPosition?' · estimated block':' · estimated row'):isAreaEntry(pin)?'':display!==pin?' · parking area':pin.automatic?' · mapped parking approach':' · saved GPS point');
     }else if(targetMarker){layer.removeLayer(targetMarker);targetMarker=null;targetCode=null;}
     if(active&&route?.available&&usable()){
       if(!routeLine){
@@ -152,7 +170,7 @@ export function createGPS({getMap,getSelected,getCatalogue,showStreet,toast,dial
         $('navigation-instruction').textContent=near?(isAreaApproach(pin)?'You are near the area approach':isAreaEntry(pin)?'You are near the area entrance':pin.automatic?'You are near the parking approach':'You are near your saved destination'):nextInstruction(route.points,{heading:travelHeading});
         const area=pin.scope==='parking-group-approach';
         const targetNote=isAreaApproach(pin)?`Route to the ${pin.areaName||hit.parking.code+' area'} perimeter road. The exact gate and individual parking position are not mapped.${hit.line?' Line '+hit.line+' remains a reference inside the area.':''}`:isAreaEntry(pin)?`Route to the ${pin.areaName||hit.parking.code+' area'} entrance. The individual parking position is not mapped.${hit.line?' Line '+hit.line+' remains a reference inside the area.':''}`:pin.automatic?`Route to ${hit.parking.code} parking ${area?'area ':''}approach.${area?' Shared area access; exact entrance is not mapped.':''}${hit.line?' Line '+hit.line+' remains a reference inside the parking.':''}`:(!pin.exactLine&&hit.line?`Route to ${hit.parking.code} parking; line ${hit.line} is not separately positioned.`:'Route follows mapped roads.');
-        $('navigation-detail').textContent=targetNote+((isAreaEntry(pin)||isAreaApproach(pin))&&pin.areaAccessNote?' '+pin.areaAccessNote:'')+(internal?' Within Nissan only.':'')+(route.endOffset>10?` Road ends ${Math.round(route.endOffset)} m from the point.`:'')+' Follow current terminal signs.';
+        $('navigation-detail').textContent=(pin.rowPosition?'The highlighted row is estimated. ':pin.blockPosition?'The block position is estimated. ':'')+targetNote+((isAreaEntry(pin)||isAreaApproach(pin))&&pin.areaAccessNote?' '+pin.areaAccessNote:'')+(internal?' Within Nissan only.':'')+(route.endOffset>10?` Road ends ${Math.round(route.endOffset)} m from the point.`:'')+' Follow current terminal signs.';
       }
       draw();
       if(firstRoute&&route.available&&street&&following)followView();
@@ -225,7 +243,7 @@ export function createGPS({getMap,getSelected,getCatalogue,showStreet,toast,dial
     if(!hit){toast('Choose a parking first.');return;}
     const pin=pinFor(hit);
     if(!pin){clearRoute();onUnmapped?.(hit);return;}
-    routeClient.cancel();active=hit;route=null;navigationLayout(true);$('map-options-panel').hidden=true;$('map-options').setAttribute('aria-expanded','false');$('navigation-destination').textContent=navigationLabel(hit);$('navigation-instruction').textContent='Waiting for live GPS…';$('navigation-distance').textContent='—';$('navigation-detail').textContent=isAreaApproach(pin)?'Routing to the area perimeter road. The exact gate and individual parking position are not mapped.':isAreaEntry(pin)?'Routing to the area entrance. The individual parking position is not mapped.':pin.automatic&&pin.routingScope==='terminal-internal'?'Routes use reviewed roads inside Nissan. Entrance and some onward connections are unconfirmed.':pin.automatic?'Using the built-in parking approach. The route follows mapped roads.':'Using your saved destination point. The route follows mapped roads.';
+    routeClient.cancel();active=hit;route=null;navigationLayout(true);$('settings-panel').hidden=true;$('settings-button').setAttribute('aria-expanded','false');$('navigation-destination').textContent=navigationLabel(hit);$('navigation-instruction').textContent='Waiting for live GPS…';$('navigation-distance').textContent='—';$('navigation-detail').textContent=isAreaApproach(pin)?'Routing to the area perimeter road. The exact gate and individual parking position are not mapped.':isAreaEntry(pin)?'Routing to the area entrance. The individual parking position is not mapped.':pin.automatic&&pin.routingScope==='terminal-internal'?'Routes use reviewed roads inside Nissan. Entrance and some onward connections are unconfirmed.':pin.automatic?'Using the built-in parking approach. The route follows mapped roads.':'Using your saved destination point. The route follows mapped roads.';
     start();calculate(true);
   }
   function setup(hit){
@@ -234,7 +252,7 @@ export function createGPS({getMap,getSelected,getCatalogue,showStreet,toast,dial
     $('capture-parking').onclick=()=>capture(hit);
     $('pick-parking').onclick=()=>{
       $('info-dialog').close();pending=hit;showStreet();setPanel(true);status(`Tap the real location of ${name} on the GPS map`);$('cancel-pin').hidden=false;
-      $('map-options-panel').hidden=true;$('map-options').setAttribute('aria-expanded','false');
+      $('settings-panel').hidden=true;$('settings-button').setAttribute('aria-expanded','false');
       following=false;getMap().stopHeadingUp?.();
       const centre=usable()?fix:existing,area=overview?.(hit);
       if(centre)getMap().setView([centre.lat,centre.lon],18);
@@ -261,7 +279,10 @@ export function createGPS({getMap,getSelected,getCatalogue,showStreet,toast,dial
     boundMap=m;street=isStreet;layer=isStreet?L.layerGroup().addTo(m):null;
     accuracyCircle=positionMarker=targetMarker=routeHalo=routeLine=arrivalMarker=null;
     markerMode=accuracyState=targetCode=routeGeometry=null;
-    parkingLabels=isStreet?createParkingLabels(m,getCatalogue?.()):null;
+    estimateOverlay=null;
+    parkingLabels=isStreet?createParkingLabels(m,getCatalogue?.(),choice=>{
+      if(!active&&!pending)onParking?.(choice);
+    }):null;
     $('north-up').hidden=!isStreet;
     if(!isStreet)return;
     m.on('dragstart',()=>{following=false;m.stopHeadingUp();updateArrow();$('follow-gps').classList.remove('following');});
@@ -282,17 +303,18 @@ export function createGPS({getMap,getSelected,getCatalogue,showStreet,toast,dial
   function preview(hit){
     const pin=pinFor(hit);
     if(!pin||!street||active||boundMap!==getMap())return;
-    const label=pin.automatic&&validPin(pin.labelPosition)?pin.labelPosition:pin;
+    const label=displayPoint(pin);
     const point=[label.lat,label.lon],m=getMap();
     following=false;m.stopHeadingUp?.();m.setBearing?.(0);
     const size=m.getSize(),card=$('destination-card').getBoundingClientRect();
     const landscape=size.x>size.y&&size.x>=600;
     const bottom=landscape?50:Math.min(size.y*.48,Math.ceil(card.height)+55);
     const left=landscape?Math.min(size.x*.55,card.right+12):16;
-    m.fitBounds([point,[pin.lat,pin.lon]],{maxZoom:17.5,animate:false,
+    const estimated=label===pin.rowPosition||label===pin.blockPosition;
+    m.fitBounds(estimated?[point,point]:[point,[pin.lat,pin.lon]],{maxZoom:label===pin.rowPosition?18.5:17.5,animate:false,
       paddingTopLeft:[left,landscape?78:150],paddingBottomRight:[72,bottom]});
   }
-  function fitRoute(){if(!street||!active||!route?.available)return false;following=false;getMap().stopHeadingUp();getMap().fitBounds(L.latLngBounds(route.points),{paddingTopLeft:[28,85],paddingBottomRight:[75,165],maxZoom:18,animate:false});updateArrow();return true;}
+  function fitRoute(){if(!street||!active||!route?.available)return false;following=false;getMap().stopHeadingUp();const bounds=L.latLngBounds(route.points);if(estimateOverlay)bounds.extend([estimateOverlay.point.lat,estimateOverlay.point.lon]);getMap().fitBounds(bounds,{paddingTopLeft:[28,85],paddingBottomRight:[75,165],maxZoom:18,animate:false});updateArrow();return true;}
   $('gps-toggle').onclick=()=>watch===null?start():stop();
   $('follow-gps').onclick=()=>{following=true;headingUp=true;$('follow-gps').classList.add('following');showStreet();followView();};
   $('north-up').onclick=()=>{headingUp=false;getMap().stopHeadingUp();getMap().setBearing(0);$('north-up').setAttribute('aria-pressed','true');$('north-up').classList.add('active');if(following)followView();updateArrow();};

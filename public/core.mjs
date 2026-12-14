@@ -10,8 +10,8 @@ function numericCodeKey(code) {
 const terminalNames = [
   { id:'bastenaken', pattern:/\bbastenaken(?:\s+terminal)?\b/gi },
   { id:'hanze', pattern:/\bhanze(?:\s+terminal)?\b/gi },
-  { id:'north', pattern:/\b(?:noordelijke?\s+insteek(?:terminal)?|north(?:ern)?(?:\s+inlet)?(?:\s+terminal)?|nit)\b/gi },
-  { id:'south', pattern:/\b(?:zuidelijke?\s+insteek(?:terminal)?|south(?:ern)?(?:\s+inlet)?(?:\s+terminal)?|sit)\b/gi },
+  { id:'north', pattern:/\b(?:noord(?:elijke?\s+insteek(?:terminal|dok)?)?|north(?:ern)?(?:\s+inlet)?|nit)(?:\s+terminal)?\b/gi },
+  { id:'south', pattern:/\b(?:zuid(?:elijke?\s+insteek(?:terminal|dok)?)?|south(?:ern)?(?:\s+inlet)?|sit)(?:\s+terminal)?\b/gi },
   { id:'nissan', pattern:/\bnissan(?:\s+terminal)?\b/gi },
   { id:'toyota', pattern:/\btoyota(?:\s+terminal)?\b/gi }
 ];
@@ -45,30 +45,56 @@ export function parseDestination(input) {
 }
 
 export function searchParkings(maps, input, mapId = 'all', {preferredTerminal=null} = {}) {
+  const filter=terminalFromInput(input) || (['all','auto'].includes(mapId) ? null : mapId);
+  return findParkings(maps,input,{filter,local:filter?null:preferredTerminal});
+}
+
+/** Place names and GPS rank the results without hiding other terminals. */
+export function searchAllParkings(maps, input, {preferredTerminal=null} = {}) {
+  return findParkings(maps,input,{universal:true,named:terminalFromInput(input),local:preferredTerminal});
+}
+
+function inTerminal(map,parking,terminal) {
+  return !!terminal && (map.id===terminal ||
+    (map.id==='south' && (terminal==='bastenaken'||terminal==='hanze') && parking.terminal===terminal));
+}
+
+const codeOrder=new Intl.Collator(undefined,{numeric:true});
+
+function findParkings(maps,input,{filter=null,local,named=null,universal=false}) {
   const parsed = parseDestination(input);
   if (parsed.error || !parsed.parking) return [];
   const found = [];
-  const terminalFilter=terminalFromInput(input) || (['all','auto'].includes(mapId) ? null : mapId);
-  const localTerminal=terminalFilter?null:preferredTerminal;
   const numericQuery=numericCodeKey(parsed.parking);
-  const eligible=(map,parking)=>!terminalFilter||map.id===terminalFilter||
-    (map.id==='south'&&['bastenaken','hanze'].includes(terminalFilter)&&parking.terminal===terminalFilter);
-  const hasLiteralMatch=maps.some(map=>map.parkings.some(parking=>eligible(map,parking)&&normalizeCode(parking.code)===parsed.parking));
+  // An explicitly named place may have a differently padded code (Toyota
+  // A01 vs North A1). Keep the literal elsewhere and its local equivalent.
+  const hasLiteralIn=terminal=>maps.some(map=>map.parkings.some(parking=>
+    (!terminal||inTerminal(map,parking,terminal))&&normalizeCode(parking.code)===parsed.parking));
+  const hasLiteral=!!numericQuery&&hasLiteralIn(filter);
+  const allowNamedAlias=!!named&&hasLiteral&&!hasLiteralIn(named);
   for (const map of maps) {
     for (const parking of map.parkings) {
-      const currentRegionalMatch=map.id==='south' && ['bastenaken','hanze'].includes(terminalFilter) && parking.terminal===terminalFilter;
-      if(!eligible(map,parking)) continue;
+      if(filter&&!inTerminal(map,parking,filter)) continue;
       const code = normalizeCode(parking.code);
       const literal=code===parsed.parking;
-      const numericMatch=!hasLiteralMatch&&!!numericQuery&&numericCodeKey(code)===numericQuery;
+      const typedTerminal=inTerminal(map,parking,named);
+      const numericMatch=!!numericQuery&&(!hasLiteral||(allowNamedAlias&&typedTerminal))&&numericCodeKey(code)===numericQuery;
       if (!code.startsWith(parsed.parking)&&!numericMatch) continue;
-      const localRegionalMatch=map.id==='south' && ['bastenaken','hanze'].includes(localTerminal) && parking.terminal===localTerminal;
-      const preferred=!!localTerminal&&(map.id===localTerminal||localRegionalMatch);
-      found.push({ map, parking, line: parsed.line, matchedTerminal:currentRegionalMatch?terminalFilter:localRegionalMatch?localTerminal:map.id,preferred,exactMatch:literal||numericMatch,
+      const preferred=inTerminal(map,parking,local);
+      const matchedTerminal=filter || (typedTerminal ? named : preferred ? local : map.id);
+      found.push({ map, parking, line: parsed.line, matchedTerminal, preferred, exactMatch:literal||numericMatch,
+        ...(universal?{typedTerminal}:{}),
         rank: (literal ? 0 : numericMatch ? 2 : 10) + (map.historical ? 1 : 0) });
     }
   }
-  return found.sort((a,b)=>Number(b.preferred)-Number(a.preferred) || a.rank-b.rank || a.parking.code.localeCompare(b.parking.code,undefined,{numeric:true}) || a.map.name.localeCompare(b.map.name));
+  // Single letters can name a whole series at one terminal and a standalone
+  // parking at another. While browsing, put the chosen or nearby series first.
+  const browsing=universal&&/^[A-Z]$/.test(parsed.parking);
+  return found.sort((a,b)=>
+    (browsing&&(Number(b.typedTerminal)-Number(a.typedTerminal)||Number(b.preferred)-Number(a.preferred)))||
+    (universal&&(Number(b.exactMatch)-Number(a.exactMatch)||Number(b.typedTerminal)-Number(a.typedTerminal)))||
+    Number(b.preferred)-Number(a.preferred) || a.rank-b.rank ||
+    codeOrder.compare(a.parking.code,b.parking.code) || (a.map.name??a.map.id).localeCompare(b.map.name??b.map.id));
 }
 
 export function routeStatus(parking, line) {

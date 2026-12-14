@@ -8,8 +8,9 @@
 
 - With location permission, the map follows the device and prioritises nearby terminals. Search, destination previews and the local road map also work without GPS. Navigation waits for an accurate position and pauses on signal loss.
 - The production map uses Google satellite imagery. The labels and routes come from a separate catalogue and road network. Imagery may predate the current layout. Offline, the app uses local roads and code layouts once the initial download succeeds.
-- Search accepts omitted leading zeroes, optional line numbers and terminal names. Different locations with the same code require a choice. Shared approaches and older layouts are identified on the card. Line numbers remain references unless the user saves a specific line on their device.
-- **Layout** opens a schematic code index. The return button restores the GPS map. The original source documents are linked under **Maps**. Source images and operator logos are excluded from the installed app.
+- One search covers all terminals. The terminal appears beneath the parking code, for example **Hanze** beneath **H61**. GPS and typed terminal names help order the results. Different locations with the same code require a choice when no terminal was specified. Search accepts omitted or extra leading zeroes and optional line numbers.
+- Tap individual map labels to choose a parking while parked. Zoom in for more labels. For codes sharing an entrance, swipe the strip of parking buttons on the destination card to choose another code. Shared approaches and older layouts are identified on the card. Line numbers remain references unless the user saves a specific line on their device.
+- **Layout** opens a schematic code index. The return button restores the GPS map. The sliders next to Search open **Settings**. Original source documents are linked in **About QuayPin**. Source images and operator logos are excluded from the installed app.
 - A saved point overrides the built-in approach on that device. Destination links share the map, code, optional area choice and line. Other devices use their own points or the built-in route.
 
 ## Coverage in this release
@@ -29,6 +30,12 @@ Counts are per layout. Codes can recur across layouts. Four additional area choi
 - The 14 Nissan references have 16 choices. All 256 internal origin and destination combinations were checked. The public gate connection remains unverified, so trips from the outside test origin fail for all 16. The other 706 routable references passed their tested local and inter-terminal trips.
 - The five remaining historical truck references are TP4, TP5, TP8, TP9 and TP10 on the older Bastenaken layout. TP5 appears at two places. Dispatch must confirm current assignments and permitted approaches. They remain searchable with a map overview and no invented route.
 - 123 references use a shared area entrance and 222 use a shared perimeter approach. Other approaches can also serve more than one code. Historical references require current confirmation. The software checks establish road connectivity. No individual parking or line has been surveyed by this project.
+
+### Toyota rows and blocks
+
+Type `Y` for the list or `Y038` for Y38. The [older Toyota drawing, page 25](https://cewez.be/wp-content/uploads/2025/04/Onthaalbrochure-ICO.pdf#page=25) shows Y02 through Y34 in even numbers, then Y35, Y36, Y37 and Y38. It has no Y01. The estimated labels match the printed order to 21 painted strips visible in [Digitaal Vlaanderen aerial imagery](https://www.vlaanderen.be/datavindplaats/catalogus/orthofotomozaiek-middenschalig-winteropnamen). The dashed highlight identifies the selected strip. Current numbering needs an on-site check. The blue route ends at the shared entrance. A personal GPS pin overrides the estimate.
+
+The quay and yard landmarks also support separate historical estimates for H01–H08 and H10–H11. Current photos do not establish the original partitions for every other group. Where only a common entrance or perimeter road is supported, the codes have separate choices and a shared road position.
 
 ## Local development
 

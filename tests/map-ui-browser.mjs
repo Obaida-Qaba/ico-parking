@@ -84,20 +84,21 @@ async function startNavigation(page){
   assert.equal(await page.locator('.topbar').isVisible(),false,'branding is hidden while navigating');
   assert.equal(await page.locator('#destination').isVisible(),true,'search remains reachable while navigating');
   assert.equal(await page.locator('#destination-card').isVisible(),false,'destination preview is hidden while navigating');
-  assert.equal(await page.locator('#map-options-panel').isVisible(),false,'map options are initially closed');
+  assert.equal(await page.locator('#settings-panel').isVisible(),false,'settings are initially closed');
   assert.equal(await page.locator('#navigation-detail').isVisible(),false,'long route explanation is not on the driving map');
-  assert.ok(await page.locator('#map-options-panel').evaluate(el=>el.contains(document.getElementById('navigation-detail'))),'route details live inside map options');
+  assert.ok(await page.locator('#settings-panel').evaluate(el=>el.contains(document.getElementById('navigation-detail'))),'route details live inside settings');
   await assertMapViewport(page,'Navigation');
 }
 
 async function testOptions(page){
-  await page.locator('#map-options').click();
-  await page.locator('#map-options-panel').waitFor({state:'visible'});
-  assert.equal(await page.locator('#plan-view').isVisible(),true,'plan switch remains reachable in options');
-  assert.equal(await page.locator('#street-view').isVisible(),true,'street switch remains reachable in options');
-  assert.equal(await page.locator('#map-library').isVisible(),true,'terminal library remains reachable in options');
-  await page.locator('#map-options').click();
-  await page.locator('#map-options-panel').waitFor({state:'hidden'});
+  await page.locator('#settings-button').click();
+  await page.locator('#settings-panel').waitFor({state:'visible'});
+  assert.equal(await page.locator('#settings-button').getAttribute('aria-expanded'),'true');
+  for(const selector of ['#line','#navigation-detail','#gps-toggle','#save-gps-button']){
+    assert.ok(await page.locator('#settings-panel '+selector).isVisible(),selector+' remains reachable in settings');
+  }
+  await page.locator('#close-settings').click();
+  await page.locator('#settings-panel').waitFor({state:'hidden'});
 }
 
 try{
@@ -143,11 +144,11 @@ try{
   const native=await dp.evaluate(()=>!!document.fullscreenElement);
   await assertMapViewport(dp,'Desktop fullscreen');
   await testOptions(dp);
-  await dp.locator('#map-options').click();await dp.locator('#source').click();
+  await dp.locator('#settings-button').click();await dp.locator('#about').click();
   await dp.locator('dialog[open]').waitFor();
-  assert.equal(await dp.locator('#info-dialog').isVisible(),true,'source dialog remains visible in document fullscreen');
+  assert.equal(await dp.locator('#info-dialog').isVisible(),true,'about dialog remains visible in document fullscreen');
   await dp.locator('#close-dialog').click();
-  await dp.locator('#map-options').click();
+  assert.equal(await dp.locator('#settings-panel').isVisible(),false,'the dialog click outside settings closes the panel');
   await dp.locator('#map-fullscreen').click();
   await dp.waitForFunction(()=>!document.body.classList.contains('map-fullscreen')&&!document.fullscreenElement);
   assert.deepEqual(await snapshot(dp),desktopOriginal,'desktop fullscreen enter/exit preserves GPS and route');

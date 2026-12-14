@@ -27,11 +27,11 @@ try{
   await page.evaluate(()=>window.fix());await route.waitFor();
  }
  await page.locator('#stop-navigation').click();
- await page.locator('#map-options').click();
+ await page.locator('#settings-button').click();
  await page.locator('#save-gps-button').click();
  await page.locator('#capture-parking').click();
  await page.locator('#close-dialog').click();
- if(await page.locator('#close-map-options').isVisible())await page.locator('#close-map-options').click();
+ if(await page.locator('#close-settings').isVisible())await page.locator('#close-settings').click();
  await page.locator('#destination').fill('HC1');await page.locator('.find-button').click();
  assert.equal(await page.locator('.destination-code').innerText(),'HC1');
  await page.evaluate(()=>window.pendingCapture({timestamp:Date.now(),coords:{latitude:51.302,longitude:3.226,accuracy:3}}));

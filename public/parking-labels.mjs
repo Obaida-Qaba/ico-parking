@@ -1,154 +1,191 @@
 import {validPin} from './navigation.mjs';
+import {displayPoint,savedKey} from './destinations.mjs';
 
-const region=id=>['bastenaken','hanze'].includes(id)?'south':id;
 const overlaps=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
 const rectangle=(p,w,h)=>({left:p.x-w/2,right:p.x+w/2,top:p.y-h/2,bottom:p.y+h/2});
 const svg=(name,attributes)=>{const element=document.createElementNS('http://www.w3.org/2000/svg',name);for(const [key,value] of Object.entries(attributes))element.setAttribute(key,value);return element;};
 
-/** Geographic labels stay at their real points; crowded labels have explicit groups. */
-export function createParkingLabels(map,catalogue){
-  const layer=L.layerGroup().addTo(map),base=new Map(),markers=new Map(),clusters=new Map();
+function catalogueLabels(catalogue){
+  const labels=new Map();
   for(const [key,pin] of Object.entries({...catalogue?.destinations,...catalogue?.labels})){
-    const parts=key.split(':');if(parts.length!==2)continue;
-    const code=parts[1].split('@')[0],prefix=`${region(parts[0])}:${code}`;
-    // The common live map favours the current plan. A historical namesake
-    // remains available from its own layout, never over the current marker.
-    if(region(parts[0])!==parts[0]&&catalogue?.destinations?.[prefix])continue;
+    const [mapId,part,extra]=key.split(':');if(!part||extra)continue;
+    const [code,suffix]=part.split('@');
+    // Keep distinct historical sites, e.g. BDR, while drawing just one
+    // current label for a shared reference at the same entrance.
+    const current=catalogue?.destinations?.['south:'+code];
+    if(['bastenaken','hanze'].includes(mapId)&&current&&current.lat===pin?.lat&&current.lon===pin?.lon)continue;
+    const add=(point,approach,name)=>{
+      if(!validPin(point))return;
+      const display=displayPoint(point),row=display===point.rowPosition,block=display===point.blockPosition;
+      const id=savedKey({map:{id:mapId},parking:{code},approach},catalogue).replace(/:parking$/,'');
+      labels.set(id,{mapId,code,approach,name,lat:display.lat,lon:display.lon,row,block});
+    };
     if(pin?.chooseApproach){
-      for(const approach of pin.approaches||[]){
-        if(!approach.id||!validPin(approach))continue;
-        const display=validPin(approach.labelPosition)?approach.labelPosition:approach;
-        base.set(`${prefix}@${approach.id}`,{lat:display.lat,lon:display.lon,code,name:code+' · '+(approach.name||approach.id)});
-      }
-      continue;
-    }
-    if(!validPin(pin))continue;
-    const display=validPin(pin.labelPosition)?pin.labelPosition:pin;
-    base.set(`${region(parts[0])}:${parts[1]}`,{lat:display.lat,lon:display.lon,code,name:pin.name||code});
+      for(const option of pin.approaches||[])if(option.id)add(option,option.id,code+' · '+(option.name||option.id));
+    }else add(pin,suffix||null,pin?.name||code);
   }
+  return labels;
+}
+
+function makeMarker(item,onSelect){
+  const root=document.createElement('div');
+  const leader=svg('svg',{class:'parking-leader',width:'1',height:'1','aria-hidden':'true'});
+  leader.style.cssText='position:absolute;overflow:visible;pointer-events:none';
+  const line=svg('path',{fill:'none',stroke:'#214d49','stroke-width':'1.5'});
+  leader.append(line,svg('circle',{r:'2.5',fill:'#214d49',stroke:'#fff','stroke-width':'1'}));
+  const button=document.createElement('button');button.type='button';button.className='parking-code-button';
+  button.style.cssText='position:absolute;inset:0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:3px;padding:0;min-height:0;border:1px solid #aebfb9;border-radius:6px;color:#153f39;background:#fffffff5;box-shadow:0 1px 5px #112c3940;white-space:nowrap;pointer-events:auto;cursor:pointer;font:700 11px/1 system-ui';
+  root.append(leader,button);
+  // Let pointer and touch starts reach Leaflet so a pan can begin on a
+  // label. Consume the final click only, and never select after a drag.
+  let start=null;
+  button.onpointerdown=event=>{start=[event.clientX,event.clientY];};
+  button.onclick=event=>{
+    event.stopPropagation();
+    if(event.detail&&start&&Math.hypot(event.clientX-start[0],event.clientY-start[1])>6)return;
+    const {mapId,code,approach}=item.pin;
+    onSelect({mapId,code,approach});
+  };
+  item.marker=L.marker([item.pin.lat,item.pin.lon],{interactive:false,keyboard:false,zIndexOffset:-1000,
+    icon:L.divIcon({className:'nearby-parking',html:root,iconSize:[1,1],iconAnchor:[0,0]})});
+  Object.assign(item,{button,leader,line});
+}
+
+function render(item,layer,onSelect){
+  if(!item.marker)makeMarker(item,onSelect);
+  if(!layer.hasLayer(item.marker))item.marker.addTo(layer);
+  const {pin,button,leader,line,dx,dy,width,height}=item,element=item.marker.getElement();
+  if(item.element!==element||item.rendered!==pin){
+    const detail=pin.shared?'shared entrance':pin.row?'estimated row':pin.block?'estimated block':pin.personal?'saved position':'';
+    const title=pin.name+' · parking';
+    Object.assign(element.dataset,{parking:pin.code,parkingName:pin.name,mapId:pin.mapId});
+    element.title=title;element.style.pointerEvents='none';
+    button.title=title+(detail?' · '+detail:'');
+    button.setAttribute('aria-label','Show '+button.title);
+    button.textContent=pin.code;
+    button.style.borderStyle=pin.row||pin.block?'dashed':'solid';
+    if(pin.shared){
+      const link=svg('svg',{width:10,height:12,viewBox:'0 0 12 14','aria-hidden':'true'});
+      link.append(svg('path',{d:'M6 13V6M2 4v2h8V4M2 1v1M10 1v1',stroke:'#287268','stroke-width':2,'stroke-linecap':'round',fill:'none'}));
+      button.prepend(link);
+    }
+    item.element=element;item.rendered=pin;item.geometry='';
+  }
+  const geometry=[dx,dy,width,height].join();
+  if(item.geometry===geometry)return;
+  item.geometry=geometry;
+  // Only the icon's pixel margins move. Its geographic position is immutable.
+  Object.assign(element.style,{width:width+'px',height:height+'px',marginLeft:(dx-width/2)+'px',marginTop:(dy-height/2)+'px'});
+  button.style.fontSize=height>=26?'12px':'11px';
+  leader.style.display=dx||dy?'':'none';
+  if(dx||dy){
+    leader.style.left=(width/2-dx)+'px';leader.style.top=(height/2-dy)+'px';
+    // Clip the line where its ray first enters the rectangular badge.
+    const toEdge=1-1/Math.max(2*Math.abs(dx)/width,2*Math.abs(dy)/height);
+    line.setAttribute('d',`M0 0L${dx*toEdge} ${dy*toEdge}`);
+  }
+}
+
+/** Draw individual selectable codes, keeping the driver and route target clear. */
+export function createParkingLabels(map,catalogue,onSelect=()=>{}){
+  const layer=L.layerGroup().addTo(map),base=catalogueLabels(catalogue),markers=new Map(),attached=new Set();
   const emptySaved={};
-  let savedReference,activeKey=null,position=null,target=null,revision=0,signature='',frame=null,timer=null,lastLayout=0,disposed=false,popup=null;
-  const hidden=(element,value)=>{if(element.hidden!==value)element.hidden=value;};
+  let savedReference,activeKey=null,position=null,target=null,revision=0,signature='',frame=null,timer=null,lastLayout=0,disposed=false;
+
   function sync(saved){
     if(saved===savedReference)return;
-    savedReference=saved;const points=new Map(base);
+    savedReference=saved;
+    const points=new Map(base),counts=new Map();
     for(const [key,pin] of Object.entries(saved)){
       const parts=key.split(':');if(parts.length!==3||parts[2]!=='parking'||!validPin(pin))continue;
-      const labelKey=`${region(parts[0])}:${parts[1]}`,code=parts[1].split('@')[0];
-      if(parts[0]!==region(parts[0])&&base.has(labelKey))continue;
-      points.set(labelKey,{lat:pin.lat,lon:pin.lon,code,name:base.get(labelKey)?.name||pin.name||code});
+      const id=parts[0]+':'+parts[1],known=base.get(id),[code,approach=null]=parts[1].split('@');
+      points.set(id,{mapId:known?.mapId||parts[0],code,approach,lat:pin.lat,lon:pin.lon,
+        name:known?.name||pin.name||code,personal:true});
     }
-    for(const [key,item] of markers)if(!points.has(key)){layer.removeLayer(item.marker);markers.delete(key);}
-    for(const [key,pin] of points){
-      let item=markers.get(key);
-      if(!item){
-        const text=document.createElement('span');text.textContent=pin.code;
-        const marker=L.marker([pin.lat,pin.lon],{interactive:false,keyboard:false,zIndexOffset:-1000,title:(pin.name||pin.code)+' · parking',icon:L.divIcon({className:'nearby-parking',html:text,iconSize:[30,18],iconAnchor:[15,9]})});
-        item={key,code:pin.code,name:pin.name,marker};markers.set(key,item);
-      }else{
-        if(!item.marker.getLatLng().equals([pin.lat,pin.lon]))item.marker.setLatLng([pin.lat,pin.lon]);
-        item.name=pin.name;
-      }
+    const location=p=>p.lat.toFixed(7)+','+p.lon.toFixed(7);
+    for(const pin of points.values())counts.set(location(pin),(counts.get(location(pin))||0)+1);
+    for(const [key,item] of markers)if(!points.has(key)){
+      if(attached.delete(item))layer.removeLayer(item.marker);
+      markers.delete(key);
+    }
+    for(const [key,point] of points){
+      const item=markers.get(key)||{key};
+      const shared=!point.personal&&!point.row&&counts.get(location(point))>1;
+      item.pin={...point,shared};
+      item.anchor=L.latLng(point.lat,point.lon);
+      if(item.marker&&!item.marker.getLatLng().equals(item.anchor))item.marker.setLatLng(item.anchor);
+      markers.set(key,item);
     }
     revision++;
   }
-  function showGroup(group){
-    popup?.remove();
-    map.fire('dragstart');map.stopHeadingUp?.();
-    const size=map.getSize(),origin=map.getContainer().getBoundingClientRect(),safe={left:8,right:size.x-8,top:8,bottom:size.y-8};
-    for(const selector of ['#search-form','.map-top','.map-controls','#navigation-panel','#destination-card']){
-      const box=document.querySelector(selector)?.getBoundingClientRect();if(!box?.width||!box.height)continue;
-      if(selector==='.map-controls')safe.right=Math.min(safe.right,box.left-origin.left-8);
-      else if(selector==='#search-form'||selector==='.map-top')safe.top=Math.max(safe.top,box.bottom-origin.top+8);
-      else safe.bottom=Math.min(safe.bottom,box.top-origin.top-8);
-    }
-    const content=document.createElement('div');content.style.cssText=`min-width:150px;max-height:${Math.max(44,Math.min(230,safe.bottom-safe.top-44))}px;overflow:auto`;
-    const heading=document.createElement('strong');heading.textContent=group.members.length===1?'Parking nearby':`${group.members.length} parkings nearby`;content.append(heading);
-    for(const member of group.members){
-      const name=member.name||member.code;
-      const button=document.createElement('button');button.type='button';button.className='parking-group-item';button.textContent=name;
-      button.setAttribute('aria-label','Show '+name+' on map');button.style.cssText='display:block;width:100%;min-height:44px;border:0;border-bottom:1px solid #e0e9e2;background:white;color:#244c43;text-align:left;font-size:14px;font-weight:600;font-family:inherit;padding:8px 4px;cursor:pointer';
-      button.onclick=()=>{map.fire('dragstart');map.stopHeadingUp?.();map.setView(member.marker.getLatLng(),Math.min(map.getMaxZoom(),Math.max(18,map.getZoom()+1)),{animate:false});popup?.setLatLng(member.marker.getLatLng());};
-      content.append(button);
-    }
-    const anchor=map.latLngToContainerPoint(group.marker.getLatLng()).add(group.displacement||[0,0]);
-    popup=L.popup({autoPan:false,maxWidth:240,className:'parking-group-popup'}).setLatLng(map.containerPointToLatLng(anchor)).setContent(content).openOn(map);
-    const box=popup.getElement().getBoundingClientRect(),left=box.left-origin.left,top=box.top-origin.top;
-    const x=Math.max(safe.left,Math.min(safe.right-box.width,left))-left,y=Math.max(safe.top,Math.min(safe.bottom-box.height,top))-top;
-    if(x||y)popup.setLatLng(map.containerPointToLatLng(anchor.add([x,y])));
-  }
-  function makeGroup(key,members,anchor){
-    const root=document.createElement('div');root.style.cssText='position:relative;width:1px;height:1px;pointer-events:none';
-    const leader=svg('svg',{width:'1',height:'1','aria-hidden':'true'});leader.style.cssText='position:absolute;overflow:visible;pointer-events:none';
-    const line=svg('path',{fill:'none',stroke:'#698f7a','stroke-width':'1','stroke-dasharray':'2 3'}),dot=svg('circle',{cx:'0',cy:'0',r:'2.5',fill:'#698f7a'});leader.append(line,dot);root.append(leader);
-    const button=document.createElement('button');button.type='button';button.className='parking-cluster-button';
-    button.style.cssText='position:absolute;width:64px;height:44px;min-height:44px;border:1px solid #adc5b8;border-radius:14px;background:#fff;color:#285d47;box-shadow:0 2px 7px #163b3020;font:700 11px system-ui;white-space:nowrap;pointer-events:auto;cursor:pointer';root.append(button);
-    const marker=L.marker(anchor.marker.getLatLng(),{interactive:false,keyboard:false,zIndexOffset:-800,icon:L.divIcon({className:'parking-cluster',html:root,iconSize:[1,1],iconAnchor:[0,0]})}).addTo(layer);
-    const group={key,members,marker,button,line,dot,anchor:anchor.key};
-    button.onclick=event=>{L.DomEvent.stop(event);showGroup(group);};L.DomEvent.disableClickPropagation(button);L.DomEvent.disableScrollPropagation(button);
-    return group;
-  }
+
   function layout(){
     frame=null;timer=null;if(disposed)return;
     const size=map.getSize(),center=map.getCenter(),zoom=map.getZoom();
     const next=[center.lat.toFixed(7),center.lng.toFixed(7),zoom,(map.getBearing?.()||0).toFixed(1),size.x,size.y,activeKey,position?.lat,position?.lon,target?.lat,target?.lon,revision].join('|');
     lastLayout=performance.now();if(next===signature)return;signature=next;
-    const reserved=[],occupied=[],candidates=[],font=zoom>=18?11:10,height=zoom>=18?22:18;
+    const reserved=[],occupied=[],candidates=[],visible=new Set();
     const reserve=(pin,w,h)=>{if(pin)reserved.push(rectangle(map.latLngToContainerPoint([pin.lat,pin.lon]),w,h));};
-    reserve(position,44,50);reserve(target,84,44);
+    reserve(position,48,54);reserve(target,84,44);
     const origin=map.getContainer().getBoundingClientRect();
-    for(const selector of ['#search-form','.map-top','.map-controls','#navigation-panel','#destination-card']){
-      const element=document.querySelector(selector);if(!element)continue;
-      const box=element.getBoundingClientRect();if(box.width&&box.height)reserved.push({left:box.left-origin.left-2,right:box.right-origin.left+2,top:box.top-origin.top-2,bottom:box.bottom-origin.top+2});
+    for(const selector of ['#search-form','.map-top','.map-controls','#navigation-panel','#destination-card','.leaflet-control-attribution','.row-entry span']){
+      const box=document.querySelector(selector)?.getBoundingClientRect();
+      if(box?.width&&box.height)reserved.push({left:box.left-origin.left-3,right:box.right-origin.left+3,top:box.top-origin.top-3,bottom:box.bottom-origin.top+3});
     }
+
+    const detail=zoom>=18,font=detail?12:11,height=detail?26:24;
+    const gap=detail?4:zoom>=16?12:30;
+    const limit=Math.max(6,Math.floor(size.x*size.y/(detail?5400:zoom>=16?9500:18000)));
     for(const item of markers.values()){
-      if(item.key===activeKey){if(layer.hasLayer(item.marker))layer.removeLayer(item.marker);continue;}
-      const point=map.latLngToContainerPoint(item.marker.getLatLng());
-      if(point.x<-64||point.x>size.x+64||point.y<-64||point.y>size.y+64){
-        if(layer.hasLayer(item.marker))layer.removeLayer(item.marker);
-        continue;
-      }
-      if(!layer.hasLayer(item.marker))item.marker.addTo(layer);
-      const element=item.marker.getElement(),width=Math.max(28,Math.ceil(item.code.length*font*.64+8));
-      if(item.element!==element||item.font!==font||item.renderedName!==item.name){
-        item.element=element;item.font=font;item.renderedName=item.name;element.dataset.parking=item.code;element.dataset.parkingName=item.name||item.code;element.title=(item.name||item.code)+' · parking';
-        Object.assign(element.style,{width:width+'px',height:height+'px',marginLeft:-width/2+'px',marginTop:-height/2+'px',fontSize:font+'px',lineHeight:height-2+'px'});
-      }
-      const rect=rectangle(point,width+2,height+2);
-      const visible=rect.right>0&&rect.left<size.x&&rect.bottom>0&&rect.top<size.y;
-      if(visible)candidates.push({...item,point,rect});else hidden(element,true);
+      if(item.key===activeKey)continue;
+      const p=map.latLngToContainerPoint(item.anchor);
+      if(p.x<0||p.x>size.x||p.y<0||p.y>size.y)continue;
+      item.point=p;
+      item.width=Math.ceil(Math.max(30,item.pin.code.length*font*.72+11))+(item.pin.shared?13:0);
+      item.height=height;
+      candidates.push(item);
     }
-    const parents=candidates.map((_,i)=>i),find=i=>parents[i]===i?i:(parents[i]=find(parents[i])),join=(a,b)=>{a=find(a);b=find(b);if(a!==b)parents[b]=a;};
-    for(let i=0;i<candidates.length;i++)for(let j=i+1;j<candidates.length;j++)if(overlaps(candidates[i].rect,candidates[j].rect))join(i,j);
-    for(const reserve of reserved){const near=candidates.map((c,i)=>overlaps(c.rect,reserve)?i:-1).filter(i=>i>=0);for(let i=1;i<near.length;i++)join(near[0],near[i]);}
-    const groups=new Map();for(let i=0;i<candidates.length;i++){const key=find(i);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(candidates[i]);}
-    const crowded=[];occupied.push(...reserved);
-    for(const members of groups.values()){
-      const grouped=members.length>1||reserved.some(r=>overlaps(members[0].rect,r));
-      for(const item of members)hidden(item.marker.getElement(),grouped);
-      if(grouped)crowded.push(members.sort((a,b)=>a.key.localeCompare(b.key)));else occupied.push(members[0].rect);
+    // Stable priority avoids shuffling adjacent labels as the camera moves.
+    const priority=p=>p.personal?0:p.row?1:p.shared?3:2;
+    candidates.sort((a,b)=>priority(a.pin)-priority(b.pin));
+    function place(item,dx,dy){
+      const p=item.point.add([dx,dy]);
+      const rect=rectangle(p,item.width+4,item.height+4);
+      if(rect.left<1||rect.right>size.x-1||rect.top<1||rect.bottom>size.y-1||
+         reserved.some(r=>overlaps(r,rect))||occupied.some(r=>overlaps(r,rect)))return false;
+      item.dx=dx;item.dy=dy;visible.add(item);
+      occupied.push(rectangle(p,item.width+gap,item.height+gap));
+      return true;
     }
-    const used=new Set();crowded.sort((a,b)=>b.length-a.length||a[0].key.localeCompare(b[0].key));
-    for(const members of crowded){
-      const key=members.map(m=>m.key).join('|'),mean=members.reduce((p,m)=>p.add(m.point),L.point(0,0)).divideBy(members.length);
-      const anchor=[...members].sort((a,b)=>a.point.distanceTo(mean)-b.point.distanceTo(mean)||a.key.localeCompare(b.key))[0];
-      let group=clusters.get(key);if(!group){group=makeGroup(key,members,anchor);clusters.set(key,group);}group.members=members;used.add(key);
-      if(!group.marker.getLatLng().equals(anchor.marker.getLatLng()))group.marker.setLatLng(anchor.marker.getLatLng());
-      const point=anchor.point;let chosen=null;
-      for(let radius=0;radius<=176&&!chosen;radius+=16)for(let step=0;step<(radius?12:1);step++){
-        const p=point.add([radius*Math.cos(step*Math.PI/6),radius*Math.sin(step*Math.PI/6)]),rect=rectangle(p,68,46);
-        if(rect.left>=3&&rect.right<=size.x-3&&rect.top>=3&&rect.bottom<=size.y-3&&!occupied.some(r=>overlaps(r,rect))){chosen=p;occupied.push(rect);break;}
-      }
-      if(!chosen){chosen=L.point(Math.max(36,Math.min(size.x-36,point.x)),Math.max(24,Math.min(size.y-24,point.y)));occupied.push(rectangle(chosen,68,46));}
-      const x=Math.round(chosen.x-point.x),y=Math.round(chosen.y-point.y),offset=x+','+y;
-      if(group.offset!==offset){group.offset=offset;group.displacement=[x,y];group.button.style.left=x-32+'px';group.button.style.top=y-22+'px';group.line.setAttribute('d',`M0 0L${x} ${y}`);group.line.style.display=x===0&&y===0?'none':'';}
-      if(group.revision!==revision){
-        group.revision=revision;
-        const codes=members.map(m=>m.code),names=members.map(m=>m.name||m.code),codesJSON=JSON.stringify(codes),namesJSON=JSON.stringify(names);
-        if(group.codes!==codesJSON||group.names!==namesJSON){group.codes=codesJSON;group.names=namesJSON;group.button.dataset.parkingCodes=codesJSON;group.button.dataset.parkingNames=namesJSON;group.button.textContent=members.length===1?codes[0]:members.length+' parks';group.button.setAttribute('aria-label',members.length+' parkings: '+names.join(', ')+'. Show parking list.');}
+    const crowded=[];
+    for(const item of candidates){
+      if(visible.size>=limit)break;
+      // At street scale let paired labels point to the same visible dot.
+      // At overview scale only retain a readable subset in place.
+      if(item.pin.shared&&detail||!place(item,0,0))crowded.push(item);
+    }
+    if(zoom>=17){
+      for(const item of crowded){
+        if(visible.size>=limit)break;
+        const {pin,point,width}=item;
+        if(reserved.some(r=>overlaps(r,rectangle(point,4,4))))continue;
+        if(pin.shared){
+          const offset=Math.ceil(width/2)+7;
+          if(!place(item,-offset,0)&&!place(item,offset,0)&&zoom>=19){
+            if(!place(item,0,-height-5))place(item,0,height+5);
+          }
+        }else{
+          const x=width+6,y=height+6;
+          if(place(item,0,-y)||place(item,0,y)||place(item,-x,0)||place(item,x,0))continue;
+          if(pin.row&&detail){
+            const shift=Math.ceil(width/2)+8;
+            for(const sign of [-1,1])if(place(item,shift,y*sign)||place(item,-shift,y*sign))break;
+          }
+        }
       }
     }
-    for(const [key,group] of clusters)if(!used.has(key)){layer.removeLayer(group.marker);clusters.delete(key);}
+    for(const item of attached)if(!visible.has(item)){layer.removeLayer(item.marker);attached.delete(item);}
+    for(const item of visible){render(item,layer,onSelect);attached.add(item);}
   }
   function schedule(force=false){
     if(disposed)return;

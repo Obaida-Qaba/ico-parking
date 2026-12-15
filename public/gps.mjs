@@ -220,7 +220,7 @@ export function createGPS({getMap,getSelected,getCatalogue,showStreet,toast,dial
     quietErrors=quiet;
     document.body.classList.add('gps-active');
     setPanel(true);
-    if(!window.isSecureContext){if(active)$('navigation-instruction').textContent='GPS requires HTTPS';status('GPS requires HTTPS');onLocationState?.('unsupported');if(!quiet)toast('Open the HTTPS GitHub Pages link on your phone for GPS.');return;}
+    if(!window.isSecureContext){if(active)$('navigation-instruction').textContent='GPS requires HTTPS';status('GPS requires HTTPS');onLocationState?.('unsupported');if(!quiet)toast('Open PortWay over HTTPS to use GPS.');return;}
     if(!navigator.geolocation){if(active)$('navigation-instruction').textContent='GPS unavailable on this device';status('GPS is not supported in this browser');onLocationState?.('unsupported');return;}
     following=true;headingUp=true;showStreet();
     if(watch!==null){followView();draw();return;}

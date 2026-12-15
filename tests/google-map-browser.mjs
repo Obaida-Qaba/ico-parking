@@ -5,7 +5,7 @@ import path from 'node:path';
 
 // Exercise the restricted production browser key against local candidate code.
 // No Google requests are mocked; only PortWay's own static assets are served locally.
-const base='https://obaida-qaba.github.io/ico-parking/';
+const base=process.env.PORTWAY_SITEGROUND==='1'?'https://portway.be/':'https://obaida-qaba.github.io/ico-parking/';
 const live=process.env.PORTWAY_GOOGLE_LIVE==='1';
 const root=path.resolve('public');
 const catalogue=JSON.parse(await readFile('public/destinations.json','utf8')).destinations;
@@ -39,7 +39,7 @@ await context.addInitScript(start=>{
 },start);
 if(!live)await context.route(base+'**',async route=>{
  const url=new URL(route.request().url());
- const relative=decodeURIComponent(url.pathname.slice('/ico-parking/'.length))||'index.html';
+ const relative=decodeURIComponent(url.pathname.slice(new URL(base).pathname.length))||'index.html';
  const file=path.resolve(root,relative);
  if(!file.startsWith(root+path.sep))return route.abort();
  try{

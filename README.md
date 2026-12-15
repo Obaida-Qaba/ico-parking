@@ -1,6 +1,6 @@
 # PortWay · Zeebrugge Parking
 
-[Open PortWay](https://obaida-qaba.github.io/ico-parking/) to look up a terminal parking code such as `H61 line 15`, `HC1`, `JC3`, `BB`, `AH4` or `Toyota B5`. The app is independent of terminal operators. Its existing GitHub Pages path preserves shared links and installed shortcuts.
+[Open PortWay](https://portway.be/) to look up a terminal parking code such as `H61 line 15`, `HC1`, `JC3`, `BB`, `AH4` or `Toyota B5`. The app is independent of terminal operators. The [GitHub Pages version](https://obaida-qaba.github.io/ico-parking/) preserves earlier shared links and installed shortcuts.
 
 **Plan your trip while parked in a designated place.** Only enter authorised areas. Check current signs, site instructions and dispatch information. PortWay has no live gate information, vehicle tracking, truck clearance data or verified directions to individual lines. The [terminal safety guide](https://www.icoterminals.com/upload/ico_safety_regulations.pdf#page=3) gives the site's rules.
 
@@ -94,4 +94,13 @@ The default `npm run audit:all` and `npm run audit:browser` return a nonzero sta
 
 `npm run test:google` exercises the real SDK in Edge on Windows with the restricted key in an environment variable or the ignored `test-results/google-browser-key.txt`. Set `PORTWAY_GOOGLE_LIVE=1` for the deployed version. Each run uses one native Google map. No key is required by the other suites.
 
-A push to `main` runs unit tests and report checks before GitHub Pages publishes `public/`. Existing storage keys preserve recent searches and personal pins. Review the [privacy notice](public/privacy.html) and [map information](public/terms.html) when changing hosting, location handling or imagery providers.
+A push to `main` runs unit tests and report checks before GitHub Pages publishes `public/`. SiteGround has a separate release. Browser storage, location permission and Home Screen shortcuts stay with each origin. Review the [privacy notice](public/privacy.html) and [map information](public/terms.html) when changing hosting, location handling or imagery providers.
+
+## Deploy portway.be
+
+Use Node.js, Python 3.9+ and Git in the project checkout. Set `PORTWAY_GOOGLE_MAPS_BROWSER_KEY` in the build environment to the restricted Maps JavaScript browser key. Keep the GitHub Pages referrer and `https://portway.be/*` on that key. Never commit generated keys or archives.
+
+1. Run `npm test` and `npm run audit:report-check`, then `npm run build:siteground`.
+2. Stage `test-results/portway-siteground.zip` outside the web root on SiteGround. Extract its contents directly into the portway.be `public_html` directory, including `.htaccess`. The archive contains only tracked public files, the site-specific browser configuration and hosting rules. Keep a backup before replacing an existing release.
+3. Run `node tests/siteground-live.mjs` to verify HTTPS, redirects, parking links, file contents and module MIME types. Purge any stale SiteGround cache after updates.
+4. Set `PORTWAY_SITEGROUND=1` and `PORTWAY_GOOGLE_LIVE=1` for `npm run test:google` to exercise the published domain.

@@ -1,4 +1,4 @@
-const CACHE='portway-v30-home-screen';
+const CACHE='portway-v31-domain';
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
     const cache=await caches.open(CACHE);
@@ -27,14 +27,12 @@ self.addEventListener('message',event=>{
 self.addEventListener('fetch',event=>{
   const url=new URL(event.request.url);
   if(event.request.method!=='GET'||!url.href.startsWith(self.registration.scope))return;
-  if(event.request.mode==='navigate'){
-    event.respondWith(fetch(event.request).catch(async()=>{
-      const cache=await caches.open(CACHE);
-      return await cache.match(event.request,{ignoreSearch:true})||await cache.match('./index.html');
-    }));return;
-  }
-  event.respondWith(fetch(event.request).then(response=>{
-    if(response.ok){const copy=response.clone();event.waitUntil(caches.open(CACHE).then(cache=>cache.put(event.request,copy)));}
-    return response;
-  }).catch(async()=> (await caches.open(CACHE)).match(event.request)));
+  // At the domain root, cache only the release files installed above.
+  // Shared parking links use query parameters on the same entry page.
+  event.respondWith(fetch(event.request).catch(async error=>{
+    const cache=await caches.open(CACHE);
+    const saved=await cache.match(event.request,{ignoreSearch:event.request.mode==='navigate'});
+    if(saved)return saved;
+    throw error;
+  }));
 });

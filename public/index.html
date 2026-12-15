@@ -29,7 +29,7 @@
         <label class="visually-hidden" for="destination">Search parking or destination</label>
         <div class="search-input">
           <a href="./" class="search-brand" aria-label="PortWay home"><img src="icon.svg" width="32" height="32" alt=""></a>
-          <div class="search-copy"><input id="destination" type="search" placeholder="Search parking or line" autocomplete="off" spellcheck="false" maxlength="80" enterkeyhint="search" aria-describedby="location-context"><span id="location-context" class="location-context" role="status">Finding your location…</span></div>
+          <div class="search-copy"><input id="destination" type="search" placeholder="Parking or terminal" autocomplete="off" spellcheck="false" maxlength="80" enterkeyhint="search" aria-describedby="location-context"><span id="location-context" class="location-context" role="status">Finding your location…</span></div>
           <button class="primary find-button" type="submit" aria-label="Search parking"><i data-icon="search"></i></button>
           <button id="settings-button" type="button" class="icon-button" aria-label="Settings" title="Settings" aria-expanded="false" aria-controls="settings-panel"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9m4 0h3M4 17h3m4 0h9M13 4v6M7 14v6"/></svg></button>
         </div>
@@ -38,7 +38,7 @@
       <section id="search-results" class="search-results" aria-label="Search results" hidden><div class="section-heading"><h2>Parking results</h2><span id="result-count"></span></div><div id="result-list"></div></section>
       <section id="destination-card" class="destination-card" aria-label="Selected destination" hidden></section>
       <section id="welcome-content">
-        <p class="search-hint">Where do you need to park?</p>
+        <button id="staff-browse" type="button" class="recent-row"><span class="result-icon staff-icon">P</span><span><strong>Staff parking</strong><small>ICO · CLdN · WWL</small></span><i data-icon="arrow"></i></button>
         <section id="recents-section" hidden><div class="section-heading"><h2>Recent destinations</h2><button id="clear-recents" class="inline-button">Clear</button></div><div id="recent-list"></div></section>
       </section>
     </div>

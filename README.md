@@ -96,6 +96,10 @@ The default `npm run audit:all` and `npm run audit:browser` return a nonzero sta
 
 A push to `main` runs unit tests and report checks before GitHub Pages publishes `public/`. SiteGround has a separate release. Browser storage, location permission and Home Screen shortcuts stay with each origin. Review the [privacy notice](public/privacy.html) and [map information](public/terms.html) when changing hosting, location handling or imagery providers.
 
+## Staff parking
+
+Search by operator or workplace, or choose **Staff parking** in the empty search box. The eight coordinates supplied by the site owner are in `public/staff-parking.mjs`. ICO Hanze and ICO Toyota share a pin. Toyota and Canadakaai each have choices under different operators. Links such as `?staff=ico-bastenaken` open the pin directly. These are personal car destinations. Directions open in Google Maps with only the target coordinates, independent of the internal vehicle-storage routing graph. Gate access and street approaches have not been independently surveyed.
+
 ## Deploy portway.be
 
 Use Node.js, Python 3.9+ and Git in the project checkout. Set `PORTWAY_GOOGLE_MAPS_BROWSER_KEY` in the build environment to the restricted Maps JavaScript browser key. Keep the GitHub Pages referrer and `https://portway.be/*` on that key. Never commit generated keys or archives.

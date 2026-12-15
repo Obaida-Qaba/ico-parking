@@ -1,11 +1,11 @@
-const CACHE='portway-v31-domain';
+const CACHE='portway-v32-staff-parking';
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
     const cache=await caches.open(CACHE);
     const response=await fetch('./data.json',{cache:'no-cache'});
     if(!response.ok)throw new Error('Map catalogue unavailable');
     const atlas=await response.clone().json();
-    const files=['./','./index.html','./privacy.html','./terms.html','./styles.css','./map-focus.css','./home-map.css','./shortcuts.css','./shortcuts.mjs','./cyghost-mark.png','./map-ui.mjs','./app.mjs','./google-satellite.mjs','./google-config.mjs','./core.mjs','./gps.mjs','./heading.mjs','./guidance.mjs','./parking-labels.mjs','./road-map.mjs','./map-performance.mjs','./position-motion.mjs','./route-client.mjs','./route-worker.mjs','./navigation.mjs','./location-context.mjs','./terminals.json','./destinations.mjs','./destinations.json','./roads.json','./data.json','./vendor/leaflet.js','./vendor/leaflet.css','./vendor/leaflet-rotate.js','./icon.svg','./icon-192.png','./icon-512.png','./manifest.webmanifest',...atlas.maps.map(m=>'./'+m.image)];
+    const files=['./','./index.html','./privacy.html','./terms.html','./styles.css','./map-focus.css','./home-map.css','./shortcuts.css','./shortcuts.mjs','./cyghost-mark.png','./map-ui.mjs','./staff-parking.mjs','./app.mjs','./google-satellite.mjs','./google-config.mjs','./core.mjs','./gps.mjs','./heading.mjs','./guidance.mjs','./parking-labels.mjs','./road-map.mjs','./map-performance.mjs','./position-motion.mjs','./route-client.mjs','./route-worker.mjs','./navigation.mjs','./location-context.mjs','./terminals.json','./destinations.mjs','./destinations.json','./roads.json','./data.json','./vendor/leaflet.js','./vendor/leaflet.css','./vendor/leaflet-rotate.js','./icon.svg','./icon-192.png','./icon-512.png','./manifest.webmanifest',...atlas.maps.map(m=>'./'+m.image)];
     await cache.addAll(files.map(file=>new Request(new URL(file,self.registration.scope),{cache:'reload'})));
     await self.skipWaiting();
   })());

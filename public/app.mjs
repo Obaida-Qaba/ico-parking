@@ -1,5 +1,6 @@
 import { setupShortcuts } from './shortcuts.mjs';
 import { normalizeCode, parseDestination, searchAllParkings } from './core.mjs';
+import { staffParkings,searchStaffParkings,directionsURL } from './staff-parking.mjs';
 import { createGPS } from './gps.mjs';
 import { createMapUI } from './map-ui.mjs';
 import { detectTerminal,destinationOverview } from './location-context.mjs';
@@ -28,7 +29,7 @@ const esc = value => String(value).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt
 function icon(name) { return `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[name] ?? paths.pin}"/></svg>`; }
 function icons(root=document) { root.querySelectorAll('[data-icon]').forEach(el=>el.outerHTML=icon(el.dataset.icon)); }
 icons();
-let atlas, catalogue, terminalData, nearbyTerminal=null, locationState='locating', current, map, mapBounds, nodes, selectedLayers, selected=null, street=true, currentImage, fitZoom=0;
+let atlas, catalogue, terminalData, nearbyTerminal=null, locationState='locating', current, map, mapBounds, nodes, selectedLayers, selected=null, selectedStaff=null, street=true, currentImage, fitZoom=0;
 let recents = [];
 try { const saved=JSON.parse(localStorage.getItem('portway-recents') || '[]'); recents=Array.isArray(saved)?saved.filter(x=>x && typeof x.code==='string' && typeof x.map==='string' && (x.line===null || /^[1-9]\d{0,3}$/.test(x.line))).slice(0,5):[]; } catch {}
 let toastTimer, debounce;
@@ -36,7 +37,7 @@ const resizeObserver=new ResizeObserver(()=>map?.invalidateSize());
 resizeObserver.observe($('map'));
 function toast(message) { $('toast').textContent=message;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,6500); }
 function dialog(html) { $('dialog-content').innerHTML=html; if (!$('info-dialog').open) $('info-dialog').showModal(); }
-const gps=createGPS({getMap:()=>map,getSelected:()=>selected,getCatalogue:()=>catalogue,showStreet:()=>{if(!street){street=true;renderMap();}},toast,dialog,escape:esc,onParking:chooseLabel,onPinChanged:()=>{if(selected)renderGPSActions();},onLocation:locationChanged,onLocationState:locationStateChanged,overview:hit=>destinationOverview(hit,terminalData),onUnmapped:hit=>{if(selected!==hit)choose(hit);viewMapArea(hit);}});
+const gps=createGPS({getMap:()=>map,getSelected:()=>selected,getStaffParking:()=>selectedStaff,getCatalogue:()=>catalogue,showStreet:()=>{if(!street){street=true;renderMap();}},toast,dialog,escape:esc,onParking:chooseLabel,onPinChanged:()=>{if(selected)renderGPSActions();},onLocation:locationChanged,onLocationState:locationStateChanged,overview:hit=>destinationOverview(hit,terminalData),onUnmapped:hit=>{if(selected!==hit)choose(hit);viewMapArea(hit);}});
 const mapUI=createMapUI({getMap:()=>map});
 const satellite=createGoogleSatellite({element:$('google-map'),apiKey:location.origin===GOOGLE_MAPS.siteOrigin?GOOGLE_MAPS.apiKey:'',onState:state=>{
   document.body.classList.toggle('google-satellite-active',state==='ready');
@@ -60,7 +61,7 @@ function updateLocationContext(){
 function markCurrentMap(){document.body.dataset.map=current.id;}
 function selectContextMap(id){
   const target=atlas?.maps.find(m=>m.id===(['bastenaken','hanze'].includes(id)?'south':id));
-  if(!target||selected||target.id===current.id)return;
+  if(!target||selected||selectedStaff||target.id===current.id)return;
   if(!street)renderMap(target);else{current=target;markCurrentMap();}
 }
 function locationStateChanged(state){
@@ -82,7 +83,7 @@ function locationChanged(fix){
 }
 function closeSearch(){
   document.body.classList.remove('searching');$('search-results').hidden=true;$('welcome-content').hidden=true;
-  $('destination-card').hidden=!selected;
+  $('destination-card').hidden=!(selected||selectedStaff);
   clearTimeout(debounce);
 }
 function viewSelectedPlan(){
@@ -189,10 +190,49 @@ function highlight(parking) {
       paddingBottomRight:[113,bottom],maxZoom:Math.max(0,Math.min(.5,fitZoom+3))});
   }
 }
+function staffRow(place,recent=false){
+  const button=document.createElement('button');
+  button.type='button';button.className=recent?'recent-row':'result-row';
+  button.dataset.staff=place.id;
+  button.innerHTML=`<span class="result-icon staff-icon">P</span><span><strong>${esc(place.name)}</strong><small>Staff parking · Personal cars</small></span>${icon('arrow')}`;
+  button.onclick=()=>chooseStaff(place);
+  return button;
+}
+function chooseStaff(place,remember=true){
+  mapUI.closeOptions();
+  selected=null;selectedStaff=place;
+  gps.clearRoute();
+  document.body.classList.add('has-destination');
+  closeSearch();$('destination').blur();
+  $('destination').value=place.name;$('line').value='';$('search-error').hidden=true;
+  $('destination-options').hidden=true;
+  $('navigation-detail').textContent='For staff parking, open the driving directions in Google Maps. Follow local access signs.';
+  if(!street){street=true;renderMap();}
+  const card=$('destination-card');
+  card.innerHTML=`<div class="destination-top"><div class="destination-code staff-name">${esc(place.name)}</div><button class="icon-button" id="clear-destination" aria-label="Clear destination">${icon('close')}</button></div>
+    <div class="destination-meta"><span class="area-name">Staff parking</span> · Personal cars</div>
+    <div class="destination-actions"><a class="primary staff-directions" href="${esc(directionsURL(place))}" target="_blank" rel="noopener noreferrer">Directions in Google Maps ${icon('external')}</a><button class="secondary" id="share-button" aria-label="Share destination">${icon('share')}</button></div>
+    <div class="parking-safety">Set directions before driving · Follow local signs</div>`;
+  $('clear-destination').onclick=clearDestination;
+  $('share-button').onclick=()=>shareLink('PortWay · '+place.name+' · Staff parking');
+  if(remember)rememberDestination({map:'staff',code:place.id,line:null});
+  const url=new URL(location.pathname,location.origin);
+  url.searchParams.set('staff',place.id);history.replaceState(null,'',url);
+  selectedLayers.clearLayers();
+  L.marker([place.lat,place.lon],{keyboard:false,interactive:false,zIndexOffset:1000,
+    title:place.name+' · Staff parking',icon:L.divIcon({className:'staff-pin',html:'<span>P</span>',iconSize:[0,0],iconAnchor:[0,0]})
+  }).addTo(selectedLayers);
+  gps.previewPoint(place);
+}
 function renderRecents() {
   $('recents-section').hidden=!recents.length;
   $('recent-list').replaceChildren();
   recents.forEach(item=>{
+    if(item.map==='staff'){
+      const place=staffParkings.find(p=>p.id===item.code);
+      if(place)$('recent-list').append(staffRow(place,true));
+      return;
+    }
     const m=atlas.maps.find(m=>m.id===item.map),p=m?.parkings.find(p=>p.code===item.code);if(!m||!p)return;
     const base={map:m,parking:p,line:item.line,approach:item.approach},choices=destinationChoices(base,catalogue),hit=choices.length===1?choices[0]:base;
     const b=document.createElement('button');b.className='recent-row';
@@ -201,7 +241,10 @@ function renderRecents() {
   });
 }
 function saveRecent(hit) {
-  recents=[{map:hit.map.id,code:hit.parking.code,line:hit.line ?? null,...(hit.approach?{approach:hit.approach}:{})},...recents.filter(r=>!(r.map===hit.map.id&&r.code===hit.parking.code&&r.line===(hit.line??null)&&(r.approach||null)===(hit.approach||null)))].slice(0,5);
+  rememberDestination({map:hit.map.id,code:hit.parking.code,line:hit.line??null,...(hit.approach?{approach:hit.approach}:{})});
+}
+function rememberDestination(item){
+  recents=[item,...recents.filter(r=>!(r.map===item.map&&r.code===item.code&&r.line===item.line&&(r.approach||null)===(item.approach||null)))].slice(0,5);
   try {localStorage.setItem('portway-recents',JSON.stringify(recents));} catch {}
   renderRecents();
 }
@@ -219,6 +262,8 @@ function choose(hit, remember=true) {
     renderSearchResults(choices,hit.parking.code);return;
   }
   hit=choices[0]||hit;
+  if(selectedStaff){selectedStaff=null;selectedLayers.clearLayers();}
+  $('navigation-detail').textContent='Start a route to see details.';
   gps.clearRoute();
   document.body.classList.add('has-destination');
   selected=hit;closeSearch();$('destination').blur();
@@ -301,6 +346,8 @@ function renderGPSActions(){
 }
 function clearDestination() {
   clearTimeout(debounce);
+  selectedStaff=null;selectedLayers.clearLayers();
+  $('navigation-detail').textContent='Choose a parking to see route details.';
   gps.clearRoute();
   document.body.classList.remove('has-destination');
   selected=null;$('destination-card').hidden=true;$('welcome-content').hidden=false;$('search-results').hidden=true;$('destination').value='';$('line').value='';$('search-error').hidden=true;
@@ -319,9 +366,15 @@ function showResults(submitted=false) {
   clearTimeout(debounce);
   const parsed=query();$('search-error').hidden=!parsed.error;
   if(parsed.error){$('search-error').textContent=parsed.error;$('search-results').hidden=true;return;}
-  if(!parsed.parking){$('search-results').hidden=true;if(submitted){$('search-error').hidden=false;$('search-error').textContent='Enter a parking reference, for example H61.';$('destination').focus();}return;}
+  const staff=parsed.line?[]:searchStaffParkings($('destination').value);
+  if(!parsed.parking&&!staff.length){$('search-results').hidden=true;if(submitted){$('search-error').hidden=false;$('search-error').textContent='Enter a parking reference, for example H61.';$('destination').focus();}return;}
   const options={preferredTerminal:nearbyTerminal?.id};
   let hits=searchAllParkings(atlas.maps,$('destination').value,options);
+  // HA, IC and CL also begin storage codes. Preserve both sets of suggestions.
+  if(staff.length&&!hits.length){
+    if(submitted&&staff.length===1){chooseStaff(staff[0]);return;}
+    renderSearchResults([],null,false,staff);return;
+  }
   const family=parsed.parking.match(/^([A-Z]+)\d+$/)?.[1];
   const alternatives=!hits.length&&!!family;
   if(alternatives){
@@ -350,14 +403,18 @@ function showResults(submitted=false) {
   }
   if(submitted&&exact.length===1){choose(exact[0]);return;}
   if(submitted&&exact.length>1){renderSearchResults(exact,parsed.parking);return;}
-  renderSearchResults(results,parsed.parking,alternatives||submitted&&!exact.length);
+  renderSearchResults(results,parsed.parking,!staff.length&&(alternatives||submitted&&!exact.length),staff);
 }
-function renderSearchResults(results,parking,noExact=false){
+function renderSearchResults(results,parking,noExact=false,staff=[]){
   $('search-results').hidden=false;$('welcome-content').hidden=true;$('destination-card').hidden=true;
   document.body.classList.add('searching');
-  $('result-count').textContent=`${results.length} found`;
+  const staffOnly=staff.length>0&&!results.length;
+  $('search-results').classList.toggle('staff-only',staffOnly);
+  $('search-results').querySelector('h2').textContent=staffOnly?'Staff parking · Personal cars':'Parking results';
+  $('result-count').textContent=`${results.length+staff.length} found`;
   $('result-list').replaceChildren();$('search-results').scrollTop=0;
-  if(!results.length||noExact){
+  for(const place of staff)$('result-list').append(staffRow(place));
+  if(!staff.length&&(!results.length||noExact)){
     const p=document.createElement('p');p.className='result-list-note';
     p.textContent=`No exact match for “${parking}”. `+(results.length?'Similar codes are listed below.':'Check the code or search by its first letter.');
     $('result-list').append(p);
@@ -377,9 +434,12 @@ async function shareDestination() {
   const pin=gps.pinFor(selected);
   const scope=!pin?'Terminal overview only':!pin.automatic?'Personal pin excluded':isAreaEntry(pin)?'Area entrance':isAreaApproach(pin)?'Area approach':pin.routingScope==='terminal-internal'?'Inside terminal only':pin.scope==='parking-group-approach'?'Shared approach':'Parking approach';
   const text=`PortWay · ${parkingArea(selected)} · ${selected.parking.code}${selected.approachName?` · ${selected.approachName}`:''}${selected.line?` · line ${selected.line}`:''} · ${scope}${pin?.routingScope==='terminal-internal'&&isAreaApproach(pin)?' · Inside Nissan only':''}${selected.map.historical?' · Older plan':''}`;
+  return shareLink(text);
+}
+async function shareLink(text){
   const url=location.href;
   if(navigator.share){try{await navigator.share({title:'PortWay destination',text,url});return;}catch(e){if(e.name==='AbortError')return;}}
-  try{await navigator.clipboard.writeText(url);toast('Destination link copied. It opens this parking and keeps the line reference.');}catch{dialog(`<h2>Share this destination</h2><p>${esc(text)}</p><p>Copy the link below. Other devices need access to the server hosting this app.</p><input aria-label="Destination link" readonly value="${esc(url)}" style="width:100%;padding:10px">`);}
+  try{await navigator.clipboard.writeText(url);toast('Destination link copied.');}catch{dialog(`<h2>Share this destination</h2><p>${esc(text)}</p><p>Copy the link below. Other devices need access to the server hosting this app.</p><input aria-label="Destination link" readonly value="${esc(url)}" style="width:100%;padding:10px">`);}
 }
 async function offlineSetup() {
   const status=$('offline-status'),workers=navigator.serviceWorker;
@@ -423,7 +483,11 @@ try {
   $('search-form').onsubmit=e=>{e.preventDefault();mapUI.closeOptions();showResults(true);};
   $('destination').oninput=()=>{
     clearTimeout(debounce);
-    if(!$('destination').value){clearDestination();return;}
+    if(!$('destination').value){
+      clearDestination();
+      if(document.activeElement===$('destination')){document.body.classList.add('searching');$('welcome-content').hidden=false;}
+      return;
+    }
     $('search-results').hidden=true;
     debounce=setTimeout(()=>showResults(false),80);
   };
@@ -431,22 +495,29 @@ try {
   $('settings-button').addEventListener('click',closeSearch);
   $('destination').onfocus=()=>{mapUI.closeOptions();document.body.classList.add('searching');if($('destination').value)showResults(false);else $('welcome-content').hidden=false;};
   document.addEventListener('pointerdown',e=>{if(!e.target.closest('.sidebar')&&!e.target.closest('#destination-card'))closeSearch();});
+  $('staff-browse').onclick=()=>{
+    $('destination').value='Staff parking';$('line').value='';$('search-error').hidden=true;
+    $('destination').blur();renderSearchResults([],null,false,staffParkings);
+  };
   $('clear-recents').onclick=()=>{recents=[];try{localStorage.removeItem('portway-recents');}catch{}renderRecents();};
   $('layout-return').onclick=()=>{if(!street){street=true;renderMap();if(selected)gps.preview(selected);}mapUI.closeOptions();};
   $('all-parkings').onclick=()=>viewMapArea();
-  $('zoom-in').onclick=()=>map.zoomIn(undefined,{animate:satellite.state!=='ready'});$('zoom-out').onclick=()=>map.zoomOut(undefined,{animate:satellite.state!=='ready'});$('fit-map').onclick=()=>{if(!gps.fitRoute())fit();};$('locate').onclick=()=>gps.start();$('live-gps-start').onclick=()=>gps.start();
+  $('zoom-in').onclick=()=>map.zoomIn(undefined,{animate:satellite.state!=='ready'});$('zoom-out').onclick=()=>map.zoomOut(undefined,{animate:satellite.state!=='ready'});$('fit-map').onclick=()=>{if(selectedStaff)gps.previewPoint(selectedStaff);else if(!gps.fitRoute())fit();};$('locate').onclick=()=>gps.start();$('live-gps-start').onclick=()=>gps.start();
   $('about').onclick=showAbout;
   document.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();$('destination').focus();}if(e.key==='Escape'&&!document.querySelector('dialog[open]')){if(document.body.classList.contains('searching')){closeSearch();$('destination').blur();}else clearDestination();}});
   const params=new URL(location.href).searchParams, m=atlas.maps.find(m=>m.id===params.get('map'));
   const p=m?.parkings.find(p=>normalizeCode(p.code)===normalizeCode(params.get('parking')));
-  if(m&&p){const line=params.get('line');choose({map:m,parking:p,line:/^[1-9]\d{0,3}$/.test(line??'')?line:null,approach:params.get('approach')},false);}
+  const sharedStaff=staffParkings.find(place=>place.id===params.get('staff'));
+  if(sharedStaff)chooseStaff(sharedStaff,false);
+  else if(m&&p){const line=params.get('line');choose({map:m,parking:p,line:/^[1-9]\d{0,3}$/.test(line??'')?line:null,approach:params.get('approach')},false);}
   else if(params.get('parking')){
     $('destination').value=params.get('parking');
     if(/^[1-9]\d{0,3}$/.test(params.get('line')||''))$('line').value=params.get('line');
     showResults(true);
   }
   gps.start({quiet:true});
-  if(selected){if(gps.pinFor(selected))gps.preview(selected);else viewMapArea(selected);}
+  if(selectedStaff)gps.previewPoint(selectedStaff);
+  else if(selected){if(gps.pinFor(selected))gps.preview(selected);else viewMapArea(selected);}
   document.body.dataset.ready='true';
   offlineSetup();
 } catch(e) {

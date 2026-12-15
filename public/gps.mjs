@@ -8,7 +8,7 @@ import {createRouteClient} from './route-client.mjs';
 import {createPositionMotion} from './position-motion.mjs';
 import {panDrivingMap} from './map-performance.mjs';
 
-export function createGPS({getMap,getSelected,getCatalogue,showStreet,toast,dialog,onPinChanged,onParking,onLocation,onLocationState,onUnmapped,overview,escape:esc}) {
+export function createGPS({getMap,getSelected,getStaffParking,getCatalogue,showStreet,toast,dialog,onPinChanged,onParking,onLocation,onLocationState,onUnmapped,overview,escape:esc}) {
   let watch=null,fix=null,layer=null,boundMap=null,street=false,following=true,active=null,graph=null,graphPromise=null,route=null,pending=null,lastRouteAt=0;
   const course=createCourseTracker();
   let headingUp=true,adjustingCamera=false;
@@ -125,7 +125,7 @@ export function createGPS({getMap,getSelected,getCatalogue,showStreet,toast,dial
     const hit=active||getSelected(),pin=pinFor(hit);
     const display=displayPoint(pin);
     showEstimate(pin,display);
-    parkingLabels?.update({activeKey:hit?savedKey({...hit,line:null},getCatalogue?.()).replace(/:parking$/,''):null,saved:pins,gpsPosition:fix,destination:display});
+    parkingLabels?.update({activeKey:hit?savedKey({...hit,line:null},getCatalogue?.()).replace(/:parking$/,''):null,saved:pins,gpsPosition:fix,destination:display||getStaffParking?.()});
     if(display){
       const position=[display.lat,display.lon];
       const code=hit.parking.code+(estimateOverlay?'':isAreaEntry(pin)?' · entry':isAreaApproach(pin)?' · area':pin.scope==='parking-group-approach'?' · area':'');
@@ -302,8 +302,10 @@ export function createGPS({getMap,getSelected,getCatalogue,showStreet,toast,dial
   function clearRoute(){routeClient.cancel();active=null;route=null;pending=null;$('cancel-pin').hidden=true;navigationLayout(false);draw();}
   function preview(hit){
     const pin=pinFor(hit);
-    if(!pin||!street||active||boundMap!==getMap())return;
-    const label=displayPoint(pin);
+    if(pin)previewPoint(pin,displayPoint(pin));
+  }
+  function previewPoint(pin,label=pin){
+    if(!street||active||boundMap!==getMap())return;
     const point=[label.lat,label.lon],m=getMap();
     following=false;m.stopHeadingUp?.();m.setBearing?.(0);
     const size=m.getSize(),card=$('destination-card').getBoundingClientRect();
@@ -326,5 +328,5 @@ export function createGPS({getMap,getSelected,getCatalogue,showStreet,toast,dial
     }
   },3000);
   window.addEventListener('pagehide',stop);
-  return {start,stop,bind,navigate,setup,pinFor,draw,preview,loadGraph,clearRoute,fitRoute};
+  return {start,stop,bind,navigate,setup,pinFor,draw,preview,previewPoint,loadGraph,clearRoute,fitRoute};
 }

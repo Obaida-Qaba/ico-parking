@@ -49,6 +49,8 @@ test('find staff parking by operator, prefix, alternate spelling or purpose',()=
   assert.deepEqual(ids('personeelsparking cto'),['ico-cto']);
   assert.deepEqual(ids('wwl orc'),['wwl-orcelle']);
   assert.deepEqual(ids('CLdN Hermes'),['cldn-hermez']);
+  assert.deepEqual(ids('CLdN Hermeskaai'),['cldn-hermez']);
+  assert.equal(searchStaffParkings('CLdN Hermez')[0].name,'CLdN Hermeskaai');
   for(const name of ['personeelsparking','staff parking'])assert.deepEqual(ids(name),Object.keys(expected));
 });
 

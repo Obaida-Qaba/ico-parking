@@ -11,7 +11,7 @@ export const staffParkings=[
   {id:'wwl-canadakaai',name:'WWL Canadakaai',lat:dms(51,18,55.5),lon:dms(3,14,12.1)},
   {id:'wwl-toyota',name:'WWL Toyota',lat:dms(51,18,16.3),lon:dms(3,14,38.5)},
   {id:'wwl-orcelle',name:'WWL Orcelle',lat:dms(51,18,26.8),lon:dms(3,12,47.7)},
-  {id:'cldn-hermez',name:'CLdN Hermez',lat:dms(51,20,23.1),lon:dms(3,13,34.2),aliases:['Hermes']}
+  {id:'cldn-hermez',name:'CLdN Hermeskaai',lat:dms(51,20,23.1),lon:dms(3,13,34.2),aliases:['Hermes','Hermez']}
 ];
 
 export function searchStaffParkings(input){

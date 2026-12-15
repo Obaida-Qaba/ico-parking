@@ -370,6 +370,10 @@ function showResults(submitted=false) {
   if(!parsed.parking&&!staff.length){$('search-results').hidden=true;if(submitted){$('search-error').hidden=false;$('search-error').textContent='Enter a parking reference, for example H61.';$('destination').focus();}return;}
   const options={preferredTerminal:nearbyTerminal?.id};
   let hits=searchAllParkings(atlas.maps,$('destination').value,options);
+  // P&O normalizes to PO, also a prefix of the internal POS code.
+  // Keep suggestions while typing, then prefer an exact company on submit.
+  if(submitted&&staff.length===1&&normalizeCode($('destination').value)===normalizeCode(staff[0].name)
+    &&!hits.some(hit=>hit.exactMatch)){chooseStaff(staff[0]);return;}
   // HA, IC and CL also begin storage codes. Preserve both sets of suggestions.
   if(staff.length&&!hits.length){
     if(submitted&&staff.length===1){chooseStaff(staff[0]);return;}

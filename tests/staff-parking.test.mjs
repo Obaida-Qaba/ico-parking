@@ -11,11 +11,16 @@ const expected={
   'wwl-canadakaai':[51.31541667,3.23669444],
   'wwl-toyota':[51.30452778,3.24402778],
   'wwl-orcelle':[51.30744444,3.21325000],
-  'cldn-hermez':[51.33975000,3.22616667]
+  'cldn-hermez':[51.33975000,3.22616667],
+  'cldn-albert-ii-dok':[51.34772222,3.17641667],
+  'ndq':[51.30127778,3.22027778],
+  'csp-cosco':[51.33994444,3.17805556],
+  'psa':[51.34905556,3.17308333],
+  'po':[51.33883333,3.18666667]
 };
 const ids=input=>searchStaffParkings(input).map(place=>place.id);
 
-test('all eight supplied staff pins use their own coordinates and driving links',()=>{
+test('all supplied staff pins use their own coordinates and driving links',()=>{
   assert.deepEqual(staffParkings.map(p=>p.id),Object.keys(expected));
   for(const place of staffParkings){
     const pin=expected[place.id];
@@ -44,13 +49,19 @@ test('one shared pin for ICO Hanze and Toyota, distinct choices across operators
 test('find staff parking by operator, prefix, alternate spelling or purpose',()=>{
   assert.deepEqual(ids('ic'),['ico-bastenaken','ico-hanze-toyota','ico-cto']);
   assert.deepEqual(ids('WWL'),['wwl-canadakaai','wwl-toyota','wwl-orcelle']);
-  assert.deepEqual(ids('CLdN'),['cldn-canadakaai','cldn-hermez']);
+  assert.deepEqual(ids('CLdN'),['cldn-canadakaai','cldn-hermez','cldn-albert-ii-dok']);
   assert.deepEqual(ids('bas'),['ico-bastenaken']);
   assert.deepEqual(ids('personeelsparking cto'),['ico-cto']);
   assert.deepEqual(ids('wwl orc'),['wwl-orcelle']);
   assert.deepEqual(ids('CLdN Hermes'),['cldn-hermez']);
   assert.deepEqual(ids('CLdN Hermeskaai'),['cldn-hermez']);
   assert.equal(searchStaffParkings('CLdN Hermez')[0].name,'CLdN Hermeskaai');
+  assert.deepEqual(ids('NDQ parking'),['ndq']);
+  assert.deepEqual(ids('personeelsparking ndq'),['ndq']);
+  assert.deepEqual(ids('PSA'),['psa']);
+  for(const name of ['CSP','COSCO','cosco csp'])assert.deepEqual(ids(name),['csp-cosco'],name);
+  for(const name of ['P&O','P and O','PO'])assert.deepEqual(ids(name),['po'],name);
+  for(const name of ['Albert II','Albert 2','cldn albert 2 dok','Albert II-dok'])assert.deepEqual(ids(name),['cldn-albert-ii-dok'],name);
   for(const name of ['personeelsparking','staff parking'])assert.deepEqual(ids(name),Object.keys(expected));
 });
 

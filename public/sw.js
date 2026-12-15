@@ -1,4 +1,4 @@
-const CACHE='portway-v33-hermeskaai';
+const CACHE='portway-v34-staff-locations';
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
     const cache=await caches.open(CACHE);

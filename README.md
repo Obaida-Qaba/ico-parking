@@ -98,7 +98,7 @@ A push to `main` runs unit tests and report checks before GitHub Pages publishes
 
 ## Staff parking
 
-Search by operator or workplace, or choose **Staff parking** in the empty search box. The eight coordinates supplied by the site owner are in `public/staff-parking.mjs`. ICO Hanze and ICO Toyota share a pin. Toyota and Canadakaai each have choices under different operators. Links such as `?staff=ico-bastenaken` open the pin directly. These are personal car destinations. Directions open in Google Maps with only the target coordinates, independent of the internal vehicle-storage routing graph. Gate access and street approaches have not been independently surveyed.
+Search by operator or workplace, or choose **Staff parking** in the empty search box. The staff parking coordinates supplied by the site owner are in `public/staff-parking.mjs`. ICO Hanze and ICO Toyota share a pin. Toyota and Canadakaai each have choices under different operators. Links such as `?staff=ico-bastenaken` open the pin directly. These are personal car destinations. Directions open in Google Maps with only the target coordinates, independent of the internal vehicle-storage routing graph. Gate access and street approaches have not been independently surveyed.
 
 ## Deploy portway.be
 

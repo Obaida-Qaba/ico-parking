@@ -56,8 +56,11 @@ try{
   await page.goto(base);
   await page.locator('body[data-ready=true]').waitFor();
   await input.focus();await page.locator('#staff-browse').click();
-  assert.equal(await results.count(),8);
-  for(const [query,count] of [['ICO',3],['CLdN',2],['WWL',3],['Toyota',2],['Canada kaai',2]]){
+  assert.equal(await results.count(),staffParkings.length);
+  assert.equal(await page.locator('#result-list [data-staff="ndq"]').count(),1);
+  await page.locator('#result-list [data-staff="po"]').click();
+  await checkPlace(staffParkings.find(place=>place.id==='po'));
+  for(const [query,count] of [['ICO',3],['CLdN',3],['WWL',3],['Toyota',2],['Canada kaai',2]]){
     await search(query);
     assert.equal(await results.count(),count,query);
     assert.ok(await page.locator('#result-list').isVisible());
@@ -71,6 +74,17 @@ try{
     await search(place.name);
     await checkPlace(place);
   }
+  for(const [name,id] of [['CSP','csp-cosco'],['COSCO','csp-cosco'],['Albert 2','cldn-albert-ii-dok'],['PO','po']]){
+    await search(name);
+    await checkPlace(staffParkings.find(place=>place.id===id));
+  }
+  await search('POS');
+  assert.equal(await results.count(),0);
+  const posChoices=page.locator('#result-list [data-terminal]').filter({hasText:'POS'});
+  assert.equal(await posChoices.count(),2);
+  await posChoices.filter({hasText:'Near GE2'}).click();
+  assert.equal(await page.locator('.destination-code').innerText(),'POS');
+  assert.equal(await page.locator('.staff-pin,.staff-directions').count(),0);
   await search('ICO Toyota');
   const shared=staffParkings.find(place=>place.id==='ico-hanze-toyota');
   await checkPlace(shared);
@@ -99,5 +113,5 @@ try{
   await fix();await checkPlace(shared);
   await search('WWL Canada kaai');await checkPlace(wwl);
   assert.deepEqual(errors,[]);
-  console.log('PASS all eight staff parking pins and driving links, company search, GPS preview, mobile, code switching, recents and offline shared links');
+  console.log('PASS all '+staffParkings.length+' staff parking pins and driving links, company search, GPS preview, mobile, code switching, recents and offline shared links');
 }finally{await browser.close();}
